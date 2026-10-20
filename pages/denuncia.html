@@ -6,6 +6,10 @@
     <meta name="description" content="Canal cidadão de denúncia de danos e vandalismo ao patrimônio histórico em Pernambuco. Preservação com transparência e LGPD.">
     <title>Canal de Denúncia de Vandalismo | PDH</title>
 
+    <!-- Favicon Oficial -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon-180x180.png">
+
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -17,9 +21,9 @@
     <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <picture>
+                    <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="44" height="44">
+                </picture>
                 <div class="brand-text">
                     <span class="brand-title">PDH</span>
                     <span class="brand-subtitle">Preservação Cidadã</span>
@@ -131,12 +135,14 @@
         </div>
     </main>
 
-    <!-- Modal de Protocolo de Sucesso -->
+    <!-- Modal de Protocolo de Sucesso com Mascote Oficial -->
     <div id="modal-protocolo" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: var(--space-4);" role="dialog" aria-modal="true" aria-labelledby="modal-sucesso-titulo">
         <div style="background: var(--color-surface); max-width: 520px; width: 100%; padding: var(--space-8); border-radius: var(--radius-xl); text-align: center; box-shadow: var(--shadow-xl); border: 2px solid var(--color-gold);">
-            <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto;">
-                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-            </div>
+            
+            <picture>
+                <source srcset="../assets/img/mascote.webp" type="image/webp">
+                <img src="../assets/img/mascote.png" alt="Mascote Capivara Exploradora agradecendo a colaboração na preservação" class="capivara-mascote-img" width="90" height="98" style="margin-bottom: var(--space-3);">
+            </picture>
             
             <h2 id="modal-sucesso-titulo" style="font-size: 1.5rem; color: var(--color-primary-dark); margin-bottom: var(--space-2);">Comunicação Registrada!</h2>
             <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-5);">
@@ -156,9 +162,14 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
-            <p><a href="../index.html" style="color: #CED7E2;">Voltar à Página Inicial</a></p>
+        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+                <p><a href="../index.html" style="color: #CED7E2; font-size: 0.88rem;">Voltar à Página Inicial</a></p>
+            </div>
+            <div class="footer-mascote" aria-hidden="true">
+                <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
+            </div>
         </div>
     </footer>
 

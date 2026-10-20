@@ -6,6 +6,10 @@
     <meta name="description" content="Busca avançada no acervo de patrimônios históricos de Pernambuco. Filtre por monumentos de Recife, Olinda e dezenas de municípios.">
     <title>Explorar Acervo Histórico | PDH</title>
 
+    <!-- Favicon Oficial -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon-180x180.png">
+
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -17,9 +21,9 @@
     <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <picture>
+                    <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="44" height="44">
+                </picture>
                 <div class="brand-text">
                     <span class="brand-title">PDH</span>
                     <span class="brand-subtitle">Explorar Acervo</span>
@@ -57,7 +61,7 @@
         <header style="margin-bottom: var(--space-6);">
             <h1>Catálogo de Bens e Patrimônios</h1>
             <p style="color: var(--color-text-muted);">
-                Pesquise por palavras-chave, ordene por relevância ou data e filtre pelos acervos de Recife, Olinda e do estado.
+                Pesquise por palavras-chave, ordene por relevância ou data e filtre pelos acervos de Recife, Olinda e de todo o estado.
             </p>
         </header>
 
@@ -123,9 +127,53 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
-            <p><a href="../index.html" style="color: #CED7E2;">Voltar à Página Inicial</a></p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="footer-brand-wrap">
+                        <picture>
+                            <source srcset="../assets/img/logo.webp" type="image/webp">
+                            <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="footer-logo-img" width="44" height="44">
+                        </picture>
+                        <span style="font-family: var(--font-heading); font-size: 1.25rem; color: #FFFFFF; font-weight: 700;">PDH</span>
+                    </div>
+                    <p style="font-size: 0.88rem; color: #A0B2C6; line-height: 1.5;">
+                        "Descubra a história. Explore o patrimônio."<br>
+                        Plataforma acadêmica desenvolvida no UniFAFIRE (Recife-PE).
+                    </p>
+                    <div class="footer-mascote-badge">
+                        <picture>
+                            <source srcset="../assets/img/mascote.webp" type="image/webp">
+                            <img src="../assets/img/mascote.png" alt="" class="footer-mascote-img" width="36" height="39" loading="lazy">
+                        </picture>
+                        <span style="font-size: 0.8rem; color: #E2E8F0;">Mascote oficial: Capivara Exploradora</span>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="../index.html">Página Inicial</a></li>
+                        <li><a href="mapa.html">Mapa do Estado de Pernambuco</a></li>
+                        <li><a href="busca.html">Catálogo de Monumentos</a></li>
+                        <li><a href="denuncia.html">Canal de Denúncia de Vandalismo</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Parcerias</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">IPHAN</a></li>
+                        <li><a href="http://www.fundarpe.pe.gov.br" target="_blank" rel="noopener">Fundarpe</a></li>
+                        <li><a href="https://unifafire.edu.br" target="_blank" rel="noopener">UniFAFIRE</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+                <p><a href="../index.html" style="color: #CED7E2;">Voltar à Página Inicial</a></p>
+            </div>
         </div>
     </footer>
 

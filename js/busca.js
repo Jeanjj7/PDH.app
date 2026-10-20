@@ -2,17 +2,23 @@
  * PDH - Portal de Descoberta Histórica
  * Projeto Integrador UniFAFIRE (Recife-PE) | ODS 11
  * Arquivo: js/busca.js
- * Descrição: Lógica da página de busca textual, filtros avançados, ordenação e cards
+ * Descrição: Lógica da página de busca textual, filtros avançados, ordenação, cards e fallback de imagens
  */
 
 import { getPatrimonios, getFavoritos, toggleFavorito, getCidades, getCategorias } from './patrimonios.js';
 import { setupFiltros } from './filtros.js';
+import { getCityColor } from './config.js';
 
 export async function initBuscaPage() {
     const gridEl = document.getElementById('grid-resultados');
     const cidadeSelect = document.getElementById('filtro-cidade');
     const categoriaSelect = document.getElementById('filtro-categoria');
     const contadorEl = document.getElementById('contador-patrimonios');
+
+    const isPages = window.location.pathname.includes('/pages/');
+    const detalhePath = isPages ? 'patrimonio.html' : 'pages/patrimonio.html';
+    const placeholderImg = isPages ? '../assets/img/placeholder-patrimonio.png' : 'assets/img/placeholder-patrimonio.png';
+    const mascoteImg = isPages ? '../assets/img/mascote.jpg' : 'assets/img/mascote.jpg';
 
     // Popula selects dinamicamente
     if (cidadeSelect) {
@@ -65,13 +71,7 @@ export async function initBuscaPage() {
         if (resultados.length === 0) {
             gridEl.innerHTML = `
                 <div class="empty-state" style="grid-column: 1 / -1;">
-                    <svg class="capivara-mascote" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <ellipse cx="50" cy="55" rx="35" ry="25" fill="#B84A28" opacity="0.8"/>
-                        <circle cx="70" cy="40" r="16" fill="#C69214"/>
-                        <circle cx="76" cy="38" r="3" fill="#122B49"/>
-                        <circle cx="75" cy="48" r="4" fill="#122B49"/>
-                        <ellipse cx="68" cy="28" rx="4" ry="7" fill="#B84A28"/>
-                    </svg>
+                    <img src="${mascoteImg}" alt="" class="capivara-mascote-img" width="120" height="142">
                     <h3 class="empty-state-title">Nenhum patrimônio encontrado</h3>
                     <p class="empty-state-desc">Não encontramos monumentos para os critérios pesquisados. Tente buscar por outros termos ou limpar os filtros.</p>
                     <button id="btn-limpar-filtros" class="btn btn-outline">Limpar Filtros</button>
@@ -85,16 +85,16 @@ export async function initBuscaPage() {
 
         gridEl.innerHTML = resultados.map(p => {
             const isFav = favoritosIds.includes(p.id_patrimonio);
-            const isPages = window.location.pathname.includes('/pages/');
-            const detalhePath = isPages ? 'patrimonio.html' : 'pages/patrimonio.html';
+            const corCidade = getCityColor(p.cidade);
 
             return `
                 <article class="patrimonio-card" data-id="${p.id_patrimonio}">
                     <div class="patrimonio-card-media">
-                        <img src="${p.foto_principal || 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80'}" 
+                        <img src="${p.foto_principal || placeholderImg}" 
                              alt="${p.texto_alternativo || `Foto de ${p.nome}`}" 
                              class="patrimonio-card-img" 
-                             loading="lazy">
+                             loading="lazy"
+                             onerror="this.onerror=null; this.src='${placeholderImg}';">
                         <div class="patrimonio-card-badges">
                             <span class="badge badge-category">${p.categoria}</span>
                             <button class="patrimonio-fav-btn ${isFav ? 'active' : ''}" 
@@ -106,7 +106,9 @@ export async function initBuscaPage() {
                     </div>
                     <div class="patrimonio-card-body">
                         <div class="patrimonio-card-meta">
-                            <span class="badge badge-city">${p.cidade} - PE</span>
+                            <span class="badge-city-dynamic" style="background-color: ${corCidade}; font-size: 0.75rem; padding: 2px 8px;">
+                                ${p.cidade} - PE
+                            </span>
                             ${p.ano_construcao ? `<span>• Ano ${p.ano_construcao}</span>` : ''}
                         </div>
                         <h3 class="patrimonio-card-title">

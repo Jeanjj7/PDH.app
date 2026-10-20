@@ -6,6 +6,10 @@
     <meta name="description" content="Detalhes históricos, galeria de fotos, coordenadas oficiais e opções de transporte do patrimônio em Pernambuco.">
     <title>Detalhes do Patrimônio | PDH</title>
 
+    <!-- Favicon Oficial -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon-180x180.png">
+
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -21,9 +25,9 @@
     <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <picture>
+                    <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="44" height="44">
+                </picture>
                 <div class="brand-text">
                     <span class="brand-title">PDH</span>
                     <span class="brand-subtitle">Portal Histórico</span>
@@ -67,16 +71,19 @@
         </nav>
 
         <div id="loading-state" style="text-align: center; padding: var(--space-12);">
-            <div class="skeleton" style="height: 40px; max-width: 450px; margin: 0 auto var(--space-4) auto;"></div>
-            <div class="skeleton" style="height: 380px; border-radius: var(--radius-xl); margin-bottom: var(--space-6);"></div>
-            <p style="color: var(--color-text-muted);">Carregando informações históricas oficiais...</p>
+            <picture>
+                <source srcset="../assets/img/mascote.webp" type="image/webp">
+                <img src="../assets/img/mascote.png" alt="" class="capivara-mascote-img" width="100" height="108">
+            </picture>
+            <div class="skeleton" style="height: 36px; max-width: 400px; margin: var(--space-4) auto var(--space-3) auto;"></div>
+            <p style="color: var(--color-text-muted);">Carregando informações históricas oficiais da curadoria...</p>
         </div>
 
         <article id="patrimonio-detalhe" style="display: none;">
             <!-- Cabeçalho do Monumento -->
             <header style="margin-bottom: var(--space-6);">
                 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); align-items: center;">
-                    <span id="detalhe-cidade" class="badge badge-city">Recife - PE</span>
+                    <span id="detalhe-cidade" class="badge-city-dynamic">Recife - PE</span>
                     <span id="detalhe-categoria" class="badge badge-category">Fortificações</span>
                     <span id="detalhe-tombamento" class="badge badge-heritage">IPHAN (1938)</span>
                     <span id="detalhe-ano" class="badge badge-status">Ano 1630</span>
@@ -107,11 +114,12 @@
             <section aria-labelledby="galeria-titulo" style="margin-bottom: var(--space-10);">
                 <h2 id="galeria-titulo" class="sr-only">Galeria de Imagens</h2>
                 <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md);">
-                    <div style="max-height: 520px; overflow: hidden; background: #000; position: relative;">
+                    <div style="max-height: 520px; overflow: hidden; background: #0A192F; position: relative;">
                         <img id="detalhe-foto-principal" 
                              src="" 
                              alt="" 
-                             style="width: 100%; height: 500px; object-fit: contain; margin: 0 auto;">
+                             style="width: 100%; height: 500px; object-fit: contain; margin: 0 auto;"
+                             onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';">
                     </div>
                     <div style="padding: var(--space-4) var(--space-6); background: var(--color-surface); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
                         <span id="detalhe-foto-legenda" style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-main);"></span>
@@ -168,9 +176,14 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom">
-            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
-            <p><a href="busca.html" style="color: #CED7E2;">Explorar Outros Patrimônios</a></p>
+        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+                <p><a href="busca.html" style="color: #CED7E2; font-size: 0.88rem;">Explorar Outros Patrimônios</a></p>
+            </div>
+            <div class="footer-mascote" aria-hidden="true">
+                <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
+            </div>
         </div>
     </footer>
 
@@ -181,6 +194,7 @@
     <script type="module">
         import { initAuthNav } from '../js/auth.js';
         import { getPatrimonioById, getFavoritos, toggleFavorito } from '../js/patrimonios.js';
+        import { getCityColor } from '../js/config.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
             await initAuthNav();
@@ -199,6 +213,10 @@
 
             if (!p) {
                 loadingEl.innerHTML = `
+                    <picture>
+                        <source srcset="../assets/img/mascote.webp" type="image/webp">
+                        <img src="../assets/img/mascote.png" alt="Mascote Capivara Exploradora com lupa investigando" class="capivara-mascote-img" width="100" height="109">
+                    </picture>
                     <h3>Patrimônio não localizado</h3>
                     <p>O monumento solicitado não consta em nossa base de dados ativa.</p>
                     <a href="busca.html" class="btn btn-primary" style="margin-top: 16px;">Voltar ao Catálogo</a>
@@ -213,7 +231,11 @@
             document.title = `${p.nome} | PDH Portal de Descoberta Histórica`;
             document.getElementById('breadcrumb-nome').textContent = p.nome;
             document.getElementById('detalhe-titulo').textContent = p.nome;
-            document.getElementById('detalhe-cidade').textContent = `${p.cidade} - PE`;
+            
+            const badgeCidade = document.getElementById('detalhe-cidade');
+            badgeCidade.textContent = `${p.cidade} - PE`;
+            badgeCidade.style.backgroundColor = getCityColor(p.cidade);
+            
             document.getElementById('detalhe-categoria').textContent = p.categoria;
             document.getElementById('detalhe-tombamento').textContent = p.tombamento || 'Tombamento Municipal / Estadual';
             document.getElementById('detalhe-ano').textContent = p.ano_construcao ? `Ano ${p.ano_construcao}` : 'Período Histórico';
@@ -274,7 +296,7 @@
                 `;
             }
 
-            // Inicializa Mini-mapa Leaflet
+            // Inicializa Mini-mapa Leaflet com a cor da cidade no marcador
             const miniMapa = L.map('mini-mapa', {
                 center: [p.latitude, p.longitude],
                 zoom: 16,
@@ -286,7 +308,23 @@
                 attribution: '&copy; OpenStreetMap | PDH'
             }).addTo(miniMapa);
 
+            const corCidade = getCityColor(p.cidade);
+            const iconSvg = p.icone_svg || '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/></svg>';
+
+            const miniCustomIcon = L.divIcon({
+                className: 'custom-pdh-icon-wrapper',
+                html: `
+                    <div class="pdh-marker-icon" style="background-color: ${corCidade}; width: 36px; height: 36px;" role="img" aria-label="${p.nome}">
+                        ${iconSvg}
+                    </div>
+                `,
+                iconSize: [36, 36],
+                iconAnchor: [18, 18],
+                popupAnchor: [0, -18]
+            });
+
             L.marker([p.latitude, p.longitude], {
+                icon: miniCustomIcon,
                 title: p.nome,
                 alt: p.nome
             }).addTo(miniMapa).bindPopup(`<b>${p.nome}</b><br>${p.endereco}`).openPopup();

@@ -40,8 +40,16 @@ O PDH centraliza o conhecimento histórico com rigor curatorial e fontes oficiai
 ```
 testepdh/
 ├── index.html                   # Página Inicial com Mapa Integrado e Destaques
+├── 404.html                     # Página 404 de erro com Mascote Capivara
 ├── .env.example                 # Exemplo de configuração de variáveis públicas
 ├── README.md                    # Documentação do projeto em português
+├── assets/                      # Identidade visual oficial e mascote
+│   └── img/
+│       ├── logo.png / .webp     # Logo oficial circular do PDH (WebP otimizado)
+│       ├── mascote.png / .webp  # Mascote Capivara Exploradora com lupa
+│       ├── favicon-32x32.png    # Favicon para abas do navegador
+│       ├── apple-touch-icon.png # Ícone 180x180 para dispositivos móveis
+│       └── placeholder-patrimonio.png # Imagem de reserva para fallback onerror
 ├── database/                    # Scripts SQL para o banco de dados Supabase
 │   ├── schema.sql               # Definição das tabelas, constraints e índices
 │   ├── policies.sql             # Políticas completas de RLS (Row Level Security)
@@ -54,26 +62,28 @@ testepdh/
 │   ├── login.html               # Login de visitantes e curadores
 │   ├── cadastro.html            # Cadastro de visitantes para favoritos
 │   ├── favoritos.html           # Gestão de patrimônios favoritados pelo usuário
-│   └── admin.html               # Painel administrativo: CRUD e moderação
+│   ├── admin.html               # Painel administrativo: CRUD e moderação
+│   └── 404.html                 # Página 404 na subpasta pages/
 ├── css/                         # Design System e estilos modulares
 │   ├── variables.css            # Tokens de cor, tipografia e espaçamento
 │   ├── base.css                 # Reset, tipografia e acessibilidade WCAG
 │   ├── components.css           # Header, cards, badges, botões e mascote
 │   └── map.css                  # Estilização do Leaflet, popups e clusters
 ├── js/                          # Módulos JavaScript (ES Modules)
+│   ├── config.js                # Cores por cidade (RNF07), limites de PE e validação
 │   ├── supabaseClient.js        # Inicialização do cliente Supabase com fallback
 │   ├── auth.js                  # Controle de autenticação e sessão
 │   ├── patrimonios.js           # Serviços de consulta, CRUD e favoritos
-│   ├── mapa.js                  # Inicialização do Leaflet e marcadores
+│   ├── mapa.js                  # Leaflet, cores por cidade, clusters e Noronha
 │   ├── filtros.js               # Gerenciador reativo de filtros
 │   ├── busca.js                 # Lógica da página de pesquisa avançada
 │   ├── denuncias.js             # Validação de evidência, rate limit e protocolo
 │   ├── admin.js                 # Controle do painel curatorial
 │   └── data/                    # Dados locais de resiliência e georreferenciamento
 │       ├── localSeed.js         # Coleção espelho dos patrimônios para uso offline
-│       └── pernambuco.geojson   # Contorno vetorial geográfico de Pernambuco
+│       └── pernambuco.geojson   # Malha oficial simplificada do IBGE (UF 26)
 └── docs/                        # Documentação técnica e de testes
-    └── testes.md                # Matriz de casos de teste, RF, RNF e RN
+    └── testes.md                # Matriz de casos de teste, RF, RNF, RN e cartografia
 ```
 
 ---
@@ -177,20 +187,27 @@ Abra a pasta no VS Code, clique com o botão direito no `index.html` e selecione
 
 ---
 
-## 7. Identidade Visual e Mascote
+## 7. Identidade Visual, Mascote e Georreferenciamento
 
-- **Logotipo**: Lente investigativa integrada a traços clássicos e pórticos históricos em SVG.
-- **Mascote**: Capivara Exploradora (utilizada em SVG nos estados vazios de busca e ilustrações de ajuda).
-- **Paleta de Cores**:
-  - `Azul PDH`: `#122B49`
-  - `Ouro Patrimônio`: `#C69214`
-  - `Terracota Colonial`: `#B84A28`
-  - `Turquesa Recife`: `#0D828A`
-  - `Areia Histórica`: `#F7F4EE`
+- **Logo Oficial**: Emblema circular oficial com a Capivara Exploradora sob a lupa, pontes e arquitetura colonial de Pernambuco. Otimizada em WebP (52 KB) e PNG com fallback `<picture>`, mantendo proporção e contraste na navbar e no rodapé.
+- **Mascote Oficial**: Capivara Exploradora de cartola, casaco verde e lupa. Presente no Hero da página inicial, estados vazios de busca e mapa, telas de carregamento/não localizado, confirmação de denúncia, página 404 e rodapé.
+- **Favicons**: Gerados nos padrões web `favicon-32x32.png` e `apple-touch-icon-180x180.png`.
+- **Cores Canônicas por Cidade nos Marcadores**:
+  - `Recife`: Azul Escuro (`#0B2A5B`)
+  - `Olinda`: Verde Escuro (`#14532D`)
+  - `Demais Cidades`: Terracota Colonial (`#B84A28`)
+  - `Fernando de Noronha`: Turquesa Recife (`#0D828A`)
+  - Centralizadas em `js/config.js` (RNF07) com clusters de cor predominante.
+- **Malha Territorial Oficial do IBGE**:
+  - Arquivo: `js/data/pernambuco.geojson`.
+  - Malha estadual simplificada oficial baixada via API de Serviços de Dados do IBGE (`https://servicodados.ibge.gov.br/api/v3/malhas/estados/26?formato=application/vnd.geo+json`).
+  - Representa a faixa contínua integral de Pernambuco, do litoral atlântico até a divisa com o Piauí.
+  - Zoom inicial continental (`fitBounds`) com botão dedicado para transição suave a **Fernando de Noronha**.
 
 ---
 
 ## 8. Contribuições e Licença
 
 Desenvolvido para o **Projeto Integrador UniFAFIRE (Recife-PE)**.  
+Open-source sob licença acadêmica. Sinta-se livre para clonar, testar e expandir!
 Distribuído sob licença educacional e acadêmica aberta.

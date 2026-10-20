@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Página não encontrada no PDH - Portal de Descoberta Histórica.">
+    <title>404 - Página Não Encontrada | PDH</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180x180.png">
+
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+</head>
+<body style="min-height: 100vh; display: flex; flex-direction: column;">
+    <a href="#conteudo-404" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="index.html" class="brand-link" aria-label="PDH - Página Inicial">
+                <picture>
+                    <source srcset="assets/img/logo.webp" type="image/webp">
+                    <img src="assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="46" height="46">
+                </picture>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Portal Histórico</span>
+                </div>
+            </a>
+
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link">Início</a></li>
+                    <li><a href="pages/mapa.html" class="nav-link">Mapa de PE</a></li>
+                    <li><a href="pages/busca.html" class="nav-link">Explorar Acervo</a></li>
+                    <li><a href="pages/denuncia.html" class="nav-link">Denunciar Dano</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions"></div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL 404 -->
+    <main id="conteudo-404" class="container main-content" style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: var(--space-12); padding-bottom: var(--space-12);" role="main">
+        <div style="text-align: center; max-width: 540px; margin: 0 auto; background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+            <div style="margin-bottom: var(--space-4);">
+                <picture>
+                    <source srcset="assets/img/mascote.webp" type="image/webp">
+                    <img src="assets/img/mascote.png" alt="Mascote Capivara Exploradora com lupa investigando o caminho" width="130" height="142" style="max-width: 100%; height: auto;">
+                </picture>
+            </div>
+            
+            <span class="badge badge-category" style="margin-bottom: var(--space-3); font-size: 0.9rem; padding: 4px 12px;">Erro 404</span>
+            <h1 style="font-size: 1.8rem; margin-bottom: var(--space-3); color: var(--color-primary-dark);">Página ou Monumento Não Encontrado!</h1>
+            <p style="color: var(--color-text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-6);">
+                Nossa capivara exploradora investigou todo o mapa de Pernambuco com sua lupa, mas esse endereço parece ter ficado perdido no tempo.
+            </p>
+
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); justify-content: center;">
+                <a href="index.html" class="btn btn-primary">Voltar para o Início</a>
+                <a href="pages/mapa.html" class="btn btn-secondary">Ver Mapa de PE</a>
+                <a href="pages/busca.html" class="btn btn-outline">Explorar Acervo</a>
+            </div>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer" style="margin-top: auto;" role="contentinfo">
+        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+            <div class="footer-mascote" aria-hidden="true">
+                <img src="assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
+            </div>
+        </div>
+    </footer>
+
+    <script type="module">
+        import { initAuthNav } from './js/auth.js';
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuthNav();
+        });
+    </script>
+</body>
+</html>

@@ -6,6 +6,9 @@
     <meta name="description" content="Painel de Curadoria e Administração do PDH - Portal de Descoberta Histórica. Gestão de acervo e moderação de denúncias.">
     <title>Painel do Curador / Admin | PDH</title>
 
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon-180x180.png">
+
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -83,9 +86,10 @@
     <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <picture>
+                    <source srcset="../assets/img/logo.webp" type="image/webp">
+                    <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="46" height="46">
+                </picture>
                 <div class="brand-text">
                     <span class="brand-title">PDH</span>
                     <span class="brand-subtitle">Painel do Curador</span>
@@ -310,8 +314,11 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom">
+        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+            <div class="footer-mascote" aria-hidden="true">
+                <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
+            </div>
         </div>
     </footer>
 

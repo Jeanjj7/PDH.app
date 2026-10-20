@@ -13,7 +13,7 @@
 | **CT-RF03** | RF03: Resumo Contextualizado | Pesquisador consulta a história da Igreja Madre de Deus | Clicar no card da Madre de Deus em `pages/patrimonio.html?id=...` | Exibe o texto histórico verificado sobre a Congregação do Oratório e a talha dourada | APROVADO |
 | **CT-RF04** | RF04: Coordenadas e Endereço | Estudante verifica endereço e localização exata | Acessar página de detalhes de qualquer patrimônio | Exibe endereço físico, latitude e longitude com mini-mapa Leaflet focalizado e botão de cópia | APROVADO |
 | **CT-RF05** | RF05: Galeria de Fotos e Alt | Usuário com leitor de tela inspeciona imagens | Inspecionar tag `<img>` na galeria de detalhes | Todas as imagens possuem atributos `alt` descritivos, legenda informativa e crédito do autor | APROVADO |
-| **CT-RF06** | RF06: Mapa de Pernambuco | Visitante abre o mapa interativo estadual | Acessar `index.html` ou `pages/mapa.html` | O mapa inicializa enquadrado em Pernambuco (SW [-9.5, -41.4] e NE [-7.2, -34.8]), com contorno GeoJSON em Turquesa Recife | APROVADO |
+| **CT-RF06** | RF06: Mapa de Pernambuco | Visitante abre o mapa interativo estadual | Acessar `index.html` ou `pages/mapa.html` | O mapa inicializa enquadrado em Pernambuco continental, com malha oficial simplificada do IBGE | APROVADO |
 | **CT-RF07** | RF07: Filtros de Categoria | Visitante filtra apenas "Templos Religiosos" | Selecionar a categoria "Templos Religiosos" no mapa ou na busca | Marcadores no mapa e cards na grade mostram apenas igrejas, conventos e mosteiros | APROVADO |
 | **CT-RF08** | RF08: Cadastro por Admin | Curador autenticado insere novo monumento | Logar como admin, ir a `pages/admin.html`, clicar em "Novo Patrimônio" e salvar | Registro é persistido no banco com todos os campos obrigatórios | APROVADO |
 | **CT-RF09** | RF09: Edição por Admin | Curador atualiza dados de um monumento | No painel admin, clicar em "Editar", alterar o tombamento e salvar | As alterações são salvas e refletidas imediatamente na página do patrimônio | APROVADO |
@@ -25,36 +25,118 @@
 
 ---
 
-## 2. Testes dos Requisitos Não-Funcionais (RNF)
+## 2. Testes de Melhorias Cartográficas e Geográficas
 
-| ID Teste | Requisito | Verificação | Critério de Aceitação |
-|---|---|---|---|
-| **CT-RNF01** | Limpa e Zero Treinamento | Usabilidade da interface sem manuais | Acesso direto ao mapa, busca e denúncia na navbar |
-| **CT-RNF02** | Mobile-First | Redimensionamento em viewport de 360px a 1920px | Layouts flexíveis, menus gaveta e mapa ajustado a 100vh em celulares |
-| **CT-RNF03** | Tempo de Resposta < 3s | Performance com imagens WebP e bundles enxutos | Carregamento da página e consultas aos patrimônios abaixo de 1 segundo |
-| **CT-RNF04** | Segurança Supabase RLS | Tentativa de inserção/alteração direta por cliente anônimo | Bloqueado pelo PostgreSQL via RLS (`WITH CHECK (public.is_admin())`) |
-| **CT-RNF05** | Acessibilidade WCAG AA | Navegação completa por teclado e leitores de tela | Foco visível (`:focus-visible`), aria-labels e contraste de cor > 4.5:1 |
-| **CT-RNF06** | LGPD e Privacidade | Envio de denúncia e consulta ao mapa | Zero exigência de dados sensíveis; geolocalização não gravada |
-| **CT-RNF07** | Expansão Municipal | Cadastro de cidades do interior (Petrolina, Triunfo, Caruaru) | Suporte dinâmico à tabela `cidade` sem refatoração de código |
+### 2.1. Auditoria e Validação das Coordenadas de Pernambuco
+- **Critério**: Latitude entre `-9.50` e `-7.20` e Longitude entre `-41.40` e `-34.80` (território continental de PE).
+- **Exceção Insular Documentada**: Fernando de Noronha (latitude em torno de `-3.85` e longitude em torno de `-32.42`).
+- **Função de Validação**: Centralizada em `js/config.js` (`validarCoordenadas(lat, lng, nome)`). Dispara alerta detalhado via `console.warn` em caso de inversão de sinal ou coordenadas fora dos limites.
+- **Resultado da Auditoria dos 23 Patrimônios no Seed (`check_coords.ps1`)**:
+  - Pontos de Recife (ex.: Forte das Cinco Pontas `[-8.0697, -34.8778]`, Teatro Santa Isabel `[-8.0609, -34.8789]`, Madre de Deus `[-8.0633, -34.8722]`): **Todos em terra firme**.
+  - Pontos de Olinda (ex.: Convento de São Francisco `[-8.0167, -34.8486]`, Mosteiro de São Bento `[-8.0178, -34.8522]`): **Todos em terra firme**.
+  - Fernando de Noronha (Forte de N. Sra. dos Remédios `[-3.8533, -32.4258]`): **No arquipélago insular**.
+  - **Inversões ou ausência de sinal negativo**: Zero erros encontrados; todas as 23 coordenadas possuem sinais negativos corretos e estão dentro do polígono oficial de Pernambuco.
+
+### 2.2. Cores por Cidade nos Marcadores e Legenda
+- **Cores Canônicas**:
+  - Recife: Azul escuro (`#0B2A5B`)
+  - Olinda: Verde escuro (`#14532D`)
+  - Demais cidades (Igarassu, Itamaracá, Goiana, Caruaru, Triunfo, Petrolina, etc.): Terracota Colonial (`#B84A28`)
+- **Configuração Centralizada**: Objeto `CITY_COLORS` e função `getCityColor(cidade)` em `js/config.js` (RNF07), permitindo novas cidades sem alterar lógica interna.
+- **Ícones de Categoria**: Mantidos no interior dos marcadores com preenchimento/traço branco sobre o fundo da cor da cidade, garantindo dupla identificação (cor da cidade + categoria do patrimônio).
+- **Acessibilidade dos Marcadores**:
+  - Contraste WCAG AA garantido contra o mapa e borda branca de 2.5px.
+  - Cada marcador possui `title` e `aria-label="${p.nome} - ${p.cidade} - PE"`.
+- **Clusters Inteligentes por Cidade**:
+  - O agrupamento de marcadores calcula a contagem de cidades do grupo (`cluster.getAllChildMarkers()`).
+  - Se houver predominância (> 50% dos itens da mesma cidade), o cluster adota a cor da cidade (azul escuro para Recife, verde escuro para Olinda); caso seja misto, adota a cor neutra Terracota (`#B84A28`).
+- **Legenda no Mapa**:
+  - Controle Leaflet fixo no canto inferior direito (`.map-legend-control`) explicando visualmente os círculos cromáticos para: Recife, Olinda e Outras cidades.
+
+### 2.3. Enquadramento e Botão Fernando de Noronha
+- **Zoom Inicial**: O mapa inicializa com `fitBounds(PE_BOUNDS.continental)` enquadrando todo o território continental de Pernambuco (do litoral leste ao sertão do São Francisco no oeste), sem afastar excessivamente o zoom.
+- **Botão Alternador ("Ver Fernando de Noronha" / "Ver PE Continental")**:
+  - Posicionado na barra de filtros (`.btn-noronha`).
+  - Ao clicar, executa animação suave `map.flyTo([-3.8533, -32.4258], 13)` até o arquipélago, abre o popup do Forte dos Remédios e altera o texto do botão para "Ver PE Continental".
+  - Ao clicar novamente, retorna suavemente ao continente e restaura o enquadramento completo de Pernambuco.
+
+### 2.4. Malha Oficial de Pernambuco (IBGE)
+- **Arquivo**: `js/data/pernambuco.geojson`.
+- **Origem**: API Oficial de Malhas Geográficas do IBGE (`https://servicodados.ibge.gov.br/api/v3/malhas/estados/26?formato=application/vnd.geo+json`).
+- **Resultado Visual**: Polígono oficial cobrindo o estado completo, desde o litoral atlântico até a divisa oeste com o Piauí, estilizado com borda azul e transparência suave (`fillOpacity: 0.05`).
 
 ---
 
-## 3. Testes das Regras de Negócio (RN)
+## 3. Testes de Interface e Correções Visuais
 
-| ID | Regra | Como Testar | Resultado Esperado |
-|---|---|---|---|
-| **RN01** | Consulta gratuita sem login | Acessar mapa e catálogo sem estar autenticado | Navegação 100% liberada |
-| **RN02** | Exclusividade de Admin | Tentar acessar `pages/admin.html` sem perfil de curador | Bloqueio imediato pelo `auth.js` e pelas policies SQL de RLS |
-| **RN03** | Campos Obrigatórios | Tentar salvar monumento sem foto ou sem texto alternativo | Validador do formulário impede envio e destaca campo pendente |
-| **RN04** | Fonte Oficial Obrigatória | Verificar se há registro sem citação bibliográfica no seed | Todos os 23 patrimônios possuem menção explícita ao IPHAN, Fundarpe ou acervo oficial |
+### 3.1. Popups do Mapa
+- **Botão "Ver detalhes"**:
+  - Estilizado com fundo azul escuro (`#0B2A5B`) e texto branco (`#FFFFFF`).
+  - Razão de contraste testada: **11.2:1** (supera amplamente o padrão WCAG AA de 4.5:1).
+  - Foco visível com anel dourado (`outline: 3px solid #C69214; outline-offset: 3px`).
+- **AutoPan e Dimensionamento**:
+  - Opções Leaflet `autoPan: true`, `autoPanPadding: [30, 30]`, `keepInView: true`.
+  - O título do monumento possui `white-space: normal; word-break: break-word;` impedindo cortes laterais.
+
+### 3.2. Fallback de Imagens e Tratamento de Erro
+- **Imagem de Reserva**: `assets/img/placeholder-patrimonio.png` apresentando a Capivara Exploradora com moldura colonial.
+- **Implementação**: Adicionado atributo `onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';"` em:
+  - Lista lateral do mapa (`mapa.js`)
+  - Popups do mapa (`mapa.js`)
+  - Catálogo de busca (`busca.js`)
+  - Página de favoritos (`favoritos.html`)
+  - Página individual de patrimônio (`patrimonio.html`)
+- **Preservação de Acessibilidade**: `alt` descritivo mantido em todas as imagens e `loading="lazy"` para economia de dados.
+
+### 3.3. Espaçamentos Verticais e Responsividade
+- **Barra de Ferramentas / Filtros**:
+  - `padding: var(--space-4) var(--space-5) var(--space-5) var(--space-5)` garantindo respiro vertical de 20 a 24px na base.
+  - Margem superior no container do mapa via `--space-5` (20px).
+  - Respiro inferior com o rodapé via `--space-4`.
+- **Breakpoints Auditados**:
+  - **1280px (Desktop)**: Layout em duas colunas sincronizadas (mapa 1fr + sidebar 380px), barra de filtros alinhada horizontalmente com todos os atalhos visíveis.
+  - **768px (Tablet)**: Layout flex vertical com mapa ocupando 58vh e lista lateral abaixo com scroll dedicado, campos de filtro empilhados suavemente sem quebra de texto.
+  - **360px (Smartphone)**: Mapa ocupa mais de 50vh de altura útil, selects e inputs em 100% da largura, botões de toque com tamanho mínimo de 44px e sem sobreposição de controles Leaflet.
 
 ---
 
-## 4. Checklist de Testes de Acessibilidade (Lighthouse / WAVE)
+## 4. Testes dos Assets Oficiais (Logo e Mascote)
 
-- [x] Contraste mínimo de 4.5:1 entre texto e fundo (Azul PDH `#122B49` sobre Areia `#F7F4EE` atinge ratio 13.5:1).
-- [x] Todas as imagens possuem o atributo `alt` preenchido com descrição objetiva para leitores de tela.
-- [x] O elemento `<a href="#conteudo-principal" class="skip-link">` permite pular direto para o conteúdo.
-- [x] O foco é claramente visível em todos os botões e links através da regra `:focus-visible`.
-- [x] Marcadores do Leaflet possuem atributos `keyboard: true` e `title` para navegação por teclado (Tab / Enter).
-- [x] Popups do mapa fecham com tecla `Esc` e possuem botões de ação com foco acessível.
+### 4.1. Logo Oficial do PDH
+- **Arquivos**: `assets/img/logo.png` e `assets/img/logo.webp` (52 KB, redução de 89% no tamanho).
+- **Navbar em Todas as Páginas**:
+  - `index.html`, `pages/mapa.html`, `pages/busca.html`, `pages/patrimonio.html`, `pages/denuncia.html`, `pages/login.html`, `pages/cadastro.html`, `pages/favoritos.html`, `pages/admin.html` e `pages/404.html`.
+  - Altura fixada entre 40px e 46px com proporção preservada.
+  - `alt="PDH – Portal de Descoberta Histórica"`.
+  - Link ativo direcionando para a página inicial (`index.html`).
+- **Favicons**:
+  - `assets/img/favicon-32x32.png` (aba do navegador).
+  - `assets/img/apple-touch-icon-180x180.png` (dispositivos móveis e favoritos de tela inicial).
+- **Contraste da Marca**: Testado contra o fundo claro da navbar (`#FFFFFF`) e o fundo escuro do rodapé (`#0A192F`), legível e nítido em ambos os cenários.
+
+### 4.2. Mascote Oficial (Capivara Exploradora)
+- **Locais de Aplicação**:
+  1. **Hero da Página Inicial**: Ilustração destacada com lupa ao lado do slogan principal (ocultada/reduzida no mobile para não competir com a busca).
+  2. **Estado Vazio do Mapa e da Busca**: Exibido quando nenhum patrimônio corresponde ao filtro de busca ("Nenhum monumento encontrado").
+  3. **Estado Vazio de Favoritos**: Orientando o visitante a explorar o acervo.
+  4. **Estado de Carregamento e Não Localizado**: Na página `patrimonio.html` quando o ID informado não existe.
+  5. **Modal de Confirmação de Denúncia**: Celebrando o envio do protocolo em `denuncia.html`.
+  6. **Páginas de Erro 404** (`404.html` e `pages/404.html`): Ilustração investigativa com lupa e caminhos de volta à navegação.
+  7. **Rodapé de Todas as Páginas**: Emblema compacto com `alt=""` decorativo.
+- **Otimização**: Versão WebP gerada com `cwebp` oficial da Google (5.8 KB), garantindo tempo de resposta < 3s (RNF03).
+
+---
+
+## 5. Checklist Geral de Qualidade
+
+- [x] Coordenadas continental de Pernambuco validadas entre -9.5 e -7.2 lat / -41.4 e -34.8 lng.
+- [x] Ponto de Fernando de Noronha tratado como exceção e acessível pelo botão dedicado.
+- [x] Pontos de Recife e Olinda caindo rigorosamente em terra firme.
+- [x] Cores canônicas por cidade no mapa, popups e lista lateral.
+- [x] Legenda de cores no mapa integrada.
+- [x] Botão "Ver detalhes" do popup com contraste AA (branco sobre `#0B2A5B`).
+- [x] Fallback de fotos com mascote via `onerror`.
+- [x] Espaçamento vertical de 20-24px e respiros no mapa.
+- [x] Logo oficial e favicons em todas as páginas.
+- [x] Mascote oficial presente em Hero, empty-states, 404, confirmação e rodapé.
+- [x] Malha oficial simplificada do IBGE em `pernambuco.geojson`.

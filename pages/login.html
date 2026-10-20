@@ -6,6 +6,10 @@
     <meta name="description" content="Acesse sua conta no PDH - Portal de Descoberta Histórica ou acesse a área administrativa de curadoria.">
     <title>Entrar | PDH Portal de Descoberta Histórica</title>
 
+    <!-- Favicon Oficial -->
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="../assets/img/apple-touch-icon-180x180.png">
+
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
@@ -17,9 +21,9 @@
     <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
-                <div class="brand-logo-icon">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <picture>
+                    <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="44" height="44">
+                </picture>
                 <div class="brand-text">
                     <span class="brand-title">PDH</span>
                     <span class="brand-subtitle">Portal Histórico</span>
@@ -44,9 +48,7 @@
         <div style="max-width: 440px; width: 100%;">
             
             <div style="text-align: center; margin-bottom: var(--space-6);">
-                <div class="brand-logo-icon" style="width: 56px; height: 56px; margin: 0 auto var(--space-3) auto;">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width: 32px; height: 32px;"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
-                </div>
+                <img src="../assets/img/logo.png" alt="Logo PDH" width="68" height="68" style="margin: 0 auto var(--space-3) auto; display: block;">
                 <h1>Acesse sua Conta</h1>
                 <p style="color: var(--color-text-muted); font-size: 0.95rem;">
                     Entre para salvar seus monumentos favoritos ou gerenciar o acervo histórico (curadores).
@@ -86,8 +88,11 @@
 
     <!-- RODAPÉ -->
     <footer class="site-footer" style="margin-top: auto;" role="contentinfo">
-        <div class="container footer-bottom">
+        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+            <div class="footer-mascote" aria-hidden="true">
+                <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
+            </div>
         </div>
     </footer>
 
