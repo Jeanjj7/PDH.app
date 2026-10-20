@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="PDH - Portal de Descoberta Histórica. Plataforma interativa e acessível para catalogação, localização e democratização do patrimônio histórico de Recife, Olinda e Pernambuco. Projeto UniFAFIRE / ODS 11.">
+    <meta name="author" content="UniFAFIRE - Projeto Integrador">
+    <title>PDH – Portal de Descoberta Histórica | Explore o Patrimônio de Pernambuco</title>
+
+    <!-- Open Graph / Redes Sociais -->
+    <meta property="og:title" content="PDH – Portal de Descoberta Histórica">
+    <meta property="og:description" content="Descubra a história. Explore o patrimônio de Pernambuco em mapas interativos e fotos acessíveis.">
+    <meta property="og:type" content="website">
+
+    <!-- CSS do Projeto -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/map.css">
+
+    <!-- Leaflet & Leaflet.markercluster (CDNs públicas gratuitas) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+</head>
+<body>
+    <!-- Acessibilidade: Pular para o Conteúdo Principal (RNF05) -->
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO E NAVEGAÇÃO -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="index.html" class="brand-link" aria-label="PDH - Portal de Descoberta Histórica - Página Inicial">
+                <div class="brand-logo-icon" aria-hidden="true">
+                    <!-- Ícone estilizado: Lente investigativa sobre pórtico histórico clássico -->
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        <path d="M11 7v8M7 11h8"></path>
+                    </svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Portal de Descoberta Histórica</span>
+                </div>
+            </a>
+
+            <!-- Menu Principal para Desktop -->
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="index.html" class="nav-link active" aria-current="page">Início</a></li>
+                    <li><a href="pages/mapa.html" class="nav-link">Mapa de PE</a></li>
+                    <li><a href="pages/busca.html" class="nav-link">Explorar Acervo</a></li>
+                    <li><a href="pages/denuncia.html" class="nav-link">Denunciar Dano</a></li>
+                    <li><a href="#sobre" class="nav-link">Sobre o Projeto</a></li>
+                </ul>
+            </nav>
+
+            <!-- Ações de Autenticação -->
+            <div class="nav-actions">
+                <!-- Gerenciado dinamicamente por auth.js -->
+                <a href="pages/login.html" class="btn btn-outline btn-sm">Entrar</a>
+                <a href="pages/cadastro.html" class="btn btn-primary btn-sm">Cadastre-se</a>
+            </div>
+
+            <!-- Botão Mobile Hambúrguer -->
+            <button class="mobile-toggle" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+
+        <!-- Gaveta de Navegação Mobile -->
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
+            <ul class="mobile-nav-list">
+                <li><a href="index.html" class="nav-link active">Início</a></li>
+                <li><a href="pages/mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="pages/busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="pages/denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+                <li><a href="#sobre" class="nav-link">Sobre o Projeto</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-principal" class="main-content" role="main">
+        
+        <!-- SEÇÃO HERO -->
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div class="hero-pill">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    UniFAFIRE • Alinhado ao ODS 11 (Cidades Sustentáveis)
+                </div>
+                <h1 id="hero-title" class="hero-title">
+                    Descubra a história.<br>
+                    <span>Explore o patrimônio.</span>
+                </h1>
+                <p class="hero-subtitle">
+                    A plataforma aberta para catalogar, localizar e democratizar o patrimônio histórico de Recife, Olinda e do estado de Pernambuco. Informação validada e acessível para todos.
+                </p>
+
+                <!-- Barra de Busca Rápida Hero -->
+                <form action="pages/busca.html" method="GET" style="max-width: 650px; margin-bottom: var(--space-6);" role="search">
+                    <div style="display: flex; gap: var(--space-2); background: #ffffff; padding: 6px; border-radius: var(--radius-md); box-shadow: var(--shadow-lg);">
+                        <label for="busca-rapida" class="sr-only">Pesquisar monumentos ou cidades</label>
+                        <input type="search" id="busca-rapida" name="q" class="form-control" placeholder="Buscar por monumento, forte, igreja, museu..." style="border: none; box-shadow: none;">
+                        <button type="submit" class="btn btn-gold" aria-label="Pesquisar">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                            Buscar
+                        </button>
+                    </div>
+                </form>
+
+                <div class="hero-actions">
+                    <a href="#secao-mapa" class="btn btn-gold btn-lg">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+                        Explorar no Mapa
+                    </a>
+                    <a href="pages/busca.html" class="btn btn-outline btn-lg" style="color: #FFFFFF; border-color: rgba(255,255,255,0.4);">
+                        Ver Todos os Patrimônios
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO PRINCIPAL: MAPA INTERATIVO DE PERNAMBUCO -->
+        <section id="secao-mapa" class="container" style="padding-top: var(--space-12); padding-bottom: var(--space-12);" aria-labelledby="mapa-titulo">
+            <div style="margin-bottom: var(--space-6); text-align: center;">
+                <span class="badge badge-heritage">Funcionalidade Principal</span>
+                <h2 id="mapa-titulo" style="margin-top: var(--space-2);">Mapa Histórico de Pernambuco</h2>
+                <p style="color: var(--color-text-muted); max-width: 650px; margin: 0 auto;">
+                    Navegue pelas fortificações litorâneas, igrejas barrocas, solares coloniais e marcos da história espalhados por todo o estado.
+                </p>
+            </div>
+
+            <div class="map-layout map-layout-with-sidebar">
+                <!-- Coluna do Mapa -->
+                <div style="display: flex; flex-direction: column;">
+                    <!-- Barra de Ferramentas / Filtros -->
+                    <div class="map-toolbar">
+                        <div class="map-filters">
+                            <label for="filtro-busca" class="sr-only">Filtrar por nome do patrimônio</label>
+                            <input type="search" id="filtro-busca" class="form-control map-search-input" placeholder="Filtrar por nome...">
+
+                            <label for="filtro-cidade" class="sr-only">Filtrar por cidade</label>
+                            <select id="filtro-cidade" class="form-control map-select">
+                                <option value="">Todas as Cidades</option>
+                                <option value="Recife">Recife</option>
+                                <option value="Olinda">Olinda</option>
+                                <option value="Igarassu">Igarassu</option>
+                                <option value="Ilha de Itamaracá">Ilha de Itamaracá</option>
+                                <option value="Cabo de Santo Agostinho">Cabo de Santo Agostinho</option>
+                                <option value="Ipojuca">Ipojuca</option>
+                                <option value="Goiana">Goiana</option>
+                                <option value="Caruaru">Caruaru</option>
+                                <option value="Garanhuns">Garanhuns</option>
+                                <option value="Triunfo">Triunfo</option>
+                                <option value="Petrolina">Petrolina</option>
+                                <option value="Fernando de Noronha">Fernando de Noronha</option>
+                            </select>
+
+                            <label for="filtro-categoria" class="sr-only">Filtrar por categoria</label>
+                            <select id="filtro-categoria" class="form-control map-select">
+                                <option value="">Todas as Categorias</option>
+                                <option value="fortificacoes">Fortificações</option>
+                                <option value="templos-religiosos">Templos Religiosos</option>
+                                <option value="casarios-coloniais">Casarios Coloniais</option>
+                                <option value="pontes">Pontes</option>
+                                <option value="museus">Museus</option>
+                                <option value="pracas">Praças</option>
+                            </select>
+
+                            <!-- Filtros rápidos de 1 clique (RF11, RF12) -->
+                            <button id="btn-filtro-recife" class="btn btn-outline btn-sm">Recife</button>
+                            <button id="btn-filtro-olinda" class="btn btn-outline btn-sm">Olinda</button>
+                            <button id="btn-filtro-todos" class="btn btn-primary btn-sm">Todos</button>
+                        </div>
+
+                        <div class="map-meta-bar">
+                            <span id="mapa-contador" class="map-counter-badge">Carregando...</span>
+                            <button id="btn-minha-localizacao" class="btn btn-outline btn-sm" title="Centralizar na sua localização atual">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 16 12 12 8"/></svg>
+                                Minha Localização
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Visualizador do Leaflet -->
+                    <div class="map-viewport-container">
+                        <div id="mapa-interativo" role="region" aria-label="Mapa interativo do estado de Pernambuco"></div>
+                    </div>
+                </div>
+
+                <!-- Painel Lateral Sincronizado de Patrimônios -->
+                <aside class="map-sidebar" aria-label="Lista de patrimônios exibidos no mapa">
+                    <div class="map-sidebar-header">
+                        <h3 style="font-size: 1.05rem; margin: 0; color: var(--color-primary-dark);">Patrimônios na Região</h3>
+                        <a href="pages/mapa.html" class="btn btn-outline btn-sm" title="Abrir em tela cheia">Expandir</a>
+                    </div>
+                    <div id="mapa-sidebar-list" class="map-sidebar-list">
+                        <!-- Itens renderizados dinamicamente pelo mapa.js -->
+                    </div>
+                </aside>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CATEGORIAS DO ACERVO -->
+        <section class="container" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" aria-labelledby="cat-titulo">
+            <div style="text-align: center; margin-bottom: var(--space-8);">
+                <h2 id="cat-titulo">Categorias do Patrimônio</h2>
+                <p style="color: var(--color-text-muted);">Explore a diversidade arquitetônica e cultural do acervo pernambucano</p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--space-4);">
+                <a href="pages/busca.html?categoria=fortificacoes" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--color-primary-subtle); color: var(--color-primary); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 21V9l4-4 4 4v12"/><path d="M12 9l4-4 4 4v12"/><path d="M2 21h20"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Fortificações</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Fortes e baluartes</span>
+                </a>
+
+                <a href="pages/busca.html?categoria=templos-religiosos" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--color-terracotta-light); color: var(--color-terracotta); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v6m-3-3h6"/><path d="M4 22V9l8-5 8 5v13H4z"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Templos</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Igrejas e conventos</span>
+                </a>
+
+                <a href="pages/busca.html?categoria=casarios-coloniais" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--color-gold-light); color: var(--color-gold-dark); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Casarios</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Solares e teatros</span>
+                </a>
+
+                <a href="pages/busca.html?categoria=pontes" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: #E2F0F9; color: #1B5886; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 18c3-3 7-5 9-5s6 2 9 5"/><path d="M3 11h18"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Pontes</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Engenharia histórica</span>
+                </a>
+
+                <a href="pages/busca.html?categoria=museus" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: var(--color-turquoise-light); color: var(--color-turquoise); display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 10h20"/><path d="M12 2l10 5H2l10-5z"/><path d="M4 10v9"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Museus</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Memória e cultura</span>
+                </a>
+
+                <a href="pages/busca.html?categoria=pracas" class="btn btn-outline" style="display: flex; flex-direction: column; padding: var(--space-6) var(--space-3); height: 100%; text-decoration: none; border-radius: var(--radius-lg); text-align: center; gap: var(--space-3);">
+                    <div style="width: 52px; height: 52px; border-radius: var(--radius-full); background: #E6F5EA; color: #23783B; display: flex; align-items: center; justify-content: center; margin: 0 auto;">
+                        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2a10 10 0 1 0 10 10"/></svg>
+                    </div>
+                    <strong style="color: var(--color-primary-dark); font-size: 1.05rem;">Praças</strong>
+                    <span style="font-size: 0.8rem; color: var(--color-text-muted);">Espaços cívicos</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: CONTEXTO INSTITUCIONAL (UniFAFIRE & ODS 11) -->
+        <section id="sobre" style="background-color: var(--color-surface); border-top: 1px solid var(--color-border); border-bottom: 1px solid var(--color-border); padding: var(--space-12) 0;">
+            <div class="container" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--space-8); align-items: center;">
+                <div>
+                    <span class="badge badge-heritage">Projeto Integrador UniFAFIRE</span>
+                    <h2 style="margin-top: var(--space-2); margin-bottom: var(--space-4);">Educação, Patrimônio e Cidadania</h2>
+                    <p style="color: var(--color-text-main);">
+                        O <strong>PDH (Portal de Descoberta Histórica)</strong> nasceu como Projeto Integrador no UniFAFIRE (Recife-PE) para resolver um problema crônico: as informações sobre nossos monumentos encontram-se dispersas, desatualizadas ou inacessíveis à população.
+                    </p>
+                    <p style="color: var(--color-text-muted);">
+                        Alinhado ao <strong>Objetivo de Desenvolvimento Sustentável 11 (Cidades e Comunidades Sustentáveis - Meta 11.4)</strong>, o portal fortalece os esforços para proteger e salvaguardar o patrimônio cultural e natural da humanidade.
+                    </p>
+                    <div style="display: flex; gap: var(--space-4); margin-top: var(--space-6);">
+                        <a href="pages/denuncia.html" class="btn btn-primary">
+                            Cuidar do Patrimônio (Denúncia)
+                        </a>
+                        <a href="pages/busca.html" class="btn btn-outline">
+                            Explorar Acervo Completo
+                        </a>
+                    </div>
+                </div>
+
+                <div style="background: var(--color-bg); padding: var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border);">
+                    <h3 style="font-size: 1.25rem; margin-bottom: var(--space-3); color: var(--color-primary);">Nossos Compromissos</h3>
+                    <ul style="list-style: none; display: flex; flex-direction: column; gap: var(--space-3);">
+                        <li style="display: flex; gap: var(--space-3); align-items: flex-start;">
+                            <span style="color: var(--color-gold); font-size: 1.2rem; font-weight: bold;">✓</span>
+                            <span><strong>Rigor Histórico:</strong> Resumos contextualizados com fontes oficiais do IPHAN, Fundarpe e acervos acadêmicos.</span>
+                        </li>
+                        <li style="display: flex; gap: var(--space-3); align-items: flex-start;">
+                            <span style="color: var(--color-gold); font-size: 1.2rem; font-weight: bold;">✓</span>
+                            <span><strong>Acessibilidade Universal:</strong> Contraste WCAG AA, textos alternativos para imagens e navegação por teclado.</span>
+                        </li>
+                        <li style="display: flex; gap: var(--space-3); align-items: flex-start;">
+                            <span style="color: var(--color-gold); font-size: 1.2rem; font-weight: bold;">✓</span>
+                            <span><strong>Privacidade & LGPD:</strong> Acesso aberto e gratuito sem login forçado; canal de denúncias sem coleta de dados sensíveis.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ INSTITUCIONAL -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: var(--space-3);">
+                        <div class="brand-logo-icon" style="width: 36px; height: 36px;">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                        </div>
+                        <span style="font-family: var(--font-heading); font-size: 1.25rem; color: #FFFFFF; font-weight: 700;">PDH</span>
+                    </div>
+                    <p style="font-size: 0.88rem; color: #A0B2C6; line-height: 1.5;">
+                        "Descubra a história. Explore o patrimônio."<br>
+                        Plataforma acadêmica e cidadã desenvolvida no UniFAFIRE (Recife-PE).
+                    </p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Navegação</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Página Inicial</a></li>
+                        <li><a href="pages/mapa.html">Mapa do Estado de Pernambuco</a></li>
+                        <li><a href="pages/busca.html">Catálogo de Monumentos</a></li>
+                        <li><a href="pages/denuncia.html">Canal de Denúncia de Vandalismo</a></li>
+                        <li><a href="pages/login.html">Área do Curador / Login</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Órgãos e Parcerias</h4>
+                    <ul class="footer-links">
+                        <li><a href="https://www.gov.br/iphan" target="_blank" rel="noopener">IPHAN - Instituto do Patrimônio Histórico e Artístico Nacional</a></li>
+                        <li><a href="http://www.fundarpe.pe.gov.br" target="_blank" rel="noopener">Fundarpe - Governo de Pernambuco</a></li>
+                        <li><a href="https://recife.pe.gov.br" target="_blank" rel="noopener">Prefeitura da Cidade do Recife</a></li>
+                        <li><a href="https://olinda.pe.gov.br" target="_blank" rel="noopener">Prefeitura Municipal de Olinda</a></li>
+                        <li><a href="https://unifafire.edu.br" target="_blank" rel="noopener">UniFAFIRE Centro Universitário</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>ODS 11 & Diretrizes</h4>
+                    <p style="font-size: 0.85rem; color: #A0B2C6; line-height: 1.5;">
+                        Meta 11.4: Fortalecer esforços para proteger e salvaguardar o patrimônio cultural e natural do mundo. Dados abertos em conformidade com a LGPD (Lei nº 13.709/2018).
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE (Recife-PE). Todos os direitos reservados.</p>
+                <p>Desenvolvido com padrões abertos: HTML5, CSS3, ES Modules, Leaflet e OpenStreetMap.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts de Terceiros (Leaflet e Plugins) -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- Módulos da Aplicação PDH -->
+    <script type="module">
+        import { initAuthNav } from './js/auth.js';
+        import { MapaPDH } from './js/mapa.js';
+        import { setupFiltros } from './js/filtros.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Inicializa barra de navegação com estado do usuário
+            await initAuthNav();
+
+            // Inicializa Mapa Interativo de Pernambuco
+            const mapa = new MapaPDH({
+                containerId: 'mapa-interativo',
+                sidebarListId: 'mapa-sidebar-list',
+                counterId: 'mapa-contador'
+            });
+            await mapa.init();
+
+            // Conecta filtros com o mapa interativo
+            setupFiltros({
+                searchInputId: 'filtro-busca',
+                cidadeSelectId: 'filtro-cidade',
+                categoriaSelectId: 'filtro-categoria',
+                btnRecifeId: 'btn-filtro-recife',
+                btnOlindaId: 'btn-filtro-olinda',
+                btnTodosId: 'btn-filtro-todos',
+                contadorId: 'mapa-contador',
+                onFilterChange: (filtros) => {
+                    mapa.atualizarPatrimonios(filtros);
+                }
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Seus patrimônios históricos favoritos salvos no PDH. Organize suas visitas e pesquisas.">
+    <title>Meus Favoritos | PDH Portal de Descoberta Histórica</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <a href="#conteudo-favoritos" class="skip-link">Pular para os favoritos</a>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
+                <div class="brand-logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Meus Favoritos</span>
+                </div>
+            </a>
+
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="mapa.html" class="nav-link">Mapa de PE</a></li>
+                    <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                    <li><a href="denuncia.html" class="nav-link">Denunciar Dano</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions"></div>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-favoritos" class="container main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" role="main">
+        <header style="margin-bottom: var(--space-6);">
+            <h1>Meus Patrimônios Salvos</h1>
+            <p style="color: var(--color-text-muted);">
+                Acompanhe e acesse rapidamente os monumentos e sítios históricos que você favoritou.
+            </p>
+        </header>
+
+        <div id="favoritos-guard" style="display: none; text-align: center; padding: var(--space-12); background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid var(--color-border);">
+            <h3>Login Necessário</h3>
+            <p style="color: var(--color-text-muted); margin-bottom: var(--space-5);">Para salvar e visualizar seus patrimônios favoritos, acesse sua conta de visitante.</p>
+            <a href="login.html" class="btn btn-primary">Fazer Login</a>
+            <a href="cadastro.html" class="btn btn-outline" style="margin-left: 8px;">Criar Conta</a>
+        </div>
+
+        <div id="favoritos-container">
+            <div id="grid-favoritos" class="patrimonio-grid"></div>
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+        </div>
+    </footer>
+
+    <!-- Módulo da Página -->
+    <script type="module">
+        import { initAuthNav, getCurrentUser } from '../js/auth.js';
+        import { getFavoritos, getPatrimonioById, toggleFavorito } from '../js/patrimonios.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuthNav();
+            const user = await getCurrentUser();
+
+            const guardEl = document.getElementById('favoritos-guard');
+            const gridEl = document.getElementById('grid-favoritos');
+
+            if (!user) {
+                guardEl.style.display = 'block';
+                return;
+            }
+
+            async function carregarLista() {
+                const favIds = await getFavoritos();
+
+                if (favIds.length === 0) {
+                    gridEl.innerHTML = `
+                        <div class="empty-state" style="grid-column: 1 / -1;">
+                            <svg class="capivara-mascote" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <ellipse cx="50" cy="55" rx="35" ry="25" fill="#B84A28" opacity="0.8"/>
+                                <circle cx="70" cy="40" r="16" fill="#C69214"/>
+                                <circle cx="76" cy="38" r="3" fill="#122B49"/>
+                                <circle cx="75" cy="48" r="4" fill="#122B49"/>
+                                <ellipse cx="68" cy="28" rx="4" ry="7" fill="#B84A28"/>
+                            </svg>
+                            <h3 class="empty-state-title">Nenhum patrimônio salvo ainda</h3>
+                            <p class="empty-state-desc">Você ainda não adicionou nenhum monumento aos seus favoritos. Explore o acervo ou o mapa de Pernambuco!</p>
+                            <a href="busca.html" class="btn btn-primary">Explorar Acervo</a>
+                        </div>
+                    `;
+                    return;
+                }
+
+                const promessas = favIds.map(id => getPatrimonioById(id));
+                const patrimonios = (await Promise.all(promessas)).filter(Boolean);
+
+                gridEl.innerHTML = patrimonios.map(p => `
+                    <article class="patrimonio-card" data-id="${p.id_patrimonio}">
+                        <div class="patrimonio-card-media">
+                            <img src="${p.foto_principal || 'https://images.unsplash.com/photo-1541872703-74c5e44368f9?auto=format&fit=crop&w=600&q=80'}" 
+                                 alt="${p.texto_alternativo || `Foto de ${p.nome}`}" 
+                                 class="patrimonio-card-img" 
+                                 loading="lazy">
+                            <div class="patrimonio-card-badges">
+                                <span class="badge badge-category">${p.categoria}</span>
+                                <button class="patrimonio-fav-btn active" 
+                                        data-remove-id="${p.id_patrimonio}"
+                                        title="Remover dos favoritos">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="patrimonio-card-body">
+                            <div class="patrimonio-card-meta">
+                                <span class="badge badge-city">${p.cidade} - PE</span>
+                            </div>
+                            <h3 class="patrimonio-card-title">
+                                <a href="patrimonio.html?id=${p.id_patrimonio}">${p.nome}</a>
+                            </h3>
+                            <p class="patrimonio-card-summary">${p.resumo_historico}</p>
+                            <div class="patrimonio-card-footer">
+                                <a href="patrimonio.html?id=${p.id_patrimonio}" class="btn btn-outline btn-sm" style="width: 100%;">
+                                    Ver Detalhes Completos
+                                </a>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                gridEl.querySelectorAll('[data-remove-id]').forEach(btn => {
+                    btn.addEventListener('click', async (e) => {
+                        e.preventDefault();
+                        const id = btn.getAttribute('data-remove-id');
+                        await toggleFavorito(id);
+                        await carregarLista();
+                    });
+                });
+            }
+
+            await carregarLista();
+        });
+    </script>
+</body>
+</html>

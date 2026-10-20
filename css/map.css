@@ -1,0 +1,322 @@
+/* ==============================================================================
+   PDH - Portal de Descoberta Histórica
+   Projeto Integrador UniFAFIRE (Recife-PE) | ODS 11
+   Arquivo: css/map.css
+   Descrição: Estilos do Mapa Interativo Leaflet de Pernambuco, Popups e Marcadores
+   ============================================================================== */
+
+/* Layout do Container de Mapa */
+.map-layout {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-surface);
+    border-radius: var(--radius-xl);
+    border: 1px solid var(--color-border);
+    box-shadow: var(--shadow-md);
+    overflow: hidden;
+}
+
+@media (min-width: 992px) {
+    .map-layout-with-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        min-height: 720px;
+    }
+}
+
+/* Barra de Filtros do Mapa */
+.map-toolbar {
+    background: var(--color-surface);
+    padding: var(--space-4) var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    justify-content: space-between;
+    z-index: 10;
+}
+
+.map-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    align-items: center;
+    flex: 1;
+}
+
+.map-search-input {
+    min-width: 200px;
+    flex: 1;
+}
+
+.map-select {
+    min-width: 150px;
+}
+
+.map-meta-bar {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--color-text-muted);
+}
+
+.map-counter-badge {
+    background-color: var(--color-primary-subtle);
+    color: var(--color-primary);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-full);
+    font-weight: 700;
+}
+
+/* Elemento do Mapa Leaflet */
+.map-viewport-container {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    min-height: 420px;
+}
+
+/* Na página dedicada ao mapa em mobile, usar 100vh dinâmico */
+.map-page-viewport {
+    height: calc(100vh - var(--header-height) - 75px);
+    min-height: 520px;
+}
+
+#mapa-interativo, #mapa-pe-home {
+    width: 100%;
+    height: 100%;
+    background-color: #E6EDF2;
+}
+
+/* Painel Lateral de Patrimônios (Sincronizado) */
+.map-sidebar {
+    background-color: var(--color-bg);
+    border-top: 1px solid var(--color-border);
+    display: flex;
+    flex-direction: column;
+    max-height: 450px;
+}
+
+@media (min-width: 992px) {
+    .map-sidebar {
+        border-top: none;
+        border-left: 1px solid var(--color-border);
+        max-height: 720px;
+    }
+}
+
+.map-sidebar-header {
+    padding: var(--space-4) var(--space-5);
+    background-color: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.map-sidebar-list {
+    overflow-y: auto;
+    padding: var(--space-3);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    flex: 1;
+}
+
+.map-sidebar-item {
+    background: var(--color-surface);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    padding: var(--space-3);
+    display: flex;
+    gap: var(--space-3);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.map-sidebar-item:hover,
+.map-sidebar-item:focus-visible,
+.map-sidebar-item.highlighted {
+    border-color: var(--color-gold);
+    box-shadow: var(--shadow-sm);
+    transform: translateX(3px);
+    background-color: #FFFDF9;
+}
+
+.map-sidebar-thumb {
+    width: 72px;
+    height: 72px;
+    border-radius: var(--radius-sm);
+    object-fit: cover;
+    flex-shrink: 0;
+    background-color: var(--color-bg-alt);
+}
+
+.map-sidebar-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+.map-sidebar-title {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.map-sidebar-city {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+/* Customização dos Marcadores Leaflet com Cores PDH */
+.pdh-marker-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 38px;
+    height: 38px;
+    border-radius: var(--radius-full);
+    background: var(--color-primary);
+    color: #FFFFFF;
+    box-shadow: 0 4px 10px rgba(18, 43, 73, 0.4);
+    border: 2.5px solid #FFFFFF;
+    transition: transform var(--transition-fast);
+}
+
+.pdh-marker-icon:hover,
+.pdh-marker-icon.highlight {
+    transform: scale(1.22);
+    border-color: var(--color-gold);
+    z-index: 1000 !important;
+}
+
+.pdh-marker-icon svg {
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+}
+
+/* Marcadores temáticos por categoria */
+.pdh-marker-fortificacoes { background: var(--color-primary); }
+.pdh-marker-templos-religiosos { background: var(--color-terracotta); }
+.pdh-marker-casarios-coloniais { background: #8E4A49; }
+.pdh-marker-pontes { background: #2A6F97; }
+.pdh-marker-museus { background: var(--color-turquoise); }
+.pdh-marker-pracas { background: #2E7D32; }
+
+/* Customização de Clusters (Leaflet.markercluster) */
+.marker-cluster-small,
+.marker-cluster-medium,
+.marker-cluster-large {
+    background-color: rgba(18, 43, 73, 0.25) !important;
+}
+
+.marker-cluster-small div,
+.marker-cluster-medium div,
+.marker-cluster-large div {
+    background-color: var(--color-primary) !important;
+    color: #FFFFFF !important;
+    font-family: var(--font-body);
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* Customização dos Popups Leaflet */
+.leaflet-popup-content-wrapper {
+    padding: 0 !important;
+    border-radius: var(--radius-lg) !important;
+    overflow: hidden !important;
+    box-shadow: var(--shadow-xl) !important;
+    border: 1px solid var(--color-border);
+}
+
+.leaflet-popup-content {
+    margin: 0 !important;
+    line-height: 1.4 !important;
+    width: 290px !important;
+}
+
+.popup-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.popup-card-img-wrap {
+    width: 100%;
+    height: 140px;
+    position: relative;
+    background-color: var(--color-bg-alt);
+}
+
+.popup-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.popup-card-badge {
+    position: absolute;
+    top: var(--space-2);
+    left: var(--space-2);
+}
+
+.popup-card-body {
+    padding: var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+}
+
+.popup-card-title {
+    font-family: var(--font-heading);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--color-primary-dark);
+    margin: 0;
+}
+
+.popup-card-city {
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+}
+
+.popup-card-desc {
+    font-size: 0.85rem;
+    color: var(--color-text-main);
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+}
+
+.popup-card-footer {
+    padding-top: var(--space-2);
+}
+
+.leaflet-popup-close-button {
+    color: #FFFFFF !important;
+    background: rgba(0, 0, 0, 0.4) !important;
+    border-radius: var(--radius-full) !important;
+    width: 24px !important;
+    height: 24px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    top: 8px !important;
+    right: 8px !important;
+    transition: background var(--transition-fast) !important;
+}
+
+.leaflet-popup-close-button:hover {
+    background: rgba(0, 0, 0, 0.7) !important;
+}

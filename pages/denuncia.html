@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Canal cidadão de denúncia de danos e vandalismo ao patrimônio histórico em Pernambuco. Preservação com transparência e LGPD.">
+    <title>Canal de Denúncia de Vandalismo | PDH</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <a href="#conteudo-denuncia" class="skip-link">Pular para o formulário de denúncia</a>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
+                <div class="brand-logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Preservação Cidadã</span>
+                </div>
+            </a>
+
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="mapa.html" class="nav-link">Mapa de PE</a></li>
+                    <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                    <li><a href="denuncia.html" class="nav-link active" aria-current="page">Denunciar Dano</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link active">Canal de Denúncia</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-denuncia" class="container main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" role="main">
+        <div style="max-width: 760px; margin: 0 auto;">
+            
+            <header style="margin-bottom: var(--space-6);">
+                <span class="badge badge-heritage" style="background-color: var(--color-terracotta-light); color: var(--color-terracotta);">
+                    Preservação do Patrimônio • ODS 11.4
+                </span>
+                <h1 style="margin-top: var(--space-2); margin-bottom: var(--space-3);">Comunicação de Dano ou Vandalismo</h1>
+                <p style="color: var(--color-text-muted); font-size: 1.05rem;">
+                    Canal público e aberto para relatar depredações, pichações, fissuras estruturais ou abandono de monumentos históricos. As informações são moderadas e encaminhadas aos órgãos competentes (IPHAN, Fundarpe e Secretarias de Patrimônio).
+                </p>
+            </header>
+
+            <!-- Aviso LGPD e Segurança (RNF06) -->
+            <div class="alert alert-info">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+                <div>
+                    <strong>Proteção de Dados (LGPD):</strong>
+                    Sua manifestação é anônima. Não solicitamos nem armazenamos CPF, dados bancários ou quaisquer informações pessoais sensíveis. Você receberá um número de protocolo exclusivo para acompanhamento.
+                </div>
+            </div>
+
+            <!-- Formulário de Denúncia (RF13) -->
+            <form id="form-denuncia" style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+                
+                <!-- Patrimônio Afetado -->
+                <div class="form-group">
+                    <label for="denuncia-patrimonio" class="form-label">
+                        Patrimônio Histórico Atingido <span class="required">*</span>
+                    </label>
+                    <select id="denuncia-patrimonio" class="form-control" required>
+                        <option value="">Selecione o monumento...</option>
+                    </select>
+                    <span class="form-helper">Selecione o monumento histórico cadastrado onde o dano foi constatado.</span>
+                </div>
+
+                <!-- Descrição do Dano -->
+                <div class="form-group">
+                    <label for="denuncia-descricao" class="form-label">
+                        Descrição Detalhada do Dano <span class="required">*</span>
+                    </label>
+                    <textarea id="denuncia-descricao" class="form-control" required placeholder="Descreva o que ocorreu (ex.: pichação no frontão lateral, azulejos quebrados, grades soltas, lixo acumulado)..." style="min-height: 140px;"></textarea>
+                    <span class="form-helper">Seja o mais específico possível quanto à localização exata da ocorrência no imóvel.</span>
+                </div>
+
+                <!-- Foto de Evidência com Upload e Validação Rigorosa -->
+                <div class="form-group">
+                    <label for="denuncia-foto" class="form-label">
+                        Foto de Evidência (Opcional, porém recomendada)
+                    </label>
+                    <input type="file" id="denuncia-foto" class="form-control" accept="image/jpeg,image/png,image/webp">
+                    <span class="form-helper">Formatos aceitos: JPG, PNG ou WebP. Tamanho máximo permitido: 5MB.</span>
+                </div>
+
+                <!-- Pré-visualização da imagem -->
+                <div id="foto-preview-container" style="display: none; margin-bottom: var(--space-5);">
+                    <p style="font-size: 0.88rem; font-weight: 600; color: var(--color-primary-dark); margin-bottom: 6px;">Prévia da evidência:</p>
+                    <img id="foto-preview-img" src="" alt="Prévia da evidência de dano anexada" style="max-height: 240px; border-radius: var(--radius-md); border: 1px solid var(--color-border); object-fit: contain;">
+                </div>
+
+                <!-- Anti-Spam Captcha Challenge (Seção 8) -->
+                <div class="form-group" style="background: var(--color-bg); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                    <label style="display: flex; align-items: center; gap: var(--space-3); cursor: pointer; font-size: 0.95rem; font-weight: 600;">
+                        <input type="checkbox" id="captcha-check" required style="width: 20px; height: 20px; cursor: pointer;">
+                        <span>Confirmo que esta denúncia é verídica e não sou um robô.</span>
+                    </label>
+                    <span class="form-helper" style="margin-left: 32px;">Proteção anti-spam ativa e monitoramento contra disparos automatizados.</span>
+                </div>
+
+                <!-- Botão de Envio -->
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-4);">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                    Registrar Comunicação de Dano
+                </button>
+            </form>
+        </div>
+    </main>
+
+    <!-- Modal de Protocolo de Sucesso -->
+    <div id="modal-protocolo" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: var(--space-4);" role="dialog" aria-modal="true" aria-labelledby="modal-sucesso-titulo">
+        <div style="background: var(--color-surface); max-width: 520px; width: 100%; padding: var(--space-8); border-radius: var(--radius-xl); text-align: center; box-shadow: var(--shadow-xl); border: 2px solid var(--color-gold);">
+            <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-success-bg); color: var(--color-success); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto;">
+                <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            
+            <h2 id="modal-sucesso-titulo" style="font-size: 1.5rem; color: var(--color-primary-dark); margin-bottom: var(--space-2);">Comunicação Registrada!</h2>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-5);">
+                Obrigado por ajudar a proteger o patrimônio histórico de Pernambuco. O registro foi cadastrado como <strong>Pendente</strong> e será avaliado pelo curador responsável.
+            </p>
+
+            <div style="background: var(--color-bg); padding: var(--space-4); border-radius: var(--radius-md); border: 1px dashed var(--color-gold); margin-bottom: var(--space-6);">
+                <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--color-text-muted); display: block; margin-bottom: 4px;">Número do Protocolo</span>
+                <strong id="protocolo-numero" style="font-size: 1.6rem; color: var(--color-primary-dark); font-family: var(--font-mono); letter-spacing: 0.05em;">PDH-2026-000000</strong>
+            </div>
+
+            <button id="btn-fechar-protocolo" class="btn btn-primary" style="width: 100%;">
+                Concluir e Voltar
+            </button>
+        </div>
+    </div>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+            <p><a href="../index.html" style="color: #CED7E2;">Voltar à Página Inicial</a></p>
+        </div>
+    </footer>
+
+    <!-- Módulo da Página -->
+    <script type="module">
+        import { initAuthNav } from '../js/auth.js';
+        import { initDenunciaPage } from '../js/denuncias.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuthNav();
+            await initDenunciaPage();
+        });
+    </script>
+</body>
+</html>

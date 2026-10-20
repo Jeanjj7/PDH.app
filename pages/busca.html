@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Busca avançada no acervo de patrimônios históricos de Pernambuco. Filtre por monumentos de Recife, Olinda e dezenas de municípios.">
+    <title>Explorar Acervo Histórico | PDH</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+</head>
+<body>
+    <a href="#conteudo-principal" class="skip-link">Pular para o conteúdo principal</a>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" role="banner">
+        <div class="container navbar">
+            <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
+                <div class="brand-logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Explorar Acervo</span>
+                </div>
+            </a>
+
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="mapa.html" class="nav-link">Mapa de PE</a></li>
+                    <li><a href="busca.html" class="nav-link active" aria-current="page">Explorar Acervo</a></li>
+                    <li><a href="denuncia.html" class="nav-link">Denunciar Dano</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link active">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main id="conteudo-principal" class="container main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" role="main">
+        <header style="margin-bottom: var(--space-6);">
+            <h1>Catálogo de Bens e Patrimônios</h1>
+            <p style="color: var(--color-text-muted);">
+                Pesquise por palavras-chave, ordene por relevância ou data e filtre pelos acervos de Recife, Olinda e do estado.
+            </p>
+        </header>
+
+        <!-- Painel de Filtros e Busca -->
+        <section class="card" style="background: var(--color-surface); padding: var(--space-5); border-radius: var(--radius-lg); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); margin-bottom: var(--space-6);" aria-label="Filtros de Pesquisa">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--space-4); align-items: flex-end;">
+                <!-- Termo de busca (RF01) -->
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="filtro-busca" class="form-label">Palavra-chave:</label>
+                    <input type="search" id="filtro-busca" class="form-control" placeholder="Nome, termo histórico ou local...">
+                </div>
+
+                <!-- Município -->
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="filtro-cidade" class="form-label">Município:</label>
+                    <select id="filtro-cidade" class="form-control">
+                        <option value="">Todos os municípios</option>
+                    </select>
+                </div>
+
+                <!-- Categoria (RF07) -->
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="filtro-categoria" class="form-label">Categoria:</label>
+                    <select id="filtro-categoria" class="form-control">
+                        <option value="">Todas as categorias</option>
+                    </select>
+                </div>
+
+                <!-- Ordenação (RF02) -->
+                <div class="form-group" style="margin-bottom: 0;">
+                    <label for="filtro-ordem" class="form-label">Ordenar por:</label>
+                    <select id="filtro-ordem" class="form-control">
+                        <option value="relevance">Relevância / Destaques</option>
+                        <option value="nome-asc">Nome (A - Z)</option>
+                        <option value="nome-desc">Nome (Z - A)</option>
+                        <option value="ano-asc">Ano de Construção (Mais antigos)</option>
+                        <option value="ano-desc">Ano de Construção (Mais recentes)</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filtros Rápidos de 1 Clique (RF11, RF12) -->
+            <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); align-items: center; padding-top: var(--space-3); border-top: 1px solid var(--color-bg-alt);">
+                <span style="font-size: 0.82rem; font-weight: 700; color: var(--color-text-muted); text-transform: uppercase;">Atalhos:</span>
+                <button id="btn-filtro-recife" class="btn btn-outline btn-sm">Acervo Recife (RF11)</button>
+                <button id="btn-filtro-olinda" class="btn btn-outline btn-sm">Acervo Olinda (RF12)</button>
+                <button id="btn-filtro-todos" class="btn btn-primary btn-sm">Todos os Registros</button>
+            </div>
+        </section>
+
+        <!-- Barra de Status e Contagem -->
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-4);">
+            <span id="contador-patrimonios" style="font-weight: 700; color: var(--color-primary-dark); font-size: 1.05rem;">
+                Carregando acervo...
+            </span>
+        </div>
+
+        <!-- Grade de Resultados (Cards) -->
+        <div id="grid-resultados" class="patrimonio-grid" role="region" aria-live="polite" aria-label="Resultados da busca">
+            <!-- Preenchido dinamicamente por busca.js -->
+        </div>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="site-footer" role="contentinfo">
+        <div class="container footer-bottom">
+            <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
+            <p><a href="../index.html" style="color: #CED7E2;">Voltar à Página Inicial</a></p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script type="module">
+        import { initAuthNav } from '../js/auth.js';
+        import { initBuscaPage } from '../js/busca.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuthNav();
+            await initBuscaPage();
+        });
+    </script>
+</body>
+</html>

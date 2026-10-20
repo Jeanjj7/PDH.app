@@ -1,0 +1,92 @@
+/* ==============================================================================
+   PDH - Portal de Descoberta Histórica
+   Projeto Integrador UniFAFIRE (Recife-PE) | ODS 11
+   Arquivo: css/variables.css
+   Descrição: Design Tokens, Paleta Oficial e Sistema de Tipografia
+   ============================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap');
+
+:root {
+    /* --- PALETA OFICIAL PDH (Contraste testado WCAG AA/AAA) --- */
+    --color-primary-dark: #0A192F;      /* Azul Noturno Profundo */
+    --color-primary: #122B49;           /* Azul PDH Canônico */
+    --color-primary-light: #1E3F66;     /* Azul PDH Claro */
+    --color-primary-subtle: #EBF1F7;    /* Azul Névoa */
+
+    --color-gold: #C69214;              /* Ouro Patrimônio Canônico */
+    --color-gold-hover: #AA7B0C;        /* Ouro Escurecido para Hover */
+    --color-gold-light: #FBF4E4;        /* Ouro Suave para Destaques */
+    --color-gold-dark: #875F00;
+
+    --color-terracotta: #B84A28;        /* Terracota Colonial */
+    --color-terracotta-hover: #96381B;
+    --color-terracotta-light: #FBEFEA;
+
+    --color-turquoise: #0D828A;         /* Turquesa Recife */
+    --color-turquoise-hover: #086369;
+    --color-turquoise-light: #E4F5F6;
+
+    /* --- CORES DE SUPERFÍCIE E FUNDO HISTÓRICO --- */
+    --color-bg: #F7F4EE;                /* Areia Histórica Suave */
+    --color-bg-alt: #EFECE3;            /* Areia Envelhecida */
+    --color-surface: #FFFFFF;           /* Superfície Branca Pura */
+    --color-surface-elevated: #FFFFFF;
+    --color-border: #DCD6C8;            /* Borda Neutra Clara */
+    --color-border-focus: #122B49;
+
+    /* --- TIPOGRAFIA E TEXTO --- */
+    --color-text-main: #1A2433;         /* Contraste 13.5:1 sobre fundo claro */
+    --color-text-muted: #536277;        /* Contraste 5.2:1 (Passa WCAG AA) */
+    --color-text-light: #8A99AD;
+    --color-text-inverse: #FFFFFF;
+
+    /* --- FEEDBACK E STATUS --- */
+    --color-success: #1B7A43;
+    --color-success-bg: #EAF5EE;
+    --color-warning: #B36800;
+    --color-warning-bg: #FEF7E6;
+    --color-danger: #C02626;
+    --color-danger-bg: #FDF1F1;
+    --color-info: #0D828A;
+    --color-info-bg: #E4F5F6;
+
+    /* --- FAMÍLIAS TIPOGRÁFICAS --- */
+    --font-heading: 'Cinzel', serif, Georgia, 'Times New Roman';
+    --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* --- ESCALA DE ESPAÇAMENTO --- */
+    --space-1: 0.25rem;  /* 4px */
+    --space-2: 0.5rem;   /* 8px */
+    --space-3: 0.75rem;  /* 12px */
+    --space-4: 1rem;     /* 16px */
+    --space-5: 1.25rem;  /* 20px */
+    --space-6: 1.5rem;   /* 24px */
+    --space-8: 2rem;     /* 32px */
+    --space-10: 2.5rem;  /* 40px */
+    --space-12: 3rem;    /* 48px */
+    --space-16: 4rem;    /* 64px */
+
+    /* --- BORDER RADIUS --- */
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+    --radius-xl: 24px;
+    --radius-full: 9999px;
+
+    /* --- ELEVAÇÕES E SOMBRAS --- */
+    --shadow-sm: 0 1px 2px rgba(18, 43, 73, 0.05);
+    --shadow-md: 0 4px 12px rgba(18, 43, 73, 0.08);
+    --shadow-lg: 0 10px 25px rgba(18, 43, 73, 0.12);
+    --shadow-xl: 0 20px 40px rgba(18, 43, 73, 0.16);
+
+    /* --- TRANSIÇÕES --- */
+    --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 400ms cubic-bezier(0.4, 0, 0.2, 1);
+
+    /* --- CONTAINER MAX-WIDTH --- */
+    --container-max: 1240px;
+    --header-height: 72px;
+}

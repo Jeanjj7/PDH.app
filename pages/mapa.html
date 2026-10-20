@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Mapa Interativo de Patrimônios Históricos do Estado de Pernambuco - PDH UniFAFIRE. Localize monumentos, fortes, igrejas e museus em Recife, Olinda e interior.">
+    <title>Mapa Histórico de Pernambuco | PDH</title>
+
+    <link rel="stylesheet" href="../css/variables.css">
+    <link rel="stylesheet" href="../css/base.css">
+    <link rel="stylesheet" href="../css/components.css">
+    <link rel="stylesheet" href="../css/map.css">
+
+    <!-- Leaflet & Plugins -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
+</head>
+<body style="height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
+    <a href="#mapa-interativo" class="skip-link">Pular para o mapa interativo</a>
+
+    <!-- CABEÇALHO -->
+    <header class="site-header" role="banner" style="flex-shrink: 0;">
+        <div class="container navbar">
+            <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
+                <div class="brand-logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><path d="M11 7v8M7 11h8"/></svg>
+                </div>
+                <div class="brand-text">
+                    <span class="brand-title">PDH</span>
+                    <span class="brand-subtitle">Mapa de Pernambuco</span>
+                </div>
+            </a>
+
+            <nav role="navigation" aria-label="Navegação Principal">
+                <ul class="nav-menu">
+                    <li><a href="../index.html" class="nav-link">Início</a></li>
+                    <li><a href="mapa.html" class="nav-link active" aria-current="page">Mapa de PE</a></li>
+                    <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                    <li><a href="denuncia.html" class="nav-link">Denunciar Dano</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link active">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <!-- ÁREA DO MAPA EM TELA CHEIA (Mobile-First) -->
+    <div style="flex: 1; display: flex; flex-direction: column; overflow: hidden;">
+        <!-- Barra de Filtros Integrada -->
+        <div class="map-toolbar" style="flex-shrink: 0;">
+            <div class="map-filters">
+                <input type="search" id="filtro-busca" class="form-control map-search-input" placeholder="Buscar monumento...">
+                
+                <select id="filtro-cidade" class="form-control map-select">
+                    <option value="">Todas as Cidades</option>
+                    <option value="Recife">Recife</option>
+                    <option value="Olinda">Olinda</option>
+                    <option value="Igarassu">Igarassu</option>
+                    <option value="Ilha de Itamaracá">Ilha de Itamaracá</option>
+                    <option value="Cabo de Santo Agostinho">Cabo de Santo Agostinho</option>
+                    <option value="Ipojuca">Ipojuca</option>
+                    <option value="Goiana">Goiana</option>
+                    <option value="Caruaru">Caruaru</option>
+                    <option value="Garanhuns">Garanhuns</option>
+                    <option value="Triunfo">Triunfo</option>
+                    <option value="Petrolina">Petrolina</option>
+                    <option value="Fernando de Noronha">Fernando de Noronha</option>
+                </select>
+
+                <select id="filtro-categoria" class="form-control map-select">
+                    <option value="">Todas as Categorias</option>
+                    <option value="fortificacoes">Fortificações</option>
+                    <option value="templos-religiosos">Templos Religiosos</option>
+                    <option value="casarios-coloniais">Casarios Coloniais</option>
+                    <option value="pontes">Pontes</option>
+                    <option value="museus">Museus</option>
+                    <option value="pracas">Praças</option>
+                </select>
+
+                <button id="btn-filtro-recife" class="btn btn-outline btn-sm">Recife</button>
+                <button id="btn-filtro-olinda" class="btn btn-outline btn-sm">Olinda</button>
+                <button id="btn-filtro-todos" class="btn btn-primary btn-sm">Todos</button>
+            </div>
+
+            <div class="map-meta-bar">
+                <span id="mapa-contador" class="map-counter-badge">Carregando...</span>
+                <button id="btn-minha-localizacao" class="btn btn-outline btn-sm">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="12 8 8 12 12 16 16 12 8"/></svg>
+                    Minha Localização
+                </button>
+            </div>
+        </div>
+
+        <!-- Divisão: Mapa e Sidebar -->
+        <div style="flex: 1; display: flex; position: relative; overflow: hidden;">
+            <div id="mapa-interativo" style="flex: 1; width: 100%; height: 100%;" role="region" aria-label="Mapa do Estado de Pernambuco"></div>
+            
+            <aside id="mapa-sidebar-container" class="map-sidebar" style="width: 360px; height: 100%; border-left: 1px solid var(--color-border); z-index: 500; display: flex; flex-direction: column;">
+                <div class="map-sidebar-header">
+                    <h2 style="font-size: 1.05rem; margin: 0; color: var(--color-primary-dark);">Patrimônios Catalogados</h2>
+                </div>
+                <div id="mapa-sidebar-list" class="map-sidebar-list" style="overflow-y: auto;"></div>
+            </aside>
+        </div>
+    </div>
+
+    <!-- Scripts Leaflet -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+
+    <!-- Módulos da Aplicação -->
+    <script type="module">
+        import { initAuthNav } from '../js/auth.js';
+        import { MapaPDH } from '../js/mapa.js';
+        import { setupFiltros } from '../js/filtros.js';
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await initAuthNav();
+
+            const mapa = new MapaPDH({
+                containerId: 'mapa-interativo',
+                sidebarListId: 'mapa-sidebar-list',
+                counterId: 'mapa-contador'
+            });
+            await mapa.init();
+
+            setupFiltros({
+                searchInputId: 'filtro-busca',
+                cidadeSelectId: 'filtro-cidade',
+                categoriaSelectId: 'filtro-categoria',
+                btnRecifeId: 'btn-filtro-recife',
+                btnOlindaId: 'btn-filtro-olinda',
+                btnTodosId: 'btn-filtro-todos',
+                contadorId: 'mapa-contador',
+                onFilterChange: (filtros) => {
+                    mapa.atualizarPatrimonios(filtros);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
