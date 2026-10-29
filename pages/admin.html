@@ -77,6 +77,12 @@
         .admin-table tr:hover td {
             background-color: var(--color-bg);
         }
+        .photo-upload-box {
+            background: var(--color-bg);
+            padding: var(--space-4);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--color-border);
+        }
     </style>
 </head>
 <body>
@@ -112,19 +118,12 @@
     <!-- CONTEÚDO PRINCIPAL -->
     <main id="conteudo-admin" class="container main-content" style="padding-top: var(--space-8); padding-bottom: var(--space-12);" role="main">
         
-        <!-- Bloqueio para Não-Administradores (RN02, RNF04) -->
-        <div id="admin-auth-guard" style="display: none; text-align: center; padding: var(--space-12); background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid var(--color-border); max-width: 580px; margin: 0 auto;">
-            <div style="width: 64px; height: 64px; border-radius: var(--radius-full); background: var(--color-danger-bg); color: var(--color-danger); display: flex; align-items: center; justify-content: center; margin: 0 auto var(--space-4) auto;">
-                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
-            </div>
-            <h2>Acesso Restrito ao Curador</h2>
-            <p style="color: var(--color-text-muted); margin-bottom: var(--space-6);">
-                Esta área exige autenticação com privilégios de administrador/curador do PDH (definido na tabela <code>administrador</code> e protegido por RLS).
-            </p>
-            <a href="login.html" class="btn btn-primary">Fazer Login como Administrador</a>
+        <!-- Estado de Carregamento Inicial -->
+        <div id="admin-loading" style="text-align: center; padding: var(--space-12);">
+            <div style="font-size: 1.1rem; color: var(--color-text-muted);">Verificando credenciais administrativas...</div>
         </div>
 
-        <!-- Painel Autorizado -->
+        <!-- Painel Autorizado (Renderizado estritamente após confirmação de is_admin()) -->
         <div id="admin-panel-content" style="display: none;">
             
             <header style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: var(--space-4); margin-bottom: var(--space-6);">
@@ -136,27 +135,33 @@
                     </p>
                 </div>
 
-                <button id="btn-novo-patrimonio" class="btn btn-gold">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-                    Cadastrar Novo Patrimônio
-                </button>
+                <div style="display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap;">
+                    <button id="btn-novo-patrimonio" class="btn btn-gold">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Cadastrar Novo Patrimônio
+                    </button>
+                    <button id="btn-admin-logout" class="btn btn-outline" title="Encerrar sessão de administrador">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        Sair
+                    </button>
+                </div>
             </header>
 
             <!-- Abas do Painel -->
             <div class="admin-nav-tabs" role="tablist">
-                <button class="admin-tab-btn active" data-target="tab-patrimonios" role="tab">
+                <button class="admin-tab-btn active" data-target="tab-patrimonios" role="tab" id="tab-btn-patrimonios" aria-selected="true" aria-controls="tab-patrimonios">
                     Patrimônios Cadastrados (CRUD)
                 </button>
-                <button class="admin-tab-btn" data-target="tab-denuncias" role="tab">
+                <button class="admin-tab-btn" data-target="tab-denuncias" role="tab" id="tab-btn-denuncias" aria-selected="false" aria-controls="tab-denuncias">
                     Moderação de Denúncias
                 </button>
-                <button class="admin-tab-btn" data-target="tab-configuracao" role="tab">
+                <button class="admin-tab-btn" data-target="tab-configuracao" role="tab" id="tab-btn-configuracao" aria-selected="false" aria-controls="tab-configuracao">
                     Conectar Supabase Remoto
                 </button>
             </div>
 
             <!-- ABA 1: CRUD DE PATRIMÔNIOS -->
-            <div id="tab-patrimonios" class="admin-tab-pane active" role="tabpanel">
+            <div id="tab-patrimonios" class="admin-tab-pane active" role="tabpanel" aria-labelledby="tab-btn-patrimonios">
                 <div class="admin-table-container">
                     <table class="admin-table">
                         <thead>
@@ -178,7 +183,7 @@
             </div>
 
             <!-- ABA 2: MODERAÇÃO DE DENÚNCIAS DE VANDALISMO -->
-            <div id="tab-denuncias" class="admin-tab-pane" role="tabpanel">
+            <div id="tab-denuncias" class="admin-tab-pane" role="tabpanel" aria-labelledby="tab-btn-denuncias">
                 <div class="admin-table-container">
                     <table class="admin-table">
                         <thead>
@@ -199,7 +204,7 @@
             </div>
 
             <!-- ABA 3: CONEXÃO COM SUPABASE REMOTO -->
-            <div id="tab-configuracao" class="admin-tab-pane" role="tabpanel">
+            <div id="tab-configuracao" class="admin-tab-pane" role="tabpanel" aria-labelledby="tab-btn-configuracao">
                 <div style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); max-width: 680px;">
                     <h2 style="font-size: 1.3rem; margin-bottom: var(--space-3); color: var(--color-primary-dark);">Conexão com seu Projeto Supabase</h2>
                     <p style="color: var(--color-text-muted); font-size: 0.95rem; margin-bottom: var(--space-5);">
@@ -220,7 +225,7 @@
 
                         <div style="display: flex; gap: var(--space-3); margin-top: var(--space-6);">
                             <button type="submit" class="btn btn-primary">Salvar e Conectar</button>
-                            <button type="button" class="btn btn-outline" onclick="localStorage.removeItem('PDH_SUPABASE_CONFIG'); window.location.reload();">Redefinir para Dados Locais</button>
+                            <button type="button" class="btn btn-outline" id="btn-reset-config">Redefinir Configuração</button>
                         </div>
                     </form>
                 </div>
@@ -229,12 +234,12 @@
     </main>
 
     <!-- MODAL DE CADASTRO / EDIÇÃO DE PATRIMÔNIO (RF08, RF09, RN03, RN04) -->
-    <div id="modal-patrimonio" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: var(--space-4); overflow-y: auto;">
+    <div id="modal-patrimonio" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: var(--space-4); overflow-y: auto;" role="dialog" aria-modal="true" aria-labelledby="modal-patrimonio-titulo">
         <div style="background: var(--color-surface); max-width: 780px; width: 100%; max-height: 90vh; overflow-y: auto; padding: var(--space-8); border-radius: var(--radius-xl); box-shadow: var(--shadow-xl); border: 1px solid var(--color-border); margin: auto;">
             
             <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-6); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-4);">
                 <h2 id="modal-patrimonio-titulo" style="font-size: 1.4rem; color: var(--color-primary-dark); margin: 0;">Cadastrar Novo Patrimônio</h2>
-                <button type="button" id="btn-fechar-modal-patrimonio" style="background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--color-text-muted);">&times;</button>
+                <button type="button" id="btn-fechar-modal-patrimonio" aria-label="Fechar modal" style="background: none; border: none; font-size: 1.6rem; cursor: pointer; color: var(--color-text-muted); padding: 4px 8px;">&times;</button>
             </div>
 
             <form id="form-patrimonio">
@@ -242,17 +247,17 @@
 
                 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-4);">
                     <div class="form-group">
-                        <label for="patrimonio-nome" class="form-label">Nome do Patrimônio <span class="required">*</span></label>
+                        <label for="patrimonio-nome" class="form-label">Nome do Patrimônio <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" id="patrimonio-nome" class="form-control" required placeholder="Ex.: Forte das Cinco Pontas">
                     </div>
 
                     <div class="form-group">
-                        <label for="patrimonio-cidade" class="form-label">Município (PE) <span class="required">*</span></label>
+                        <label for="patrimonio-cidade" class="form-label">Município (PE) <span class="required" aria-hidden="true">*</span></label>
                         <select id="patrimonio-cidade" class="form-control" required></select>
                     </div>
 
                     <div class="form-group">
-                        <label for="patrimonio-categoria" class="form-label">Categoria <span class="required">*</span></label>
+                        <label for="patrimonio-categoria" class="form-label">Categoria <span class="required" aria-hidden="true">*</span></label>
                         <select id="patrimonio-categoria" class="form-control" required></select>
                     </div>
 
@@ -262,17 +267,17 @@
                     </div>
 
                     <div class="form-group">
-                        <label for="patrimonio-lat" class="form-label">Latitude Exata <span class="required">*</span></label>
+                        <label for="patrimonio-lat" class="form-label">Latitude Exata <span class="required" aria-hidden="true">*</span></label>
                         <input type="number" step="any" id="patrimonio-lat" class="form-control" required placeholder="Ex.: -8.071615">
                     </div>
 
                     <div class="form-group">
-                        <label for="patrimonio-lng" class="form-label">Longitude Exata <span class="required">*</span></label>
+                        <label for="patrimonio-lng" class="form-label">Longitude Exata <span class="required" aria-hidden="true">*</span></label>
                         <input type="number" step="any" id="patrimonio-lng" class="form-control" required placeholder="Ex.: -34.880556">
                     </div>
 
                     <div class="form-group" style="grid-column: 1 / -1;">
-                        <label for="patrimonio-endereco" class="form-label">Endereço Oficial Completo <span class="required">*</span></label>
+                        <label for="patrimonio-endereco" class="form-label">Endereço Oficial Completo <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" id="patrimonio-endereco" class="form-control" required placeholder="Logradouro, número, bairro, CEP">
                     </div>
 
@@ -282,31 +287,53 @@
                     </div>
 
                     <div class="form-group" style="grid-column: 1 / -1;">
-                        <label for="patrimonio-resumo" class="form-label">Resumo Histórico Contextualizado <span class="required">*</span></label>
-                        <textarea id="patrimonio-resumo" class="form-control" required placeholder="Narrativa histórica verificada sobre o monumento..."></textarea>
+                        <label for="patrimonio-resumo" class="form-label">Resumo Histórico Contextualizado <span class="required" aria-hidden="true">*</span></label>
+                        <textarea id="patrimonio-resumo" class="form-control" required placeholder="Narrativa histórica verificada sobre o monumento..." rows="4"></textarea>
                     </div>
 
                     <!-- RN04: Fonte institucional obrigatória -->
                     <div class="form-group" style="grid-column: 1 / -1;">
-                        <label for="patrimonio-fonte" class="form-label">Fonte Bibliográfica / Institucional Oficial (RN04) <span class="required">*</span></label>
+                        <label for="patrimonio-fonte" class="form-label">Fonte Bibliográfica / Institucional Oficial (RN04) <span class="required" aria-hidden="true">*</span></label>
                         <input type="text" id="patrimonio-fonte" class="form-control" required placeholder="Ex.: IPHAN - Processo nº 0165-T-38, Livro Histórico. Fundação Joaquim Nabuco.">
                     </div>
 
-                    <!-- RN03 e RNF05: Foto e Alt obrigatórios -->
-                    <div class="form-group">
-                        <label for="patrimonio-foto-url" class="form-label">URL da Foto Principal <span class="required">*</span></label>
-                        <input type="url" id="patrimonio-foto-url" class="form-control" required placeholder="https://...">
-                    </div>
+                    <!-- RN03 e RNF05: Foto e Alt obrigatórios com Upload para Supabase Storage -->
+                    <div class="form-group photo-upload-box" style="grid-column: 1 / -1;">
+                        <label class="form-label" style="font-weight: 700; margin-bottom: var(--space-2);">
+                            Fotografia Principal do Patrimônio (RN03/RNF05) <span class="required" aria-hidden="true">*</span>
+                        </label>
+                        <p style="font-size: 0.85rem; color: var(--color-text-muted); margin-bottom: var(--space-3);">
+                            Faça upload direto para o bucket <code>patrimonios</code> do Supabase Storage ou insira uma URL pública externa.
+                        </p>
 
-                    <div class="form-group">
-                        <label for="patrimonio-foto-alt" class="form-label">Texto Alternativo Acessível da Imagem (RN03/RNF05) <span class="required">*</span></label>
-                        <input type="text" id="patrimonio-foto-alt" class="form-control" required placeholder="Descrição detalhada para leitor de tela">
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); margin-bottom: var(--space-3);">
+                            <div>
+                                <label for="patrimonio-foto-file" class="form-label" style="font-size: 0.85rem;">Upload para o Supabase Storage:</label>
+                                <input type="file" id="patrimonio-foto-file" class="form-control" accept="image/jpeg,image/png,image/webp">
+                                <span id="upload-status" style="font-size: 0.8rem; display: block; margin-top: 4px;"></span>
+                            </div>
+
+                            <div>
+                                <label for="patrimonio-foto-url" class="form-label" style="font-size: 0.85rem;">URL Pública da Foto <span class="required" aria-hidden="true">*</span>:</label>
+                                <input type="url" id="patrimonio-foto-url" class="form-control" required placeholder="https://...">
+                            </div>
+                        </div>
+
+                        <div class="form-group" style="margin-bottom: var(--space-3);">
+                            <label for="patrimonio-foto-alt" class="form-label">Texto Alternativo Acessível da Imagem (WCAG AA) <span class="required" aria-hidden="true">*</span></label>
+                            <input type="text" id="patrimonio-foto-alt" class="form-control" required placeholder="Descrição detalhada para leitor de tela (ex.: Fachada do Forte em cantaria de pedra com quatro baluartes)">
+                        </div>
+
+                        <div id="foto-preview-container" style="display: none; align-items: center; gap: var(--space-3);">
+                            <img id="patrimonio-foto-preview" src="" alt="Prévia da foto" style="width: 72px; height: 72px; object-fit: cover; border-radius: var(--radius-md); border: 1px solid var(--color-border);">
+                            <span style="font-size: 0.85rem; color: var(--color-text-muted);">Prévia da imagem selecionada</span>
+                        </div>
                     </div>
                 </div>
 
                 <div style="display: flex; justify-content: flex-end; gap: var(--space-3); margin-top: var(--space-6); border-top: 1px solid var(--color-border); padding-top: var(--space-4);">
-                    <button type="button" class="btn btn-outline" onclick="document.getElementById('modal-patrimonio').style.display = 'none';">Cancelar</button>
-                    <button type="submit" class="btn btn-primary">Salvar no Acervo</button>
+                    <button type="button" class="btn btn-outline" id="btn-cancelar-modal-patrimonio">Cancelar</button>
+                    <button type="submit" id="btn-salvar-patrimonio" class="btn btn-primary">Salvar no Acervo</button>
                 </div>
             </form>
         </div>

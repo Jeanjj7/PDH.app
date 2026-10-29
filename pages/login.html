@@ -13,6 +13,62 @@
     <link rel="stylesheet" href="../css/variables.css">
     <link rel="stylesheet" href="../css/base.css">
     <link rel="stylesheet" href="../css/components.css">
+
+    <style>
+        .password-input-group {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .password-input-group .form-control {
+            padding-right: 46px;
+            width: 100%;
+        }
+        .btn-toggle-password {
+            position: absolute;
+            right: 8px;
+            background: none;
+            border: none;
+            color: var(--color-text-muted);
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: var(--radius-sm);
+            transition: color var(--transition-fast);
+        }
+        .btn-toggle-password:hover {
+            color: var(--color-primary);
+        }
+        .btn-toggle-password:focus-visible {
+            outline: 2px solid var(--color-gold);
+            outline-offset: 2px;
+        }
+        .forgot-password-link {
+            display: inline-block;
+            margin-top: var(--space-2);
+            font-size: 0.88rem;
+            color: var(--color-primary);
+            text-decoration: underline;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            font-family: inherit;
+        }
+        .forgot-password-link:hover {
+            color: var(--color-primary-dark);
+        }
+        .forgot-box {
+            margin-top: var(--space-4);
+            padding: var(--space-4);
+            background: var(--color-bg);
+            border-radius: var(--radius-md);
+            border: 1px solid var(--color-border);
+            display: none;
+        }
+    </style>
 </head>
 <body style="min-height: 100vh; display: flex; flex-direction: column;">
     <a href="#conteudo-login" class="skip-link">Pular para o formulário de login</a>
@@ -22,6 +78,7 @@
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
                 <picture>
+                    <source srcset="../assets/img/logo.webp" type="image/webp">
                     <img src="../assets/img/logo.png" alt="PDH – Portal de Descoberta Histórica" class="brand-logo-img" width="44" height="44">
                 </picture>
                 <div class="brand-text">
@@ -48,36 +105,72 @@
         <div style="max-width: 440px; width: 100%;">
             
             <div style="text-align: center; margin-bottom: var(--space-6);">
-                <img src="../assets/img/logo.png" alt="Logo PDH" width="68" height="68" style="margin: 0 auto var(--space-3) auto; display: block;">
+                <picture>
+                    <source srcset="../assets/img/logo.webp" type="image/webp">
+                    <img src="../assets/img/logo.png" alt="Logo PDH" width="68" height="68" style="margin: 0 auto var(--space-3) auto; display: block;">
+                </picture>
                 <h1>Acesse sua Conta</h1>
                 <p style="color: var(--color-text-muted); font-size: 0.95rem;">
-                    Entre para salvar seus monumentos favoritos ou gerenciar o acervo histórico (curadores).
+                    Autenticação unificada para curadores administrativos e visitantes.
                 </p>
             </div>
 
-            <div id="login-alerta" class="alert alert-danger" style="display: none;" role="alert"></div>
+            <!-- Alerta para modo demonstração sem Supabase configurado (RN / Requisito 6) -->
+            <div id="demo-aviso" class="alert alert-warning" style="display: none; margin-bottom: var(--space-4);" role="alert">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="flex-shrink: 0;"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <div>
+                    <strong>Aviso:</strong> Painel administrativo requer a configuração do Supabase. Configure a conexão no arquivo <code>README.md</code> para efetuar login.
+                </div>
+            </div>
 
-            <form id="form-login" style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+            <!-- Alerta de Sessão Expirada / Erros Gerais -->
+            <div id="login-alerta" class="alert alert-danger" style="display: none; margin-bottom: var(--space-4);" role="alert" aria-live="polite"></div>
+            <div id="login-sucesso" class="alert alert-success" style="display: none; margin-bottom: var(--space-4);" role="alert" aria-live="polite"></div>
+
+            <form id="form-login" novalidate style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
                 <div class="form-group">
-                    <label for="login-email" class="form-label">E-mail <span class="required">*</span></label>
-                    <input type="email" id="login-email" class="form-control" placeholder="seu@email.com" required autocomplete="email">
+                    <label for="login-email" class="form-label">E-mail <span class="required" aria-hidden="true">*</span></label>
+                    <input type="email" id="login-email" class="form-control" placeholder="seu@email.com" required autocomplete="email" aria-required="true">
                 </div>
 
                 <div class="form-group">
-                    <label for="login-senha" class="form-label">Senha <span class="required">*</span></label>
-                    <input type="password" id="login-senha" class="form-control" placeholder="••••••••" required autocomplete="current-password">
+                    <label for="login-senha" class="form-label">Senha <span class="required" aria-hidden="true">*</span></label>
+                    <div class="password-input-group">
+                        <input type="password" id="login-senha" class="form-control" placeholder="••••••••" required autocomplete="current-password" aria-required="true">
+                        <button type="button" id="btn-toggle-senha" class="btn-toggle-password" aria-label="Mostrar senha" aria-pressed="false">
+                            <!-- Ícone olho aberto -->
+                            <svg id="icon-eye" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <!-- Ícone olho fechado -->
+                            <svg id="icon-eye-off" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" style="display: none;"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                        </button>
+                    </div>
                 </div>
 
-                <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width: 100%; margin-top: var(--space-3);">
+                <div style="display: flex; justify-content: flex-end;">
+                    <button type="button" id="btn-esqueci-senha" class="forgot-password-link">
+                        Esqueci minha senha
+                    </button>
+                </div>
+
+                <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width: 100%; margin-top: var(--space-4);">
                     Entrar na Plataforma
                 </button>
             </form>
 
-            <!-- Orientações para Curadores e Demonstração -->
-            <div style="background: var(--color-bg); padding: var(--space-4); border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-top: var(--space-5); font-size: 0.85rem; color: var(--color-text-muted);">
-                <strong>Acesso Administrativo (Curador):</strong><br>
-                E-mail: <code style="font-family: var(--font-mono);">admin@pdh.pe.gov.br</code><br>
-                Senha padrão de teste local: <code style="font-family: var(--font-mono);">admin123</code>
+            <!-- Seção de Recuperação de Senha -->
+            <div id="box-recuperacao" class="forgot-box" role="region" aria-label="Recuperação de Senha">
+                <h2 style="font-size: 1.05rem; margin-bottom: var(--space-2); color: var(--color-primary-dark);">Recuperação de Senha</h2>
+                <p style="font-size: 0.88rem; color: var(--color-text-muted); margin-bottom: var(--space-3);">
+                    Digite seu e-mail cadastrado para enviarmos as instruções de redefinição.
+                </p>
+                <div class="form-group" style="margin-bottom: var(--space-3);">
+                    <label for="reset-email" class="form-label">E-mail para recuperação:</label>
+                    <input type="email" id="reset-email" class="form-control" placeholder="seu@email.com">
+                </div>
+                <div style="display: flex; gap: var(--space-2);">
+                    <button type="button" id="btn-enviar-reset" class="btn btn-primary btn-sm">Enviar link</button>
+                    <button type="button" id="btn-cancelar-reset" class="btn btn-outline btn-sm">Cancelar</button>
+                </div>
             </div>
 
             <p style="text-align: center; margin-top: var(--space-6); font-size: 0.92rem; color: var(--color-text-muted);">
@@ -98,39 +191,175 @@
 
     <!-- Módulo da Página -->
     <script type="module">
-        import { initAuthNav, signIn } from '../js/auth.js';
+        import { initAuthNav, signIn, resetPassword } from '../js/auth.js';
+        import { isSupabaseReady } from '../js/supabaseClient.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
             await initAuthNav();
 
             const form = document.getElementById('form-login');
             const alerta = document.getElementById('login-alerta');
+            const alertaSucesso = document.getElementById('login-sucesso');
+            const demoAviso = document.getElementById('demo-aviso');
             const submitBtn = document.getElementById('btn-submit-login');
+            const emailInput = document.getElementById('login-email');
+            const senhaInput = document.getElementById('login-senha');
+            const toggleSenhaBtn = document.getElementById('btn-toggle-senha');
+            const iconEye = document.getElementById('icon-eye');
+            const iconEyeOff = document.getElementById('icon-eye-off');
+            const btnEsqueci = document.getElementById('btn-esqueci-senha');
+            const boxRecuperacao = document.getElementById('box-recuperacao');
+            const btnEnviarReset = document.getElementById('btn-enviar-reset');
+            const btnCancelarReset = document.getElementById('btn-cancelar-reset');
+            const resetEmailInput = document.getElementById('reset-email');
 
+            // 1. Verificação de sessão expirada via query string
+            const urlParams = new URLSearchParams(window.location.search);
+            if (urlParams.get('expired') === '1') {
+                alerta.textContent = 'Sua sessão expirou. Faça login novamente para continuar.';
+                alerta.style.display = 'flex';
+            }
+
+            // 2. Modo Demonstração: Supabase não configurado
+            const supabaseConfigurado = isSupabaseReady();
+            if (!supabaseConfigurado) {
+                if (demoAviso) demoAviso.style.display = 'flex';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Supabase não conectado';
+                }
+                if (emailInput) emailInput.disabled = true;
+                if (senhaInput) senhaInput.disabled = true;
+            }
+
+            // 3. Mostrar / Ocultar Senha com acessibilidade
+            if (toggleSenhaBtn && senhaInput) {
+                toggleSenhaBtn.addEventListener('click', () => {
+                    const isPassword = senhaInput.type === 'password';
+                    senhaInput.type = isPassword ? 'text' : 'password';
+                    toggleSenhaBtn.setAttribute('aria-pressed', isPassword);
+                    toggleSenhaBtn.setAttribute('aria-label', isPassword ? 'Ocultar senha' : 'Mostrar senha');
+                    iconEye.style.display = isPassword ? 'none' : 'block';
+                    iconEyeOff.style.display = isPassword ? 'block' : 'none';
+                    senhaInput.focus();
+                });
+            }
+
+            // 4. Controle de Tentativas Consecutivas (Rate Limiting no Front-end)
+            let tentativasFalhas = 0;
+            let cooldownTimer = null;
+
+            function aplicarBloqueioTentativas(segundos) {
+                submitBtn.disabled = true;
+                let restante = segundos;
+                alerta.textContent = `Muitas tentativas incorretas. Aguarde ${restante} segundos antes de tentar novamente.`;
+                alerta.style.display = 'flex';
+
+                if (cooldownTimer) clearInterval(cooldownTimer);
+                cooldownTimer = setInterval(() => {
+                    restante--;
+                    if (restante <= 0) {
+                        clearInterval(cooldownTimer);
+                        cooldownTimer = null;
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Entrar na Plataforma';
+                        alerta.style.display = 'none';
+                    } else {
+                        submitBtn.textContent = `Aguarde (${restante}s)...`;
+                        alerta.textContent = `Muitas tentativas incorretas. Aguarde ${restante} segundos antes de tentar novamente.`;
+                    }
+                }, 1000);
+            }
+
+            // 5. Envio do Formulário de Login
             if (form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     alerta.style.display = 'none';
+                    alertaSucesso.style.display = 'none';
 
-                    const email = document.getElementById('login-email').value.trim();
-                    const senha = document.getElementById('login-senha').value;
+                    if (!isSupabaseReady()) {
+                        alerta.textContent = 'Painel administrativo requer a configuração do Supabase';
+                        alerta.style.display = 'flex';
+                        return;
+                    }
+
+                    const email = emailInput.value.trim();
+                    const senha = senhaInput.value;
+
+                    if (!email || !senha) {
+                        alerta.textContent = 'Preencha o e-mail e a senha.';
+                        alerta.style.display = 'flex';
+                        return;
+                    }
 
                     submitBtn.disabled = true;
                     submitBtn.textContent = 'Autenticando...';
 
                     try {
-                        const user = await signIn(email, senha);
-                        if (user.isAdmin) {
+                        const usuario = await signIn(email, senha);
+                        tentativasFalhas = 0; // Reseta falhas em caso de sucesso
+
+                        if (usuario.isAdmin) {
                             window.location.href = 'admin.html';
                         } else {
                             window.location.href = 'favoritos.html';
                         }
                     } catch (err) {
-                        alerta.textContent = err.message || 'Erro ao realizar login. Verifique suas credenciais.';
+                        tentativasFalhas++;
+                        alerta.textContent = err.message || 'E-mail ou senha inválidos';
                         alerta.style.display = 'flex';
+
+                        // Bloqueia temporariamente após 3 falhas consecutivas
+                        if (tentativasFalhas >= 3) {
+                            aplicarBloqueioTentativas(15);
+                        } else {
+                            submitBtn.disabled = false;
+                            submitBtn.textContent = 'Entrar na Plataforma';
+                        }
+                    }
+                });
+            }
+
+            // 6. Recuperação de Senha ("Esqueci minha senha")
+            if (btnEsqueci && boxRecuperacao) {
+                btnEsqueci.addEventListener('click', () => {
+                    boxRecuperacao.style.display = boxRecuperacao.style.display === 'block' ? 'none' : 'block';
+                    if (boxRecuperacao.style.display === 'block' && resetEmailInput) {
+                        resetEmailInput.value = emailInput.value.trim();
+                        resetEmailInput.focus();
+                    }
+                });
+            }
+
+            if (btnCancelarReset && boxRecuperacao) {
+                btnCancelarReset.addEventListener('click', () => {
+                    boxRecuperacao.style.display = 'none';
+                });
+            }
+
+            if (btnEnviarReset) {
+                btnEnviarReset.addEventListener('click', async () => {
+                    const email = resetEmailInput.value.trim();
+                    if (!email) {
+                        alert('Informe o e-mail para recuperação.');
+                        resetEmailInput.focus();
+                        return;
+                    }
+
+                    btnEnviarReset.disabled = true;
+                    btnEnviarReset.textContent = 'Enviando...';
+
+                    try {
+                        await resetPassword(email);
+                        boxRecuperacao.style.display = 'none';
+                        alertaSucesso.textContent = 'Se o e-mail estiver cadastrado, você receberá instruções para redefinir sua senha.';
+                        alertaSucesso.style.display = 'flex';
+                    } catch (err) {
+                        alert(err.message || 'Erro ao solicitar recuperação de senha.');
                     } finally {
-                        submitBtn.disabled = false;
-                        submitBtn.textContent = 'Entrar na Plataforma';
+                        btnEnviarReset.disabled = false;
+                        btnEnviarReset.textContent = 'Enviar link';
                     }
                 });
             }

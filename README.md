@@ -53,6 +53,7 @@ testepdh/
 ├── database/                    # Scripts SQL para o banco de dados Supabase
 │   ├── schema.sql               # Definição das tabelas, constraints e índices
 │   ├── policies.sql             # Políticas completas de RLS (Row Level Security)
+│   ├── admin.sql                # Configuração do Administrador, is_admin() e RLS
 │   └── seed.sql                 # Carga de dados reais com 23 patrimônios em PE
 ├── pages/                       # Páginas da aplicação web
 │   ├── mapa.html                # Mapa dedicado de Pernambuco em tela cheia (100vh)
@@ -96,38 +97,49 @@ testepdh/
 
 ### Passo 2: Executar os Scripts SQL no SQL Editor
 No painel do Supabase, acesse a aba **SQL Editor** no menu lateral esquerdo e execute os scripts na ordem abaixo:
-1. Abra o arquivo `database/schema.sql`, cole todo o conteúdo no editor e clique em **Run**.
-2. Abra o arquivo `database/policies.sql`, cole o conteúdo e clique em **Run** para ativar o **Row Level Security (RLS)** em todas as tabelas.
+1. Abra o arquivo `database/schema.sql`, cole todo o conteúdo no editor e clique em **Run** (criação das tabelas e índices).
+2. Abra o arquivo `database/policies.sql` (ou `database/admin.sql`), cole o conteúdo e clique em **Run** para ativar o **Row Level Security (RLS)**, a função `public.is_admin()` e as permissões de Storage.
 3. Abra o arquivo `database/seed.sql`, cole o conteúdo e clique em **Run** para carregar os 23 patrimônios históricos reais de Pernambuco.
 
 ### Passo 3: Configurar os Buckets de Storage
-Na aba **Storage** do Supabase:
-1. Clique em **"New Bucket"** e crie um bucket chamado `patrimonios`:
-   - Marque a opção **Public bucket** (fotos dos monumentos são públicas).
-2. Crie outro bucket chamado `denuncias`:
-   - Mantenha **Private bucket** (evidências de vandalismo são restritas à moderação).
+O script `database/admin.sql` já cria e configura as políticas dos buckets automaticamente. Certifique-se apenas de que constam no menu **Storage**:
+1. Bucket `patrimonios`: **Public bucket** (fotos públicas; upload e exclusão restritos a administradores via `is_admin()`).
+2. Bucket `denuncias`: **Private bucket** (evidências de vandalismo restritas à moderação administrativa).
 
-### Passo 4: Criar o Usuário Administrador de Forma Segura (RN02)
-> **Atenção:** Em conformidade com a regra de negócio **RN02**, administradores **NUNCA** são criados por cadastro público na página web.
+### Passo 4: Criar o Primeiro Administrador de Forma Segura (Sem Senha no Código)
+> **Atenção:** Em estrita conformidade com a regra de negócio **RN02**, administradores **NUNCA** são criados por cadastro público na página web (`pages/cadastro.html`), e nenhuma senha de administrador é gravada no código. O papel de admin nunca utiliza `user_metadata` (editável pelo próprio usuário), sendo validado unicamente pela tabela `administrador` via `public.is_admin()`.
 
-Para criar o primeiro curador administrativo:
-1. No painel do Supabase, vá em **Authentication > Users** e clique em **"Add user" > "Create user"**.
-2. Digite o e-mail: `admin@pdh.pe.gov.br` e defina uma senha segura.
-3. Copie o **User UID** gerado (formato UUID).
-4. Volte ao **SQL Editor** e execute o comando abaixo, substituindo pelo UID copiado:
+Siga este procedimento seguro:
+1. **(a) Criar o usuário no painel do Supabase:**
+   - Acesse **Authentication > Users** no painel do seu projeto Supabase.
+   - Clique em **"Add user" > "Create user"**.
+   - Defina o e-mail e uma senha forte de sua escolha (ex.: seu e-mail institucional ou pessoal).
+   - Marque a opção de confirmação automática de e-mail (Auto Confirm User), se desejar login imediato.
+2. **(b) Promover o usuário criado a Administrador via SQL:**
+   - Acesse o **SQL Editor** no painel do Supabase.
+   - Execute o SQL abaixo substituindo o placeholder `'SEU_EMAIL_AQUI'` pelo e-mail exato cadastrado no passo anterior:
 
 ```sql
-INSERT INTO public.administrador (id, nome, cargo)
-VALUES (
-    'COLE_AQUI_O_UID_DO_USUARIO_CRIADO',
-    'Prof. Curador Histórico',
-    'Curador de Patrimônio UniFAFIRE'
-);
+-- Insere o usuário na tabela administrador vinculando ao seu UID em auth.users
+INSERT INTO public.administrador (id, nome, email, cargo, ativo)
+SELECT 
+    id,
+    'Curador Geral PDH',
+    email,
+    'Curador de Patrimônio UniFAFIRE',
+    true
+FROM auth.users
+WHERE email = 'SEU_EMAIL_AQUI'
+ON CONFLICT (id) DO UPDATE 
+SET ativo = true,
+    email = EXCLUDED.email;
 ```
 
+Pronto! Agora este usuário possui acesso administrativo real, protegido por Row Level Security no banco de dados e reconhecido pelo painel em `pages/admin.html`.
+
 ### Passo 5: Conectar as Credenciais no Front-end
-Você pode conectar suas credenciais do Supabase de duas formas fáceis:
-- **Pela Interface Web**: Faça login no portal, acesse `pages/admin.html`, clique na aba **"Conectar Supabase Remoto"**, insira sua **URL** e **Anon Key** e clique em salvar.
+Você pode conectar suas credenciais do Supabase de duas formas:
+- **Pela Interface Web**: Acesse `pages/login.html` ou `pages/admin.html`, insira sua **URL** e **Anon Key** na aba "Conectar Supabase Remoto" e salve.
 - **Ou via código**: Copie `.env.example` para `.env` ou defina as credenciais em `window.PDH_CONFIG` no `index.html`.
 
 ---

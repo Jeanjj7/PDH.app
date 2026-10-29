@@ -105,6 +105,7 @@
     <!-- Módulo da Página -->
     <script type="module">
         import { initAuthNav, signUp } from '../js/auth.js';
+        import { isSupabaseReady } from '../js/supabaseClient.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
             await initAuthNav();
@@ -113,10 +114,27 @@
             const alerta = document.getElementById('cadastro-alerta');
             const submitBtn = document.getElementById('btn-submit-cadastro');
 
+            if (!isSupabaseReady()) {
+                alerta.textContent = 'O cadastro de visitantes requer a configuração do Supabase.';
+                alerta.className = 'alert alert-warning';
+                alerta.style.display = 'flex';
+                if (submitBtn) {
+                    submitBtn.disabled = true;
+                    submitBtn.textContent = 'Supabase não conectado';
+                }
+            }
+
             if (form) {
                 form.addEventListener('submit', async (e) => {
                     e.preventDefault();
                     alerta.style.display = 'none';
+
+                    if (!isSupabaseReady()) {
+                        alerta.textContent = 'O cadastro de visitantes requer a configuração do Supabase.';
+                        alerta.className = 'alert alert-warning';
+                        alerta.style.display = 'flex';
+                        return;
+                    }
 
                     const nome = document.getElementById('cadastro-nome').value.trim();
                     const email = document.getElementById('cadastro-email').value.trim();
@@ -125,6 +143,7 @@
 
                     if (senha !== confirma) {
                         alerta.textContent = 'As senhas informadas não coincidem.';
+                        alerta.className = 'alert alert-danger';
                         alerta.style.display = 'flex';
                         return;
                     }
@@ -138,6 +157,7 @@
                         window.location.href = 'favoritos.html';
                     } catch (err) {
                         alerta.textContent = err.message || 'Erro ao realizar cadastro.';
+                        alerta.className = 'alert alert-danger';
                         alerta.style.display = 'flex';
                     } finally {
                         submitBtn.disabled = false;

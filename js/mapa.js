@@ -385,7 +385,7 @@ export class MapaPDH {
 
                 // Abre popup do Forte dos Remédios após o voo
                 setTimeout(() => {
-                    const noronhaMarker = this.markersMap.get('p0000001-0000-0000-0000-000000000023');
+                    const noronhaMarker = this.markersMap.get('ba000001-0000-0000-0000-000000000023') || this.markersMap.get('p0000001-0000-0000-0000-000000000023');
                     if (noronhaMarker) {
                         if (this.clusterGroup) {
                             this.clusterGroup.zoomToShowLayer(noronhaMarker, () => noronhaMarker.openPopup());

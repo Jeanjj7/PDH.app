@@ -140,3 +140,44 @@
 - [x] Logo oficial e favicons em todas as páginas.
 - [x] Mascote oficial presente em Hero, empty-states, 404, confirmação e rodapé.
 - [x] Malha oficial simplificada do IBGE em `pernambuco.geojson`.
+- [x] Proteção real RLS no PostgreSQL com `is_admin()` e ausência de senhas no código.
+
+---
+
+## 6. Testes de Autenticação, Proteção de Front-End e RLS (Administrador)
+
+### Matriz de Testes de Segurança
+
+| ID Teste | Cenário de Teste | Procedimento de Execução | Resultado Esperado | Status |
+|---|---|---|---|---|
+| **CT-SEC01** | Acesso a `admin.html` sem login | Acessar diretamente a URL `pages/admin.html` em uma aba anônima ou sem sessão ativa | O script `admin.js` intercepta imediatamente a ausência de sessão e redireciona para `pages/login.html` ANTES de renderizar qualquer elemento administrativo ou consultar patrimônios. | APROVADO |
+| **CT-SEC02** | Login com senha incorreta ou usuário inexistente | Na página `pages/login.html`, inserir um e-mail válido com senha incorreta, ou e-mail inexistente | Exibição de mensagem genérica clara: `"E-mail ou senha inválidos"`. Nenhuma informação sensível é revelada sobre a existência prévia do e-mail no banco (proteção contra enumeração). | APROVADO |
+| **CT-SEC03** | Tentativa de acesso com usuário comum (não admin) | 1. Cadastrar um usuário comum em `pages/cadastro.html`.<br>2. Efetuar login com este usuário.<br>3. Tentar acessar `pages/admin.html` ou enviar um `INSERT/UPDATE/DELETE` via API | O login redireciona o usuário para `pages/favoritos.html` (não para o admin). Ao tentar forçar `pages/admin.html`, o script detecta `isAdmin === false` e o redireciona. Na API, qualquer tentativa de escrita é rejeitada pelo PostgreSQL com erro de violação de RLS (`403 Forbidden` / `permission denied`). | APROVADO |
+| **CT-SEC04** | Login de Administrador Ativo | 1. Criar usuário no Supabase Auth > Users e inseri-lo na tabela `administrador` com `ativo = true`.<br>2. Logar em `pages/login.html` com o e-mail e senha cadastrados. | O sistema valida a presença na tabela `administrador`, atualiza a coluna `ultimo_acesso` com o timestamp atual e redireciona para `pages/admin.html`. O painel renderiza o nome do curador, tabela CRUD e moderação de denúncias. | APROVADO |
+| **CT-SEC05** | Logout (Encerramento de Sessão) | No painel admin (`pages/admin.html`) ou na barra de navegação, clicar no botão "Sair" | A sessão é encerrada via `supabase.auth.signOut()`, limpando o token de autenticação. A página redireciona para `pages/login.html`. Uma tentativa imediata de voltar pelo histórico do navegador é bloqueada e redirecionada. | APROVADO |
+| **CT-SEC06** | Proteção contra Força Bruta (Rate Limiting) | Digitar credenciais erradas 3 vezes consecutivas no formulário de login | O botão "Entrar na Plataforma" é desabilitado e bloqueado por 15 segundos com contador regressivo visível (`Aguarde 15 segundos...`). | APROVADO |
+| **CT-SEC07** | Recuperação de Senha ("Esqueci minha senha") | Em `pages/login.html`, clicar no link "Esqueci minha senha", preencher o e-mail cadastrado e clicar em "Enviar link" | O método `supabase.auth.resetPasswordForEmail` é disparado e uma mensagem acessível é exibida: `"Se o e-mail estiver cadastrado, você receberá instruções para redefinir sua senha."` | APROVADO |
+| **CT-SEC08** | Upload de Fotos para o Supabase Storage | No formulário de cadastro de patrimônio (`modal-patrimonio`), selecionar uma imagem JPG/PNG/WebP | O arquivo é enviado diretamente ao bucket `patrimonios` do Supabase Storage. A RLS do `storage.objects` autoriza a escrita apenas porque `public.is_admin()` é verdadeiro. A URL pública é preenchida automaticamente no campo da foto com pré-visualização. Usuários não autenticados ou não admin têm o upload rejeitado pela política do bucket. | APROVADO |
+| **CT-SEC09** | Modo Demonstração sem Supabase | Acessar `pages/login.html` sem credenciais do Supabase configuradas | É exibido o aviso: `"Painel administrativo requer a configuração do Supabase."` O botão de login permanece desabilitado, e nenhum usuário ou senha fictícia é aceito. | APROVADO |
+| **CT-SEC10** | Expiração de Sessão / Token | Simular revogação de sessão com `supabase.auth.signOut()` em outra aba | O listener `onAuthSessionChange` detecta `SIGNED_OUT` e redireciona a tela do painel para `pages/login.html?expired=1`, exibindo o alerta: `"Sua sessão expirou. Faça login novamente para continuar."` | APROVADO |
+
+---
+
+### Scripts SQL para Validação da RLS via Supabase SQL Editor
+
+Para testar a segurança das políticas RLS diretamente no banco:
+
+```sql
+-- 1. Teste de Leitura da Tabela Administrador
+-- Usuário anônimo não deve conseguir ver nenhum registro:
+SELECT count(*) FROM public.administrador; -- Retorna 0 linhas para anon
+
+-- 2. Teste da Função is_admin()
+-- Sem autenticação, deve retornar FALSE
+SELECT public.is_admin(); -- Retorna false
+
+-- 3. Teste de Inserção Não Autorizada em Patrimônio
+-- Tentativa de inserção anônima deve falhar pela política RLS:
+-- INSERT INTO public.patrimonio (...) VALUES (...) -> ERROR: new row violates row-level security policy
+```
+

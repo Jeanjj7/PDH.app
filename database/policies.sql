@@ -17,17 +17,19 @@ ALTER TABLE public.favorito ENABLE ROW LEVEL SECURITY;
 
 -- 2. FUNÇÃO AUXILIAR PARA CHECAGEM DE PAPEL DE ADMINISTRADOR
 -- Executada como SECURITY DEFINER para checar na tabela administrador sem recursão
+-- search_path fixo em public, auth contra sequestro de schema
 CREATE OR REPLACE FUNCTION public.is_admin()
 RETURNS BOOLEAN
 LANGUAGE sql
 SECURITY DEFINER
-SET search_path = public
+SET search_path = 'public, auth'
 STABLE
 AS $$
     SELECT EXISTS (
         SELECT 1 
         FROM public.administrador 
         WHERE id = auth.uid()
+          AND ativo = true
     );
 $$;
 
@@ -142,19 +144,19 @@ WITH CHECK (public.is_admin());
 
 -- ==============================================================================
 -- POLÍTICAS: ADMINISTRADOR
+-- A tabela administrador só pode ser lida pelo próprio admin ativo.
+-- Ninguém pode inserir, editar cargo ou se autopromover pela API pública (sem política de INSERT).
 -- ==============================================================================
-CREATE POLICY "Admins podem visualizar perfis administrativos"
+CREATE POLICY "Admin pode ler seu próprio registro"
 ON public.administrador FOR SELECT
 TO authenticated
-USING (id = auth.uid() OR public.is_admin());
+USING (id = auth.uid() AND ativo = true);
 
 CREATE POLICY "Admin pode atualizar seu próprio último acesso"
 ON public.administrador FOR UPDATE
 TO authenticated
-USING (id = auth.uid())
+USING (id = auth.uid() AND ativo = true)
 WITH CHECK (id = auth.uid());
-
--- Inserção de admin é feita via painel seguro do Supabase ou procedure SQL documentada no README
 
 -- ==============================================================================
 -- POLÍTICAS: DENÚNCIA DE VANDALISMO (RF13, RN06 - LGPD)
@@ -204,6 +206,26 @@ USING (id_usuario = auth.uid());
 -- ==============================================================================
 -- POLÍTICAS DE SUPABASE STORAGE (Buckets: 'patrimonios' e 'denuncias')
 -- ==============================================================================
--- Para serem aplicadas no Supabase Storage:
--- INSERT INTO storage.buckets (id, name, public) VALUES ('patrimonios', 'patrimonios', true) ON CONFLICT DO NOTHING;
--- INSERT INTO storage.buckets (id, name, public) VALUES ('denuncias', 'denuncias', false) ON CONFLICT DO NOTHING;
+INSERT INTO storage.buckets (id, name, public) VALUES ('patrimonios', 'patrimonios', true) ON CONFLICT (id) DO UPDATE SET public = true;
+INSERT INTO storage.buckets (id, name, public) VALUES ('denuncias', 'denuncias', false) ON CONFLICT (id) DO UPDATE SET public = false;
+
+CREATE POLICY "Fotos de patrimônios são públicas no storage"
+ON storage.objects FOR SELECT
+TO public
+USING (bucket_id = 'patrimonios');
+
+CREATE POLICY "Apenas administradores fazem upload de fotos no storage"
+ON storage.objects FOR INSERT
+TO authenticated
+WITH CHECK (bucket_id = 'patrimonios' AND public.is_admin());
+
+CREATE POLICY "Apenas administradores atualizam fotos no storage"
+ON storage.objects FOR UPDATE
+TO authenticated
+USING (bucket_id = 'patrimonios' AND public.is_admin())
+WITH CHECK (bucket_id = 'patrimonios' AND public.is_admin());
+
+CREATE POLICY "Apenas administradores deletam fotos no storage"
+ON storage.objects FOR DELETE
+TO authenticated
+USING (bucket_id = 'patrimonios' AND public.is_admin());

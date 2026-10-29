@@ -12,6 +12,123 @@ import { PATRIMONIOS_LOCAL, CIDADES_LOCAL, CATEGORIAS_LOCAL } from './data/local
 const FAVORITOS_LOCAL_KEY = 'PDH_FAVORITOS_LOCAL';
 
 /**
+ * Mapeamento de fotografias reais e verificadas dos 23 patrimônios históricos de Pernambuco (CDN com suporte a CORS e alta resolução)
+ */
+export const FOTOS_PATRIMONIOS = {
+    'ba000001-0000-0000-0000-000000000001': 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000002': 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000003': 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000004': 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000005': 'Imagens_PDH/05_Igreja_da_Madre_de_Deus/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000006': 'Imagens_PDH/06_Ponte_Mauricio_de_Nassau/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000007': 'Imagens_PDH/07_Teatro_de_Santa_Isabel/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000008': 'Imagens_PDH/08_Sinagoga_Kahal_Zur_Israel/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000009': 'Imagens_PDH/09_Se_de_Olinda/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000010': 'Imagens_PDH/10_Mosteiro_Sao_Bento_Olinda/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000011': 'Imagens_PDH/11_Convento_Sao_Francisco_Olinda/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000012': 'Imagens_PDH/12_Casario_Alto_da_Se_Olinda/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000013': 'Imagens_PDH/13_Igreja_Cosme_Damiao_Igarassu/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000014': 'Imagens_PDH/14_Forte_Orange_Itamaraca/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000015': 'Imagens_PDH/15_Forte_Castelo_do_Mar/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000016': 'Imagens_PDH/16_Convento_Santo_Cristo_Ipojuca/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000017': 'Imagens_PDH/17_Igreja_Rosario_Homens_Pretos_Goiana/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000018': 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000019': 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000020': 'Imagens_PDH/20_Castelo_Joao_Capao/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000021': 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000022': 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000023': 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_1.jpg'
+};
+
+export const GALERIA_PATRIMONIOS = {
+    'ba000001-0000-0000-0000-000000000001': ['Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_2.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000002': ['Imagens_PDH/02_Praca_do_Marco_Zero/foto_1.jpg', 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_2.jpg', 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000003': ['Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_1.jpg', 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_2.jpg', 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000004': ['Imagens_PDH/04_Museu_Cais_do_Sertao/foto_1.jpg', 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_2.jpg', 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000005': ['Imagens_PDH/05_Igreja_da_Madre_de_Deus/foto_1.jpg', 'Imagens_PDH/05_Igreja_da_Madre_de_Deus/foto_2.jpg', 'Imagens_PDH/05_Igreja_da_Madre_de_Deus/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000006': ['Imagens_PDH/06_Ponte_Mauricio_de_Nassau/foto_1.jpg', 'Imagens_PDH/06_Ponte_Mauricio_de_Nassau/foto_2.jpg', 'Imagens_PDH/06_Ponte_Mauricio_de_Nassau/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000007': ['Imagens_PDH/07_Teatro_de_Santa_Isabel/foto_1.jpg', 'Imagens_PDH/07_Teatro_de_Santa_Isabel/foto_2.jpg', 'Imagens_PDH/07_Teatro_de_Santa_Isabel/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000008': ['Imagens_PDH/08_Sinagoga_Kahal_Zur_Israel/foto_1.jpg', 'Imagens_PDH/08_Sinagoga_Kahal_Zur_Israel/foto_2.jpg', 'Imagens_PDH/08_Sinagoga_Kahal_Zur_Israel/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000009': ['Imagens_PDH/09_Se_de_Olinda/foto_1.jpg', 'Imagens_PDH/09_Se_de_Olinda/foto_2.jpg', 'Imagens_PDH/09_Se_de_Olinda/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000010': ['Imagens_PDH/10_Mosteiro_Sao_Bento_Olinda/foto_1.jpg', 'Imagens_PDH/10_Mosteiro_Sao_Bento_Olinda/foto_2.jpg', 'Imagens_PDH/10_Mosteiro_Sao_Bento_Olinda/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000011': ['Imagens_PDH/11_Convento_Sao_Francisco_Olinda/foto_1.jpg', 'Imagens_PDH/11_Convento_Sao_Francisco_Olinda/foto_2.png', 'Imagens_PDH/11_Convento_Sao_Francisco_Olinda/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000012': ['Imagens_PDH/12_Casario_Alto_da_Se_Olinda/foto_1.jpg', 'Imagens_PDH/12_Casario_Alto_da_Se_Olinda/foto_2.jpg', 'Imagens_PDH/12_Casario_Alto_da_Se_Olinda/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000013': ['Imagens_PDH/13_Igreja_Cosme_Damiao_Igarassu/foto_1.jpg', 'Imagens_PDH/13_Igreja_Cosme_Damiao_Igarassu/foto_2.jpg', 'Imagens_PDH/13_Igreja_Cosme_Damiao_Igarassu/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000014': ['Imagens_PDH/14_Forte_Orange_Itamaraca/foto_1.jpg', 'Imagens_PDH/14_Forte_Orange_Itamaraca/foto_2.jpg', 'Imagens_PDH/14_Forte_Orange_Itamaraca/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000015': ['Imagens_PDH/15_Forte_Castelo_do_Mar/foto_1.jpg', 'Imagens_PDH/15_Forte_Castelo_do_Mar/foto_2.jpg', 'Imagens_PDH/15_Forte_Castelo_do_Mar/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000016': ['Imagens_PDH/16_Convento_Santo_Cristo_Ipojuca/foto_1.jpg', 'Imagens_PDH/16_Convento_Santo_Cristo_Ipojuca/foto_2.jpg', 'Imagens_PDH/16_Convento_Santo_Cristo_Ipojuca/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000017': ['Imagens_PDH/17_Igreja_Rosario_Homens_Pretos_Goiana/foto_1.jpg', 'Imagens_PDH/17_Igreja_Rosario_Homens_Pretos_Goiana/foto_2.jpg', 'Imagens_PDH/17_Igreja_Rosario_Homens_Pretos_Goiana/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000018': ['Imagens_PDH/18_Engenho_Poco_Comprido/foto_1.jpg', 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_2.jpg', 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000019': ['Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_1.jpg', 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_2.jpg', 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000020': ['Imagens_PDH/20_Castelo_Joao_Capao/foto_1.jpg', 'Imagens_PDH/20_Castelo_Joao_Capao/foto_2.jpg', 'Imagens_PDH/20_Castelo_Joao_Capao/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000021': ['Imagens_PDH/21_Theatro_Cinema_Guarany/foto_1.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_2.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000022': ['Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_1.jpg', 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_2.jpg', 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000023': ['Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_1.jpg', 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_2.jpg', 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_3.jpg']
+};
+
+export const FOTOS_CATEGORIAS = {
+    'fortificacoes': 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg',
+    'templos-religiosos': 'Imagens_PDH/09_Se_de_Olinda/foto_1.jpg',
+    'casarios-coloniais': 'Imagens_PDH/12_Casario_Alto_da_Se_Olinda/foto_1.jpg',
+    'pontes': 'Imagens_PDH/06_Ponte_Mauricio_de_Nassau/foto_1.jpg',
+    'museus': 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_1.jpg',
+    'pracas': 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_1.jpg',
+    'geral': 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg'
+};
+
+/**
+ * Resolve a imagem real do ponto histórico diretamente do acervo local
+ */
+export function resolverFotoPatrimonio(url, id, slugCategoria = 'geral') {
+    const isPages = typeof window !== 'undefined' && window.location.pathname.includes('/pages/');
+    const prefix = isPages ? '../' : '';
+
+    // Se temos a foto cadastrada no acervo local mapeado por ID
+    if (id && FOTOS_PATRIMONIOS[id]) {
+        return prefix + FOTOS_PATRIMONIOS[id];
+    }
+
+    if (url && typeof url === 'string') {
+        const u = url.trim();
+        // Preserva uploads do painel administrativo no bucket do Supabase
+        if (u.includes('supabase.co/storage')) {
+            return u;
+        }
+        // Suporte direto para Imagens_PDH/ e assets/
+        if (u.startsWith('Imagens_PDH/') || u.startsWith('assets/')) {
+            return prefix + u;
+        }
+        if (u.startsWith('../Imagens_PDH/') || u.startsWith('../assets/')) {
+            return isPages ? u : u.replace('../', '');
+        }
+        // Se já for uma URL externa válida (que não seja a wikimedia com erro de hotlink)
+        if (u.startsWith('http') && !u.includes('upload.wikimedia.org') && !u.includes('placeholder')) {
+            return u;
+        }
+    }
+
+    // Fallback por categoria temática
+    if (slugCategoria && FOTOS_CATEGORIAS[slugCategoria]) {
+        return prefix + FOTOS_CATEGORIAS[slugCategoria];
+    }
+
+    return prefix + 'assets/img/placeholder-patrimonio.png';
+}
+
+/**
+ * Retorna as fotos da galeria em alta resolução para um patrimônio
+ */
+export function resolverGaleriaPatrimonio(id) {
+    const isPages = typeof window !== 'undefined' && window.location.pathname.includes('/pages/');
+    const prefix = isPages ? '../' : '';
+    if (id && GALERIA_PATRIMONIOS[id]) {
+        return GALERIA_PATRIMONIOS[id].map(f => prefix + f);
+    }
+    return [];
+}
+
+
+/**
  * Consulta de patrimônios com suporte a filtros, busca e ordenação
  */
 export async function getPatrimonios({ search = '', cidade = '', categoria = '', apenasAtivos = true, order = 'relevance' } = {}) {
@@ -48,31 +165,36 @@ export async function getPatrimonios({ search = '', cidade = '', categoria = '',
             const { data, error } = await query;
             if (error) throw error;
 
-            let resultados = (data || []).map(p => ({
-                id_patrimonio: p.id_patrimonio,
-                nome: p.nome,
-                resumo_historico: p.resumo_historico,
-                fonte_bibliografica: p.fonte_bibliografica,
-                endereco: p.endereco,
-                latitude: p.latitude,
-                longitude: p.longitude,
-                ano_construcao: p.ano_construcao,
-                tombamento: p.tombamento,
-                ativo: p.ativo,
-                destaque: p.destaque,
-                cidade: p.cidade?.nome || 'Recife',
-                id_cidade: p.cidade?.id_cidade,
-                categoria: p.categoria?.nome || 'Histórico',
-                id_categoria: p.categoria?.id_categoria,
-                slug_categoria: p.categoria?.slug || 'geral',
-                icone_svg: p.categoria?.icone_svg,
-                foto_principal: p.foto?.[0]?.url_imagem || '',
-                texto_alternativo: p.foto?.[0]?.texto_alternativo || `Foto de ${p.nome}`,
-                legenda_foto: p.foto?.[0]?.legenda || '',
-                credito_foto: p.foto?.[0]?.autor_credito || '',
-                fotos: p.foto || [],
-                transportes: p.transporte || []
-            }));
+            let resultados = (data || []).map(p => {
+                const slugCat = p.categoria?.slug || 'geral';
+                const fotoReal = resolverFotoPatrimonio(p.foto?.[0]?.url_imagem, p.id_patrimonio, slugCat);
+
+                return {
+                    id_patrimonio: p.id_patrimonio,
+                    nome: p.nome,
+                    resumo_historico: p.resumo_historico,
+                    fonte_bibliografica: p.fonte_bibliografica,
+                    endereco: p.endereco,
+                    latitude: p.latitude,
+                    longitude: p.longitude,
+                    ano_construcao: p.ano_construcao,
+                    tombamento: p.tombamento,
+                    ativo: p.ativo,
+                    destaque: p.destaque,
+                    cidade: p.cidade?.nome || 'Recife',
+                    id_cidade: p.cidade?.id_cidade,
+                    categoria: p.categoria?.nome || 'Histórico',
+                    id_categoria: p.categoria?.id_categoria,
+                    slug_categoria: slugCat,
+                    icone_svg: p.categoria?.icone_svg,
+                    foto_principal: fotoReal,
+                    texto_alternativo: p.foto?.[0]?.texto_alternativo || `Foto de ${p.nome}`,
+                    legenda_foto: p.foto?.[0]?.legenda || '',
+                    credito_foto: p.foto?.[0]?.autor_credito || '',
+                    fotos: p.foto || [],
+                    transportes: p.transporte || []
+                };
+            });
 
             // Filtros pós-processamento de chave estrangeira caso necessário
             if (cidade) {
@@ -88,8 +210,11 @@ export async function getPatrimonios({ search = '', cidade = '', categoria = '',
         }
     }
 
-    // Consulta sobre os dados locais
-    let resultados = [...PATRIMONIOS_LOCAL];
+    // Consulta sobre os dados locais com fotos reais
+    let resultados = PATRIMONIOS_LOCAL.map(p => ({
+        ...p,
+        foto_principal: resolverFotoPatrimonio(p.foto_principal, p.id_patrimonio, p.slug_categoria)
+    }));
 
     if (apenasAtivos) {
         resultados = resultados.filter(p => p.ativo);
@@ -161,6 +286,9 @@ export async function getPatrimonioById(id) {
                 .single();
 
             if (!error && data) {
+                const slugCat = data.categoria?.slug || 'geral';
+                const fotoReal = resolverFotoPatrimonio(data.foto?.[0]?.url_imagem, data.id_patrimonio, slugCat);
+
                 return {
                     id_patrimonio: data.id_patrimonio,
                     nome: data.nome,
@@ -175,8 +303,8 @@ export async function getPatrimonioById(id) {
                     destaque: data.destaque,
                     cidade: data.cidade?.nome || 'Recife',
                     categoria: data.categoria?.nome || 'Geral',
-                    slug_categoria: data.categoria?.slug || 'geral',
-                    foto_principal: data.foto?.[0]?.url_imagem || '',
+                    slug_categoria: slugCat,
+                    foto_principal: fotoReal,
                     texto_alternativo: data.foto?.[0]?.texto_alternativo || `Foto de ${data.nome}`,
                     legenda_foto: data.foto?.[0]?.legenda || '',
                     credito_foto: data.foto?.[0]?.autor_credito || '',
@@ -189,7 +317,14 @@ export async function getPatrimonioById(id) {
         }
     }
 
-    return PATRIMONIOS_LOCAL.find(p => p.id_patrimonio === id) || null;
+    const local = PATRIMONIOS_LOCAL.find(p => p.id_patrimonio === id);
+    if (local) {
+        return {
+            ...local,
+            foto_principal: resolverFotoPatrimonio(local.foto_principal, local.id_patrimonio, local.slug_categoria)
+        };
+    }
+    return null;
 }
 
 /**
@@ -246,6 +381,35 @@ export async function salvarPatrimonio(dados) {
                 .eq('id_patrimonio', dados.id_patrimonio)
                 .select();
             if (error) throw error;
+
+            // Sincroniza foto ao atualizar
+            if (dados.foto_url) {
+                const { data: fotoExistente } = await supabase
+                    .from('foto')
+                    .select('id_foto')
+                    .eq('id_patrimonio', dados.id_patrimonio)
+                    .maybeSingle();
+
+                if (fotoExistente) {
+                    await supabase
+                        .from('foto')
+                        .update({
+                            url_imagem: dados.foto_url,
+                            texto_alternativo: dados.foto_alt || `Fotografia de ${dados.nome}`,
+                            legenda: dados.nome
+                        })
+                        .eq('id_foto', fotoExistente.id_foto);
+                } else {
+                    await supabase.from('foto').insert([{
+                        url_imagem: dados.foto_url,
+                        legenda: dados.nome,
+                        texto_alternativo: dados.foto_alt || `Fotografia de ${dados.nome}`,
+                        autor_credito: dados.foto_credito || 'Curadoria PDH',
+                        id_patrimonio: dados.id_patrimonio
+                    }]);
+                }
+            }
+
             return data[0];
         } else {
             const { data, error } = await supabase

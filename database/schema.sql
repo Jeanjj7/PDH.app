@@ -98,11 +98,13 @@ CREATE TABLE public.transporte (
 COMMENT ON TABLE public.transporte IS 'Opções e linhas de transporte para acesso aos patrimônios';
 
 -- 6. TABELA ADMINISTRADOR
--- Vinculado diretamente ao Supabase Auth (auth.users). Não permite cadastro público.
+-- Vinculado diretamente ao Supabase Auth (auth.users). Não permite cadastro público (RN02).
 CREATE TABLE public.administrador (
     id UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
     nome VARCHAR(150) NOT NULL,
+    email VARCHAR(255) NOT NULL,
     cargo VARCHAR(100) NOT NULL,
+    ativo BOOLEAN NOT NULL DEFAULT true,
     data_cadastro TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
     ultimo_acesso TIMESTAMPTZ
 );
