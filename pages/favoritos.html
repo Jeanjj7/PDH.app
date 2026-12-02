@@ -40,6 +40,20 @@
             </nav>
 
             <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
@@ -52,11 +66,13 @@
             </p>
         </header>
 
-        <div id="favoritos-guard" style="display: none; text-align: center; padding: var(--space-12); background: var(--color-surface); border-radius: var(--radius-xl); border: 1px solid var(--color-border);">
+        <div id="favoritos-guard" class="auth-guard-card">
             <h3>Login Necessário</h3>
             <p style="color: var(--color-text-muted); margin-bottom: var(--space-5);">Para salvar e visualizar seus patrimônios favoritos, acesse sua conta de visitante.</p>
-            <a href="login.html" class="btn btn-primary">Fazer Login</a>
-            <a href="cadastro.html" class="btn btn-outline" style="margin-left: 8px;">Criar Conta</a>
+            <div class="auth-guard-actions">
+                <a href="login.html" class="btn btn-primary">Fazer Login</a>
+                <a href="cadastro.html" class="btn btn-outline">Criar Conta</a>
+            </div>
         </div>
 
         <div id="favoritos-container">
@@ -65,8 +81,8 @@
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
             <div class="footer-mascote" aria-hidden="true">
                 <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
@@ -134,6 +150,7 @@
                         <div class="patrimonio-card-body">
                             <div class="patrimonio-card-meta">
                                 <span class="badge badge-city">${p.cidade} - PE</span>
+                                ${p.ano_construcao ? `<span class="patrimonio-card-year">Ano ${p.ano_construcao}</span>` : ''}
                             </div>
                             <h3 class="patrimonio-card-title">
                                 <a href="patrimonio.html?id=${p.id_patrimonio}">${p.nome}</a>

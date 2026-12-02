@@ -20,11 +20,11 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"/>
     <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"/>
 </head>
-<body style="height: 100vh; display: flex; flex-direction: column; overflow: hidden;">
+<body class="page-mapa">
     <a href="#mapa-interativo" class="skip-link">Pular para o mapa interativo</a>
 
     <!-- CABEÇALHO -->
-    <header class="site-header" role="banner" style="flex-shrink: 0;">
+    <header class="site-header" role="banner">
         <div class="container navbar">
             <a href="../index.html" class="brand-link" aria-label="PDH - Página Inicial">
                 <picture>
@@ -52,13 +52,14 @@
             </button>
         </div>
 
-        <div id="mobile-drawer" class="mobile-drawer">
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
             <ul class="mobile-nav-list">
                 <li><a href="../index.html" class="nav-link">Início</a></li>
                 <li><a href="mapa.html" class="nav-link active">Mapa de Pernambuco</a></li>
                 <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
                 <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
             </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
@@ -116,20 +117,20 @@
 
         <!-- Divisão: Mapa e Sidebar com respiro e layout adaptativo -->
         <div class="map-content-container">
-            <div id="mapa-interativo" style="flex: 1; width: 100%; height: 100%;" role="region" aria-label="Mapa do Estado de Pernambuco"></div>
+            <div id="mapa-interativo" role="region" aria-label="Mapa do Estado de Pernambuco"></div>
             
-            <aside id="mapa-sidebar-container" class="map-sidebar" style="width: 360px; height: 100%; border-left: 1px solid var(--color-border); z-index: 500; display: flex; flex-direction: column;">
+            <aside id="mapa-sidebar-container" class="map-sidebar">
                 <div class="map-sidebar-header">
                     <h2 style="font-size: 1.05rem; margin: 0; color: var(--color-primary-dark);">Patrimônios Catalogados</h2>
                 </div>
-                <div id="mapa-sidebar-list" class="map-sidebar-list" style="overflow-y: auto;"></div>
+                <div id="mapa-sidebar-list" class="map-sidebar-list"></div>
             </aside>
         </div>
     </div>
 
     <!-- RODAPÉ COM RESPIRO E MASCOTE OFICIAL -->
-    <footer class="site-footer" style="margin-top: auto; padding: var(--space-2) 0;" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between; padding-top: var(--space-2); padding-bottom: var(--space-2);">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <p style="font-size: 0.82rem; margin: 0;">&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
             <div class="footer-mascote" aria-hidden="true">
                 <picture>
@@ -141,8 +142,8 @@
     </footer>
 
     <!-- Scripts Leaflet -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
 
     <!-- Módulos da Aplicação -->
     <script type="module">

@@ -8,6 +8,7 @@
 import { supabase, isSupabaseReady } from './supabaseClient.js';
 import { getCurrentUser } from './auth.js';
 import { PATRIMONIOS_LOCAL, CIDADES_LOCAL, CATEGORIAS_LOCAL } from './data/localSeed.js';
+import { FOTOS_EXTRAS } from './data/fotos.js';
 
 const FAVORITOS_LOCAL_KEY = 'PDH_FAVORITOS_LOCAL';
 
@@ -15,7 +16,7 @@ const FAVORITOS_LOCAL_KEY = 'PDH_FAVORITOS_LOCAL';
  * Mapeamento de fotografias reais e verificadas dos 23 patrimônios históricos de Pernambuco (CDN com suporte a CORS e alta resolução)
  */
 export const FOTOS_PATRIMONIOS = {
-    'ba000001-0000-0000-0000-000000000001': 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000001': 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_2.jpg',
     'ba000001-0000-0000-0000-000000000002': 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_1.jpg',
     'ba000001-0000-0000-0000-000000000003': 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_1.jpg',
     'ba000001-0000-0000-0000-000000000004': 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_1.jpg',
@@ -35,13 +36,13 @@ export const FOTOS_PATRIMONIOS = {
     'ba000001-0000-0000-0000-000000000018': 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_1.jpg',
     'ba000001-0000-0000-0000-000000000019': 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_1.jpg',
     'ba000001-0000-0000-0000-000000000020': 'Imagens_PDH/20_Castelo_Joao_Capao/foto_1.jpg',
-    'ba000001-0000-0000-0000-000000000021': 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_1.jpg',
+    'ba000001-0000-0000-0000-000000000021': 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_2.jpg',
     'ba000001-0000-0000-0000-000000000022': 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_1.jpg',
     'ba000001-0000-0000-0000-000000000023': 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_1.jpg'
 };
 
 export const GALERIA_PATRIMONIOS = {
-    'ba000001-0000-0000-0000-000000000001': ['Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_2.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000001': ['Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_2.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_3.jpg', 'Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg'],
     'ba000001-0000-0000-0000-000000000002': ['Imagens_PDH/02_Praca_do_Marco_Zero/foto_1.jpg', 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_2.jpg', 'Imagens_PDH/02_Praca_do_Marco_Zero/foto_3.jpg'],
     'ba000001-0000-0000-0000-000000000003': ['Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_1.jpg', 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_2.jpg', 'Imagens_PDH/03_Instituto_Ricardo_Brennand/foto_3.jpg'],
     'ba000001-0000-0000-0000-000000000004': ['Imagens_PDH/04_Museu_Cais_do_Sertao/foto_1.jpg', 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_2.jpg', 'Imagens_PDH/04_Museu_Cais_do_Sertao/foto_3.jpg'],
@@ -61,7 +62,7 @@ export const GALERIA_PATRIMONIOS = {
     'ba000001-0000-0000-0000-000000000018': ['Imagens_PDH/18_Engenho_Poco_Comprido/foto_1.jpg', 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_2.jpg', 'Imagens_PDH/18_Engenho_Poco_Comprido/foto_3.jpg'],
     'ba000001-0000-0000-0000-000000000019': ['Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_1.jpg', 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_2.jpg', 'Imagens_PDH/19_Casa_Museu_Mestre_Vitalino/foto_3.jpg'],
     'ba000001-0000-0000-0000-000000000020': ['Imagens_PDH/20_Castelo_Joao_Capao/foto_1.jpg', 'Imagens_PDH/20_Castelo_Joao_Capao/foto_2.jpg', 'Imagens_PDH/20_Castelo_Joao_Capao/foto_3.jpg'],
-    'ba000001-0000-0000-0000-000000000021': ['Imagens_PDH/21_Theatro_Cinema_Guarany/foto_1.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_2.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_3.jpg'],
+    'ba000001-0000-0000-0000-000000000021': ['Imagens_PDH/21_Theatro_Cinema_Guarany/foto_2.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_3.jpg', 'Imagens_PDH/21_Theatro_Cinema_Guarany/foto_1.jpg'],
     'ba000001-0000-0000-0000-000000000022': ['Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_1.jpg', 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_2.jpg', 'Imagens_PDH/22_Catedral_Sagrado_Coracao_Petrolina/foto_3.jpg'],
     'ba000001-0000-0000-0000-000000000023': ['Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_1.jpg', 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_2.jpg', 'Imagens_PDH/23_Forte_Nossa_Senhora_dos_Remedios/foto_3.jpg']
 };
@@ -116,15 +117,260 @@ export function resolverFotoPatrimonio(url, id, slugCategoria = 'geral') {
 }
 
 /**
- * Retorna as fotos da galeria em alta resolução para um patrimônio
+ * Normaliza strings para casamento flexível de nomes de patrimônios
  */
-export function resolverGaleriaPatrimonio(id) {
+export function normalizarNomePatrimonio(str) {
+    if (!str) return '';
+    return str
+        .toString()
+        .toLowerCase()
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/[^a-z0-9]/g, ' ')
+        .trim();
+}
+
+/**
+ * Verifica se um registro de foto corresponde a um patrimônio histórico
+ * Suporta correspondência por ID, slug, nome e palavras-chave
+ */
+export function matchPatrimonioFoto(fotoItem, p) {
+    if (!fotoItem || !p) return false;
+    const ref = (fotoItem.patrimonio || '').toString().trim();
+    if (!ref) return false;
+
+    // 1. Match por ID exato
+    if (p.id_patrimonio && ref.toLowerCase() === p.id_patrimonio.toLowerCase()) {
+        return true;
+    }
+
+    const refNorm = normalizarNomePatrimonio(ref);
+    const nomeNorm = normalizarNomePatrimonio(p.nome);
+    const catNorm = normalizarNomePatrimonio(p.slug_categoria || p.categoria);
+
+    if (refNorm === nomeNorm) return true;
+    if (nomeNorm.includes(refNorm) || refNorm.includes(nomeNorm)) return true;
+
+    // 2. Match por palavras-chave com mais de 3 letras (ex.: "brennand", "castelo", "cinco", "pontas")
+    const refWords = refNorm.split(/\s+/).filter(w => w.length > 3);
+    if (refWords.length > 0 && refWords.every(w => nomeNorm.includes(w) || catNorm.includes(w))) {
+        return true;
+    }
+
+    return false;
+}
+
+/**
+ * Retorna a lista completa de fotos (até 12 fotos) para a galeria do patrimônio
+ * Unifica: Supabase (public.foto) + FOTOS_EXTRAS (js/data/fotos.js) + Imagens_PDH
+ */
+export function obterGaleriaCompleta(patrimonio) {
     const isPages = typeof window !== 'undefined' && window.location.pathname.includes('/pages/');
     const prefix = isPages ? '../' : '';
-    if (id && GALERIA_PATRIMONIOS[id]) {
-        return GALERIA_PATRIMONIOS[id].map(f => prefix + f);
+
+    const id = typeof patrimonio === 'string' ? patrimonio : patrimonio?.id_patrimonio;
+    const pObj = typeof patrimonio === 'object' ? patrimonio : PATRIMONIOS_LOCAL.find(p => p.id_patrimonio === id);
+
+    const galeria = [];
+    const urlsVistas = new Set();
+
+    function formatarUrl(url) {
+        if (!url) return '';
+        let u = url.trim();
+
+        // 1. Substitui Wikimedia (bloqueada para hotlink/CORS) diretamente pela foto local verificada
+        if (u.includes('upload.wikimedia.org') || u.includes('wikimedia.org')) {
+            if (id && FOTOS_PATRIMONIOS[id]) {
+                return prefix + FOTOS_PATRIMONIOS[id];
+            }
+            if (pObj?.slug_categoria && FOTOS_CATEGORIAS[pObj.slug_categoria]) {
+                return prefix + FOTOS_CATEGORIAS[pObj.slug_categoria];
+            }
+            return prefix + 'assets/img/placeholder-patrimonio.png';
+        }
+
+        // 2. URLs válidas de storage, data-urls ou links externos
+        if (u.includes('supabase.co/storage') || u.startsWith('data:image')) {
+            return u;
+        }
+
+        if (u.startsWith('http')) {
+            return u;
+        }
+
+        // 3. Caminhos locais
+        if (u.startsWith('Imagens_PDH/') || u.startsWith('assets/')) {
+            return prefix + u;
+        }
+        if (u.startsWith('../Imagens_PDH/') || u.startsWith('../assets/')) {
+            return isPages ? u : u.replace('../', '');
+        }
+        return prefix + u;
     }
-    return [];
+
+    function addFoto(url, legenda, alt, credito, isCapa = false) {
+        if (!url) return;
+        const urlFormatada = formatarUrl(url);
+        if (!urlFormatada) return;
+
+        const key = urlFormatada.toLowerCase().replace(/^\.\.\//, '');
+        if (urlsVistas.has(key)) return;
+        urlsVistas.add(key);
+
+        galeria.push({
+            url: urlFormatada,
+            legenda: legenda || pObj?.legenda_foto || pObj?.nome || '',
+            alt: alt || pObj?.texto_alternativo || `Fotografia oficial de ${pObj?.nome || 'patrimônio'}`,
+            credito: credito || pObj?.credito_foto || 'Acervo Público Institucional',
+            isCapa: !!isCapa
+        });
+    }
+
+    // 0. Fotos adicionadas pelo usuário e salvas localmente no navegador
+    if (id && typeof localStorage !== 'undefined') {
+        try {
+            const salvas = JSON.parse(localStorage.getItem('PDH_FOTOS_CUSTOM_' + id) || '[]');
+            if (Array.isArray(salvas)) {
+                salvas.forEach(f => {
+                    addFoto(f.url, f.legenda, f.alt, f.credito, f.isCapa);
+                });
+            }
+        } catch (e) {
+            console.warn('Erro ao carregar fotos do localStorage:', e);
+        }
+    }
+
+    // 1. Fotos cadastradas no Supabase (se houver fotos/foto no objeto)
+    const fotosBD = pObj?.fotos || pObj?.foto || [];
+    if (Array.isArray(fotosBD) && fotosBD.length > 0) {
+        const fotosOrdenadas = [...fotosBD].sort((a, b) => (a.ordem ?? 99) - (b.ordem ?? 99));
+        fotosOrdenadas.forEach((f, idx) => {
+            let urlFoto = f.url_imagem;
+            if (urlFoto && (urlFoto.includes('upload.wikimedia.org') || urlFoto.includes('wikimedia.org')) && id && FOTOS_PATRIMONIOS[id]) {
+                urlFoto = FOTOS_PATRIMONIOS[id];
+            }
+            addFoto(urlFoto, f.legenda, f.texto_alternativo, f.autor_credito, (idx === 0 || f.ordem === 0) && galeria.length === 0);
+        });
+    }
+
+    // 2. Fotos extras do arquivo js/data/fotos.js (Modo demonstração sem Supabase)
+    if (pObj && Array.isArray(FOTOS_EXTRAS)) {
+        FOTOS_EXTRAS.forEach(extra => {
+            if (matchPatrimonioFoto(extra, pObj)) {
+                addFoto(extra.arquivo, extra.legenda, extra.alt, extra.credito, extra.isCapa || false);
+            }
+        });
+    }
+
+    // 3. Foto principal cadastrada (caso ainda não esteja na lista)
+    if (pObj?.foto_principal) {
+        let fPrinc = pObj.foto_principal;
+        if ((fPrinc.includes('upload.wikimedia.org') || fPrinc.includes('wikimedia.org')) && id && FOTOS_PATRIMONIOS[id]) {
+            fPrinc = FOTOS_PATRIMONIOS[id];
+        }
+        addFoto(fPrinc, pObj.legenda_foto, pObj.texto_alternativo, pObj.credito_foto, galeria.length === 0);
+    }
+
+    // 4. Fotos da galeria padrão de Imagens_PDH
+    if (id && GALERIA_PATRIMONIOS[id]) {
+        GALERIA_PATRIMONIOS[id].forEach((fPath, idx) => {
+            addFoto(fPath, `${pObj?.nome || 'Monumento'} (Foto ${idx + 1})`, `Fotografia ${idx + 1} de ${pObj?.nome || 'patrimônio'}`, 'Acervo PDH / Domínio Público', false);
+        });
+    }
+
+    // Garante que haja ao menos uma capa definida
+    if (galeria.length > 0 && !galeria.some(f => f.isCapa)) {
+        galeria[0].isCapa = true;
+    }
+
+    // Retorna até 12 fotos para exibição rápida e responsiva
+    return galeria.slice(0, 12);
+}
+
+/**
+ * Salva uma nova foto adicionada pelo usuário para um patrimônio
+ */
+export async function salvarFotoPatrimonioUsuario(idPatrimonio, { url, file, legenda, alt, credito, isCapa = false, nomePatrimonio = '' }) {
+    let finalUrl = url;
+
+    // Se houver arquivo selecionado, converte para Data URL caso offline ou upload no Supabase se conectado
+    if (file) {
+        if (isSupabaseReady()) {
+            try {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${ext}`;
+                const filePath = `monumentos/${fileName}`;
+                const { error: uploadError } = await supabase.storage.from('patrimonios').upload(filePath, file, { cacheControl: '3600', upsert: false });
+                if (!uploadError) {
+                    const { data: pubData } = supabase.storage.from('patrimonios').getPublicUrl(filePath);
+                    finalUrl = pubData.publicUrl;
+                }
+            } catch (e) {
+                console.warn('Falha no upload para Supabase Storage:', e);
+            }
+        }
+
+        // Se o upload não tiver retornado URL (offline ou sem autenticação), gera Data URL local instantâneo
+        if (!finalUrl || finalUrl === url) {
+            try {
+                finalUrl = await new Promise((resolve) => {
+                    const reader = new FileReader();
+                    reader.onload = (e) => resolve(e.target.result);
+                    reader.onerror = () => resolve('');
+                    reader.readAsDataURL(file);
+                });
+            } catch (e) {
+                console.warn('Erro ao converter imagem em base64:', e);
+            }
+        }
+    }
+
+    // Tenta persistir no Supabase se logado
+    if (isSupabaseReady() && finalUrl && !finalUrl.startsWith('data:image')) {
+        try {
+            await supabase.from('foto').insert([{
+                id_patrimonio: idPatrimonio,
+                url_imagem: finalUrl,
+                legenda: legenda || nomePatrimonio || 'Nova Foto',
+                texto_alternativo: alt || `Fotografia de ${nomePatrimonio}`,
+                autor_credito: credito || 'Colaborador PDH',
+                ordem: isCapa ? 0 : 10
+            }]);
+        } catch (e) {
+            console.warn('Erro ao inserir foto no Supabase:', e);
+        }
+    }
+
+    // Persiste no localStorage do navegador para carregamento instantâneo
+    if (typeof localStorage !== 'undefined' && finalUrl) {
+        try {
+            const key = 'PDH_FOTOS_CUSTOM_' + idPatrimonio;
+            const salvas = JSON.parse(localStorage.getItem(key) || '[]');
+            if (isCapa) {
+                salvas.forEach(s => s.isCapa = false);
+            }
+            salvas.unshift({
+                url: finalUrl,
+                legenda: legenda || nomePatrimonio,
+                alt: alt || `Fotografia de ${nomePatrimonio}`,
+                credito: credito || 'Colaborador PDH',
+                isCapa: !!isCapa
+            });
+            localStorage.setItem(key, JSON.stringify(salvas));
+        } catch (e) {
+            console.warn('Erro ao salvar no localStorage:', e);
+        }
+    }
+
+    return finalUrl;
+}
+
+/**
+ * Retorna as fotos da galeria em URLs simples (compatibilidade)
+ */
+export function resolverGaleriaPatrimonio(id, pObj = null) {
+    const lista = obterGaleriaCompleta(pObj || id);
+    return lista.map(f => f.url);
 }
 
 
@@ -288,6 +534,13 @@ export async function getPatrimonioById(id) {
             if (!error && data) {
                 const slugCat = data.categoria?.slug || 'geral';
                 const fotoReal = resolverFotoPatrimonio(data.foto?.[0]?.url_imagem, data.id_patrimonio, slugCat);
+                const fotosTratadas = (data.foto || []).map(f => {
+                    let u = f.url_imagem;
+                    if (u && (u.includes('upload.wikimedia.org') || u.includes('wikimedia.org'))) {
+                        u = FOTOS_PATRIMONIOS[data.id_patrimonio] || (FOTOS_CATEGORIAS[slugCat] || 'assets/img/placeholder-patrimonio.png');
+                    }
+                    return { ...f, url_imagem: u };
+                });
 
                 return {
                     id_patrimonio: data.id_patrimonio,
@@ -308,7 +561,7 @@ export async function getPatrimonioById(id) {
                     texto_alternativo: data.foto?.[0]?.texto_alternativo || `Foto de ${data.nome}`,
                     legenda_foto: data.foto?.[0]?.legenda || '',
                     credito_foto: data.foto?.[0]?.autor_credito || '',
-                    fotos: data.foto || [],
+                    fotos: fotosTratadas,
                     transportes: data.transporte || []
                 };
             }
@@ -319,9 +572,21 @@ export async function getPatrimonioById(id) {
 
     const local = PATRIMONIOS_LOCAL.find(p => p.id_patrimonio === id);
     if (local) {
+        const galeria = obterGaleriaCompleta(local);
+        const fotoCapa = galeria.find(f => f.isCapa) || galeria[0];
         return {
             ...local,
-            foto_principal: resolverFotoPatrimonio(local.foto_principal, local.id_patrimonio, local.slug_categoria)
+            foto_principal: fotoCapa ? fotoCapa.url : resolverFotoPatrimonio(local.foto_principal, local.id_patrimonio, local.slug_categoria),
+            texto_alternativo: fotoCapa?.alt || local.texto_alternativo || `Fotografia oficial de ${local.nome}`,
+            legenda_foto: fotoCapa?.legenda || local.legenda_foto || local.nome,
+            credito_foto: fotoCapa?.credito || local.credito_foto || 'Acervo Público Institucional',
+            fotos: galeria.map((g, idx) => ({
+                url_imagem: g.url,
+                legenda: g.legenda,
+                texto_alternativo: g.alt,
+                autor_credito: g.credito,
+                ordem: g.isCapa ? 0 : (idx + 1)
+            }))
         };
     }
     return null;
@@ -382,32 +647,27 @@ export async function salvarPatrimonio(dados) {
                 .select();
             if (error) throw error;
 
-            // Sincroniza foto ao atualizar
-            if (dados.foto_url) {
-                const { data: fotoExistente } = await supabase
-                    .from('foto')
-                    .select('id_foto')
-                    .eq('id_patrimonio', dados.id_patrimonio)
-                    .maybeSingle();
+            const idSalvo = dados.id_patrimonio;
 
-                if (fotoExistente) {
-                    await supabase
-                        .from('foto')
-                        .update({
-                            url_imagem: dados.foto_url,
-                            texto_alternativo: dados.foto_alt || `Fotografia de ${dados.nome}`,
-                            legenda: dados.nome
-                        })
-                        .eq('id_foto', fotoExistente.id_foto);
-                } else {
-                    await supabase.from('foto').insert([{
-                        url_imagem: dados.foto_url,
-                        legenda: dados.nome,
-                        texto_alternativo: dados.foto_alt || `Fotografia de ${dados.nome}`,
-                        autor_credito: dados.foto_credito || 'Curadoria PDH',
-                        id_patrimonio: dados.id_patrimonio
-                    }]);
-                }
+            // Sincroniza fotos na tabela public.foto
+            const fotosArray = (Array.isArray(dados.fotos) && dados.fotos.length > 0)
+                ? dados.fotos
+                : (dados.foto_url ? [{ url: dados.foto_url, legenda: dados.nome, texto_alternativo: dados.foto_alt, autor_credito: dados.foto_credito, isCapa: true }] : []);
+
+            if (fotosArray.length > 0) {
+                // Remove fotos antigas deste patrimônio para persistir na ordem correta
+                await supabase.from('foto').delete().eq('id_patrimonio', idSalvo);
+
+                const registros = fotosArray.map((f, idx) => ({
+                    id_patrimonio: idSalvo,
+                    url_imagem: f.url,
+                    legenda: f.legenda || dados.nome,
+                    texto_alternativo: f.texto_alternativo || `Fotografia de ${dados.nome}`,
+                    autor_credito: f.autor_credito || dados.foto_credito || 'Curadoria PDH',
+                    ordem: f.isCapa ? 0 : (idx + 1)
+                }));
+
+                await supabase.from('foto').insert(registros);
             }
 
             return data[0];
@@ -430,33 +690,77 @@ export async function salvarPatrimonio(dados) {
                 .select();
             if (error) throw error;
 
-            // Se possuir foto, insere na tabela foto
-            if (dados.foto_url && data[0]?.id_patrimonio) {
-                await supabase.from('foto').insert([{
-                    url_imagem: dados.foto_url,
-                    legenda: dados.nome,
-                    texto_alternativo: dados.foto_alt || `Fotografia de ${dados.nome}`,
-                    autor_credito: dados.foto_credito || 'Curadoria PDH',
-                    id_patrimonio: data[0].id_patrimonio
-                }]);
+            const idNovo = data[0]?.id_patrimonio;
+
+            // Sincroniza fotos na tabela public.foto
+            const fotosArray = (Array.isArray(dados.fotos) && dados.fotos.length > 0)
+                ? dados.fotos
+                : (dados.foto_url ? [{ url: dados.foto_url, legenda: dados.nome, texto_alternativo: dados.foto_alt, autor_credito: dados.foto_credito, isCapa: true }] : []);
+
+            if (fotosArray.length > 0 && idNovo) {
+                const registros = fotosArray.map((f, idx) => ({
+                    id_patrimonio: idNovo,
+                    url_imagem: f.url,
+                    legenda: f.legenda || dados.nome,
+                    texto_alternativo: f.texto_alternativo || `Fotografia de ${dados.nome}`,
+                    autor_credito: f.autor_credito || dados.foto_credito || 'Curadoria PDH',
+                    ordem: f.isCapa ? 0 : (idx + 1)
+                }));
+
+                await supabase.from('foto').insert(registros);
             }
+
             return data[0];
         }
     }
 
-    // Modo local para teste
+    // Modo local para teste (sem Supabase)
+    const fotosArray = (Array.isArray(dados.fotos) && dados.fotos.length > 0)
+        ? dados.fotos
+        : (dados.foto_url ? [{ url: dados.foto_url, legenda: dados.nome, texto_alternativo: dados.foto_alt, autor_credito: dados.foto_credito, isCapa: true }] : []);
+
+    const fotoCapa = fotosArray.find(f => f.isCapa) || fotosArray[0];
+    const urlCapa = fotoCapa ? fotoCapa.url : (dados.foto_url || '');
+    const altCapa = fotoCapa ? fotoCapa.texto_alternativo : (dados.foto_alt || dados.nome);
+    const legendaCapa = fotoCapa ? fotoCapa.legenda : dados.nome;
+    const creditoCapa = fotoCapa ? fotoCapa.autor_credito : (dados.foto_credito || 'Curadoria PDH');
+
     if (dados.id_patrimonio) {
         const idx = PATRIMONIOS_LOCAL.findIndex(p => p.id_patrimonio === dados.id_patrimonio);
         if (idx !== -1) {
-            PATRIMONIOS_LOCAL[idx] = { ...PATRIMONIOS_LOCAL[idx], ...dados };
+            PATRIMONIOS_LOCAL[idx] = { 
+                ...PATRIMONIOS_LOCAL[idx], 
+                ...dados,
+                foto_principal: urlCapa || PATRIMONIOS_LOCAL[idx].foto_principal,
+                texto_alternativo: altCapa,
+                legenda_foto: legendaCapa,
+                credito_foto: creditoCapa,
+                fotos: fotosArray.map((f, i) => ({
+                    url_imagem: f.url,
+                    legenda: f.legenda,
+                    texto_alternativo: f.texto_alternativo,
+                    autor_credito: f.autor_credito,
+                    ordem: f.isCapa ? 0 : (i + 1)
+                }))
+            };
             return PATRIMONIOS_LOCAL[idx];
         }
     } else {
+        const novoId = 'p_' + Date.now();
         const novo = {
-            id_patrimonio: 'p_' + Date.now(),
+            id_patrimonio: novoId,
             ...dados,
-            foto_principal: dados.foto_url || '',
-            texto_alternativo: dados.foto_alt || dados.nome
+            foto_principal: urlCapa,
+            texto_alternativo: altCapa,
+            legenda_foto: legendaCapa,
+            credito_foto: creditoCapa,
+            fotos: fotosArray.map((f, i) => ({
+                url_imagem: f.url,
+                legenda: f.legenda,
+                texto_alternativo: f.texto_alternativo,
+                autor_credito: f.autor_credito,
+                ordem: f.isCapa ? 0 : (i + 1)
+            }))
         };
         PATRIMONIOS_LOCAL.unshift(novo);
         return novo;

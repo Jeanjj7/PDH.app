@@ -17,6 +17,9 @@ import {
     getPatrimonioById 
 } from './patrimonios.js';
 
+let fotosDoFormulario = [];
+let renderFotosFormulario = () => {};
+
 export async function initAdminPage() {
     const loadingEl = document.getElementById('admin-loading');
     const panelContainer = document.getElementById('admin-panel-content');
@@ -214,11 +217,201 @@ async function configurarFormularioPatrimonio() {
     const selectCidade = document.getElementById('patrimonio-cidade');
     const selectCategoria = document.getElementById('patrimonio-categoria');
 
-    const fotoFileInput = document.getElementById('patrimonio-foto-file');
-    const fotoUrlInput = document.getElementById('patrimonio-foto-url');
-    const uploadStatus = document.getElementById('upload-status');
-    const previewContainer = document.getElementById('foto-preview-container');
-    const previewImg = document.getElementById('patrimonio-foto-preview');
+    // Elementos da gestão de fotos
+    const inputMultiFotos = document.getElementById('patrimonio-fotos-input');
+    const btnAdicionarFotos = document.getElementById('btn-adicionar-fotos');
+    const btnAdicionarFotoUrl = document.getElementById('btn-adicionar-foto-url');
+    const statusFotosEl = document.getElementById('fotos-upload-status');
+    const containerFotosEl = document.getElementById('container-fotos-patrimonio');
+
+    function escapeHtml(text) {
+        if (!text) return '';
+        return text.toString()
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    renderFotosFormulario = function() {
+        if (!containerFotosEl) return;
+
+        if (fotosDoFormulario.length === 0) {
+            containerFotosEl.innerHTML = `
+                <div style="text-align: center; padding: var(--space-6); color: var(--color-text-muted); border: 2px dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-surface);">
+                    <p style="margin: 0; font-size: 0.92rem;">Nenhuma foto adicionada ainda.</p>
+                    <p style="margin: 4px 0 0 0; font-size: 0.82rem;">Clique em <strong>"Adicionar fotos"</strong> para carregar imagens locais (JPG, PNG ou WebP até 5 MB).</p>
+                </div>
+            `;
+            return;
+        }
+
+        containerFotosEl.innerHTML = fotosDoFormulario.map((f, idx) => `
+            <div class="foto-card-admin" data-id="${f.id}" style="border: 2px solid ${f.isCapa ? 'var(--color-primary)' : 'var(--color-border)'};">
+                
+                <!-- Miniatura e Seleção de Capa -->
+                <div class="foto-card-thumb-col">
+                    <div class="foto-card-thumb-box">
+                        <img src="${f.previewUrl || f.url}" alt="${escapeHtml(f.texto_alternativo || 'Foto ' + (idx + 1))}" style="width: 100%; height: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';">
+                    </div>
+                    <div style="margin-top: 6px;">
+                        ${f.isCapa 
+                            ? '<span class="badge badge-heritage" style="font-size: 0.75rem; display: inline-block;">★ Foto de Capa</span>' 
+                            : `<button type="button" class="btn btn-outline btn-sm btn-definir-capa" data-id="${f.id}" style="font-size: 0.75rem; padding: 2px 8px;">Definir Capa</button>`
+                        }
+                    </div>
+                </div>
+
+                <!-- Campos de Metadados Obrigatórios e Acessíveis -->
+                <div class="foto-card-fields">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" style="font-size: 0.8rem; margin-bottom: 2px;">Legenda da Imagem:</label>
+                        <input type="text" class="form-control form-control-sm input-foto-legenda" data-id="${f.id}" value="${escapeHtml(f.legenda || '')}" placeholder="Ex.: Fachada frontal...">
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <label class="form-label" style="font-size: 0.8rem; margin-bottom: 2px;">Texto Alternativo (alt) <span class="required" aria-hidden="true">*</span>:</label>
+                        <input type="text" class="form-control form-control-sm input-foto-alt" data-id="${f.id}" value="${escapeHtml(f.texto_alternativo || '')}" placeholder="Descrição acessível para leitor de tela..." required>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 0; grid-column: 1 / -1;">
+                        <label class="form-label" style="font-size: 0.8rem; margin-bottom: 2px;">Crédito / Autor da Foto:</label>
+                        <input type="text" class="form-control form-control-sm input-foto-credito" data-id="${f.id}" value="${escapeHtml(f.autor_credito || '')}" placeholder="Ex.: IPHAN / Curadoria PDH">
+                    </div>
+                </div>
+
+                <!-- Botão Excluir -->
+                <div class="foto-card-actions">
+                    <button type="button" class="btn btn-danger btn-sm btn-excluir-foto" data-id="${f.id}" title="Excluir esta foto" style="padding: 6px 10px;">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                        <span class="sr-only">Excluir</span>
+                    </button>
+                </div>
+            </div>
+        `).join('');
+
+        // Sincroniza campos de texto com fotosDoFormulario
+        containerFotosEl.querySelectorAll('.input-foto-legenda').forEach(input => {
+            input.addEventListener('input', () => {
+                const item = fotosDoFormulario.find(f => f.id === input.getAttribute('data-id'));
+                if (item) item.legenda = input.value;
+            });
+        });
+
+        containerFotosEl.querySelectorAll('.input-foto-alt').forEach(input => {
+            input.addEventListener('input', () => {
+                const item = fotosDoFormulario.find(f => f.id === input.getAttribute('data-id'));
+                if (item) item.texto_alternativo = input.value;
+            });
+        });
+
+        containerFotosEl.querySelectorAll('.input-foto-credito').forEach(input => {
+            input.addEventListener('input', () => {
+                const item = fotosDoFormulario.find(f => f.id === input.getAttribute('data-id'));
+                if (item) item.autor_credito = input.value;
+            });
+        });
+
+        // Evento: Definir Foto de Capa
+        containerFotosEl.querySelectorAll('.btn-definir-capa').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-id');
+                fotosDoFormulario.forEach(f => {
+                    f.isCapa = (f.id === targetId);
+                });
+                renderFotosFormulario();
+            });
+        });
+
+        // Evento: Excluir Foto
+        containerFotosEl.querySelectorAll('.btn-excluir-foto').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const targetId = btn.getAttribute('data-id');
+                const eraCapa = fotosDoFormulario.find(f => f.id === targetId)?.isCapa;
+                fotosDoFormulario = fotosDoFormulario.filter(f => f.id !== targetId);
+                if (eraCapa && fotosDoFormulario.length > 0) {
+                    fotosDoFormulario[0].isCapa = true;
+                }
+                renderFotosFormulario();
+            });
+        });
+    };
+
+    // Botão "Adicionar fotos": aciona o seletor de arquivos múltiplos
+    if (btnAdicionarFotos && inputMultiFotos) {
+        btnAdicionarFotos.addEventListener('click', () => {
+            inputMultiFotos.click();
+        });
+
+        inputMultiFotos.addEventListener('change', (e) => {
+            const files = Array.from(e.target.files || []);
+            if (files.length === 0) return;
+
+            const formatosValidos = ['image/jpeg', 'image/png', 'image/webp'];
+            const erros = [];
+            const nomePatrimonio = document.getElementById('patrimonio-nome')?.value?.trim() || 'Patrimônio';
+
+            files.forEach(file => {
+                const ext = file.name.split('.').pop().toLowerCase();
+                const isFormatOk = formatosValidos.includes(file.type) || ['jpg', 'jpeg', 'png', 'webp'].includes(ext);
+
+                if (!isFormatOk) {
+                    erros.push(`"${file.name}": Formato inválido. Use JPG, PNG ou WebP.`);
+                    return;
+                }
+
+                if (file.size > 5 * 1024 * 1024) {
+                    erros.push(`"${file.name}": Arquivo maior que 5 MB.`);
+                    return;
+                }
+
+                const previewUrl = URL.createObjectURL(file);
+                fotosDoFormulario.push({
+                    id: 'f_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+                    id_foto: null,
+                    file: file,
+                    url: '',
+                    previewUrl: previewUrl,
+                    legenda: file.name.replace(/\.[^/.]+$/, '').replace(/[_-]/g, ' '),
+                    texto_alternativo: `Fotografia de ${nomePatrimonio}`,
+                    autor_credito: 'Curadoria PDH',
+                    isCapa: fotosDoFormulario.length === 0
+                });
+            });
+
+            inputMultiFotos.value = '';
+
+            if (erros.length > 0) {
+                alert('Avisos ao carregar imagens:\n' + erros.join('\n'));
+            }
+
+            renderFotosFormulario();
+        });
+    }
+
+    // Botão "+ Adicionar por URL / Pasta"
+    if (btnAdicionarFotoUrl) {
+        btnAdicionarFotoUrl.addEventListener('click', () => {
+            const url = prompt('Digite a URL pública ou caminho da foto (ex.: Imagens_PDH/01_Forte_das_Cinco_Pontas/foto_1.jpg ou assets/img/...):');
+            if (!url || !url.trim()) return;
+
+            const urlLimpa = url.trim();
+            const nomePatrimonio = document.getElementById('patrimonio-nome')?.value?.trim() || 'Patrimônio';
+
+            fotosDoFormulario.push({
+                id: 'f_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+                id_foto: null,
+                file: null,
+                url: urlLimpa,
+                previewUrl: urlLimpa,
+                legenda: nomePatrimonio,
+                texto_alternativo: `Fotografia oficial de ${nomePatrimonio}`,
+                autor_credito: 'Acervo Oficial',
+                isCapa: fotosDoFormulario.length === 0
+            });
+
+            renderFotosFormulario();
+        });
+    }
 
     // Popula selects de Cidade e Categoria
     if (selectCidade) {
@@ -241,83 +434,15 @@ async function configurarFormularioPatrimonio() {
         }
     }
 
-    // Pré-visualização da URL
-    if (fotoUrlInput) {
-        fotoUrlInput.addEventListener('input', () => {
-            const url = fotoUrlInput.value.trim();
-            if (url && previewContainer && previewImg) {
-                previewImg.src = url;
-                previewContainer.style.display = 'flex';
-            } else if (previewContainer) {
-                previewContainer.style.display = 'none';
-            }
-        });
-    }
-
-    // Upload de arquivo para Supabase Storage (Bucket patrimonios)
-    if (fotoFileInput) {
-        fotoFileInput.addEventListener('change', async () => {
-            const file = fotoFileInput.files[0];
-            if (!file) return;
-
-            // Validação de tipo e tamanho
-            const formatosValidos = ['image/jpeg', 'image/png', 'image/webp'];
-            if (!formatosValidos.includes(file.type)) {
-                uploadStatus.style.color = 'var(--color-danger)';
-                uploadStatus.textContent = 'Formato inválido. Use JPG, PNG ou WebP.';
-                fotoFileInput.value = '';
-                return;
-            }
-
-            if (file.size > 5 * 1024 * 1024) {
-                uploadStatus.style.color = 'var(--color-danger)';
-                uploadStatus.textContent = 'Arquivo muito grande. O limite máximo é 5 MB.';
-                fotoFileInput.value = '';
-                return;
-            }
-
-            uploadStatus.style.color = 'var(--color-text-muted)';
-            uploadStatus.textContent = 'Enviando foto para o Supabase Storage...';
-
-            try {
-                const ext = file.name.split('.').pop().toLowerCase();
-                const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${ext}`;
-                const filePath = `monumentos/${fileName}`;
-
-                const { data, error } = await supabase.storage
-                    .from('patrimonios')
-                    .upload(filePath, file, {
-                        cacheControl: '3600',
-                        upsert: false
-                    });
-
-                if (error) throw error;
-
-                const { data: publicUrlData } = supabase.storage
-                    .from('patrimonios')
-                    .getPublicUrl(filePath);
-
-                fotoUrlInput.value = publicUrlData.publicUrl;
-                uploadStatus.style.color = 'var(--color-success)';
-                uploadStatus.textContent = 'Upload concluído com sucesso!';
-
-                if (previewContainer && previewImg) {
-                    previewImg.src = publicUrlData.publicUrl;
-                    previewContainer.style.display = 'flex';
-                }
-            } catch (err) {
-                console.error('Falha no upload para o Storage:', err);
-                uploadStatus.style.color = 'var(--color-danger)';
-                uploadStatus.textContent = 'Erro no upload: ' + (err.message || 'Verifique a política do bucket patrimonios');
-            }
-        });
-    }
-
     function fecharModal() {
         if (modal) modal.style.display = 'none';
         if (form) form.reset();
-        if (uploadStatus) uploadStatus.textContent = '';
-        if (previewContainer) previewContainer.style.display = 'none';
+        fotosDoFormulario = [];
+        if (statusFotosEl) {
+            statusFotosEl.style.display = 'none';
+            statusFotosEl.textContent = '';
+        }
+        renderFotosFormulario();
     }
 
     if (btnNovo && modal) {
@@ -325,6 +450,7 @@ async function configurarFormularioPatrimonio() {
             fecharModal();
             document.getElementById('patrimonio-id').value = '';
             document.getElementById('modal-patrimonio-titulo').textContent = 'Cadastrar Novo Patrimônio';
+            renderFotosFormulario();
             modal.style.display = 'flex';
         });
     }
@@ -347,19 +473,73 @@ async function configurarFormularioPatrimonio() {
             const longitude = parseFloat(document.getElementById('patrimonio-lng').value);
             const ano_construcao = parseInt(document.getElementById('patrimonio-ano').value) || null;
             const tombamento = document.getElementById('patrimonio-tombamento').value.trim();
-            const foto_url = document.getElementById('patrimonio-foto-url').value.trim();
-            const foto_alt = document.getElementById('patrimonio-foto-alt').value.trim();
 
             // Validação estrita de campos obrigatórios (RN03, RN04, RNF05)
-            if (!nome || !id_cidade || !id_categoria || isNaN(latitude) || isNaN(longitude) || !resumo_historico || !fonte_bibliografica || !endereco || !foto_url || !foto_alt) {
-                alert('Todos os campos obrigatórios marcados com * devem ser preenchidos (incluindo fonte institucional e foto com texto alternativo para acessibilidade).');
+            if (!nome || !id_cidade || !id_categoria || isNaN(latitude) || isNaN(longitude) || !resumo_historico || !fonte_bibliografica || !endereco) {
+                alert('Todos os campos obrigatórios marcados com * devem ser preenchidos (incluindo fonte institucional oficial).');
                 return;
             }
 
+            // Validação de fotos
+            if (fotosDoFormulario.length === 0) {
+                alert('Adicione ao menos uma foto para o patrimônio (clique em "Adicionar fotos").');
+                return;
+            }
+
+            // Validação de texto alternativo WCAG AA
+            const fotosSemAlt = fotosDoFormulario.filter(f => !f.texto_alternativo || !f.texto_alternativo.trim());
+            if (fotosSemAlt.length > 0) {
+                alert('O Texto Alternativo (alt) é obrigatório para acessibilidade (WCAG AA) em todas as fotos adicionadas.');
+                return;
+            }
+
+            // Garante que há ao menos uma foto de capa
+            if (!fotosDoFormulario.some(f => f.isCapa)) {
+                fotosDoFormulario[0].isCapa = true;
+            }
+
             btnSalvar.disabled = true;
-            btnSalvar.textContent = 'Salvando...';
+            btnSalvar.textContent = 'Enviando fotos e salvando...';
+            if (statusFotosEl) {
+                statusFotosEl.style.display = 'block';
+                statusFotosEl.style.background = 'rgba(217, 119, 6, 0.15)';
+                statusFotosEl.style.color = 'var(--color-primary-dark)';
+                statusFotosEl.textContent = 'Enviando fotos para o Supabase Storage e salvando no acervo...';
+            }
 
             try {
+                // 1. Upload de novas fotos para o Supabase Storage bucket 'patrimonios'
+                for (let i = 0; i < fotosDoFormulario.length; i++) {
+                    const f = fotosDoFormulario[i];
+                    if (f.file && isSupabaseReady()) {
+                        const ext = f.file.name.split('.').pop().toLowerCase();
+                        const fileName = `${Date.now()}-${Math.random().toString(36).substring(2, 9)}.${ext}`;
+                        const filePath = `monumentos/${fileName}`;
+
+                        const { error: uploadError } = await supabase.storage
+                            .from('patrimonios')
+                            .upload(filePath, f.file, {
+                                cacheControl: '3600',
+                                upsert: false
+                            });
+
+                        if (uploadError) {
+                            console.warn('Erro no upload para storage:', uploadError);
+                            f.url = f.previewUrl || '';
+                        } else {
+                            const { data: pubData } = supabase.storage
+                                .from('patrimonios')
+                                .getPublicUrl(filePath);
+                            f.url = pubData.publicUrl;
+                        }
+                    } else if (!f.url && f.previewUrl) {
+                        f.url = f.previewUrl;
+                    }
+                }
+
+                // 2. Foto de capa principal
+                const fotoCapa = fotosDoFormulario.find(f => f.isCapa) || fotosDoFormulario[0];
+
                 await salvarPatrimonio({
                     id_patrimonio: id || undefined,
                     nome,
@@ -372,14 +552,16 @@ async function configurarFormularioPatrimonio() {
                     longitude,
                     ano_construcao,
                     tombamento,
-                    foto_url,
-                    foto_alt,
+                    foto_url: fotoCapa.url,
+                    foto_alt: fotoCapa.texto_alternativo,
+                    foto_credito: fotoCapa.autor_credito,
+                    fotos: fotosDoFormulario,
                     ativo: true
                 });
 
                 fecharModal();
                 await carregarTabelaPatrimonios();
-                alert('Patrimônio salvo com sucesso no acervo!');
+                alert('Patrimônio e galeria de fotos salvos com sucesso no acervo!');
             } catch (err) {
                 console.error('Erro ao salvar patrimônio:', err);
                 alert('Erro ao salvar no banco de dados: ' + (err.message || 'Verifique suas permissões de administrador (RLS).'));
@@ -410,15 +592,45 @@ async function abrirModalEdicao(id) {
     document.getElementById('patrimonio-lng').value = p.longitude;
     document.getElementById('patrimonio-ano').value = p.ano_construcao || '';
     document.getElementById('patrimonio-tombamento').value = p.tombamento || '';
-    document.getElementById('patrimonio-foto-url').value = p.foto_principal || '';
-    document.getElementById('patrimonio-foto-alt').value = p.texto_alternativo || '';
 
-    const previewContainer = document.getElementById('foto-preview-container');
-    const previewImg = document.getElementById('patrimonio-foto-preview');
-    if (p.foto_principal && previewContainer && previewImg) {
-        previewImg.src = p.foto_principal;
-        previewContainer.style.display = 'flex';
+    // Popula fotos existentes do patrimônio no formulário
+    const fotosPatrimonio = [];
+    const fotosBD = p.fotos || p.foto || [];
+
+    if (Array.isArray(fotosBD) && fotosBD.length > 0) {
+        fotosBD.forEach((f, idx) => {
+            fotosPatrimonio.push({
+                id: 'f_' + Math.random().toString(36).substring(2, 9),
+                id_foto: f.id_foto || null,
+                url: f.url_imagem,
+                previewUrl: f.url_imagem,
+                file: null,
+                legenda: f.legenda || '',
+                texto_alternativo: f.texto_alternativo || `Fotografia oficial de ${p.nome}`,
+                autor_credito: f.autor_credito || '',
+                isCapa: idx === 0 || f.ordem === 0
+            });
+        });
+    } else if (p.foto_principal) {
+        fotosPatrimonio.push({
+            id: 'f_capa',
+            id_foto: null,
+            url: p.foto_principal,
+            previewUrl: p.foto_principal,
+            file: null,
+            legenda: p.legenda_foto || p.nome,
+            texto_alternativo: p.texto_alternativo || `Fotografia oficial de ${p.nome}`,
+            autor_credito: p.credito_foto || 'Curadoria PDH',
+            isCapa: true
+        });
     }
+
+    if (fotosPatrimonio.length > 0 && !fotosPatrimonio.some(f => f.isCapa)) {
+        fotosPatrimonio[0].isCapa = true;
+    }
+
+    fotosDoFormulario = fotosPatrimonio;
+    renderFotosFormulario();
 
     document.getElementById('modal-patrimonio-titulo').textContent = 'Editar Patrimônio Histórico';
     modal.style.display = 'flex';

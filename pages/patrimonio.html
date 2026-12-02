@@ -50,13 +50,14 @@
             </button>
         </div>
 
-        <div id="mobile-drawer" class="mobile-drawer">
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
             <ul class="mobile-nav-list">
                 <li><a href="../index.html" class="nav-link">Início</a></li>
                 <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
                 <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
                 <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
             </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
@@ -83,7 +84,7 @@
             <!-- Cabeçalho do Monumento -->
             <header style="margin-bottom: var(--space-6);">
                 <div style="display: flex; flex-wrap: wrap; gap: var(--space-2); margin-bottom: var(--space-2); align-items: center;">
-                    <span id="detalhe-cidade" class="badge-city-dynamic">Recife - PE</span>
+                    <span id="detalhe-cidade" class="badge badge-city">Recife - PE</span>
                     <span id="detalhe-categoria" class="badge badge-category">Fortificações</span>
                     <span id="detalhe-tombamento" class="badge badge-heritage">IPHAN (1938)</span>
                     <span id="detalhe-ano" class="badge badge-status">Ano 1630</span>
@@ -92,11 +93,16 @@
                 <p id="detalhe-endereco" style="color: var(--color-text-muted); font-size: 1.05rem;">Endereço oficial</p>
             </header>
 
-            <!-- Ações Rápidas (Favoritar, Denunciar, Compartilhar) -->
-            <div style="display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-8);">
+            <!-- Ações Rápidas (Favoritar, Denunciar, Compartilhar, Adicionar Foto) -->
+            <div class="detail-actions">
                 <button id="btn-favoritar" class="btn btn-outline">
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
                     <span>Salvar nos Favoritos</span>
+                </button>
+
+                <button id="btn-abrir-modal-foto" class="btn btn-gold" style="display: inline-flex; align-items: center; gap: var(--space-2); font-weight: 600;">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/><line x1="12" y1="9" x2="12" y2="15"/><line x1="9" y1="12" x2="15" y2="12"/></svg>
+                    <span>+ Adicionar Foto a este Patrimônio</span>
                 </button>
 
                 <a id="link-denuncia" href="denuncia.html" class="btn btn-outline" style="color: var(--color-terracotta); border-color: rgba(184, 74, 40, 0.4);">
@@ -112,28 +118,37 @@
 
             <!-- Galeria de Imagens em Alta Resolução (RF05, RN03, RNF05) -->
             <section aria-labelledby="galeria-titulo" style="margin-bottom: var(--space-10);">
-                <h2 id="galeria-titulo" class="sr-only">Galeria de Imagens</h2>
+                <div class="detail-gallery-header">
+                    <h2 id="galeria-titulo" style="font-size: 1.15rem; font-weight: 700; color: var(--color-primary-dark); margin: 0; display: flex; align-items: center; gap: 8px;">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                        Galeria Visual Oficial
+                    </h2>
+                    <button id="btn-galeria-add-foto" type="button" class="btn btn-outline btn-sm" style="font-size: 0.82rem; padding: 5px 12px; display: inline-flex; align-items: center; gap: 6px;">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        Nova Foto
+                    </button>
+                </div>
                 <div style="background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-xl); overflow: hidden; box-shadow: var(--shadow-md);">
-                    <div style="max-height: 520px; overflow: hidden; background: #0A192F; position: relative;">
+                    <!-- Foto Principal Grande com aspect-ratio 16/9 e object-fit: cover (sem faixa azul vazia) -->
+                    <div style="width: 100%; aspect-ratio: 16 / 9; overflow: hidden; background: #0A192F; position: relative;">
                         <img id="detalhe-foto-principal" 
                              src="" 
                              alt="" 
-                             style="width: 100%; height: 500px; object-fit: contain; margin: 0 auto;"
-                             onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';">
+                             style="width: 100%; height: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; margin: 0 auto;">
                     </div>
-                    <div style="padding: var(--space-4) var(--space-6); background: var(--color-surface); border-top: 1px solid var(--color-border); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--space-2);">
+                    <div class="detail-gallery-meta">
                         <span id="detalhe-foto-legenda" style="font-size: 0.95rem; font-weight: 600; color: var(--color-text-main);"></span>
                         <span id="detalhe-foto-credito" style="font-size: 0.82rem; color: var(--color-text-muted);">Crédito: </span>
                     </div>
-                    <div id="galeria-miniaturas" style="display: flex; gap: var(--space-3); padding: var(--space-3) var(--space-6); background: var(--color-bg); border-top: 1px solid var(--color-border); overflow-x: auto;" aria-label="Fotos do monumento"></div>
+                    <div id="galeria-miniaturas" class="detail-gallery-thumbs" aria-label="Fotos do monumento"></div>
                 </div>
             </section>
 
             <!-- Layout Duas Colunas: História + Localização & Transporte -->
-            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: var(--space-8); align-items: flex-start;">
+            <div class="detail-grid">
                 <!-- Coluna Esquerda: Contexto Histórico e Fontes Oficiais -->
                 <div>
-                    <section style="background: var(--color-surface); padding: var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); margin-bottom: var(--space-6);">
+                    <section class="detail-card" style="margin-bottom: var(--space-6);">
                         <h2 style="font-size: 1.4rem; margin-bottom: var(--space-4); color: var(--color-primary-dark); display: flex; align-items: center; gap: var(--space-2);">
                             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
                             Resumo Histórico Contextualizado
@@ -142,7 +157,7 @@
                     </section>
 
                     <!-- Fonte Bibliográfica Obrigatória (RN04) -->
-                    <section style="background: var(--color-bg); padding: var(--space-5); border-radius: var(--radius-lg); border-left: 4px solid var(--color-gold); border: 1px solid var(--color-border); border-left-width: 4px;">
+                    <section style="background: var(--color-bg); padding: var(--space-5); border-radius: var(--radius-lg); border: 1px solid var(--color-border); border-left: 4px solid var(--color-gold);">
                         <h3 style="font-size: 1.05rem; color: var(--color-primary-dark); margin-bottom: var(--space-2);">
                             Fonte Institucional / Bibliográfica Oficial (RN04)
                         </h3>
@@ -153,16 +168,16 @@
                 <!-- Coluna Direita: Localização Exata e Transporte Urbano -->
                 <div>
                     <!-- Mini-mapa Leaflet com Coordenadas Exatas (RF04, RF06) -->
-                    <section style="background: var(--color-surface); padding: var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm); margin-bottom: var(--space-6);">
+                    <section class="detail-card" style="margin-bottom: var(--space-6);">
                         <h2 style="font-size: 1.3rem; margin-bottom: var(--space-3); color: var(--color-primary-dark);">
                             Localização e Coordenadas Exatas
                         </h2>
-                        <div id="mini-mapa" style="width: 100%; height: 260px; border-radius: var(--radius-md); border: 1px solid var(--color-border); margin-bottom: var(--space-3);" role="region" aria-label="Mini-mapa da localização do monumento"></div>
-                        <p id="detalhe-coords-texto" style="font-size: 0.88rem; color: var(--color-text-muted); font-family: var(--font-mono); margin: 0;"></p>
+                        <div id="mini-mapa" class="detail-mini-map" role="region" aria-label="Mini-mapa da localização do monumento"></div>
+                        <p id="detalhe-coords-texto" style="font-size: 0.88rem; color: var(--color-text-muted); font-family: var(--font-mono); margin: 0; overflow-wrap: break-word;"></p>
                     </section>
 
                     <!-- Modais de Transporte Público e Acesso -->
-                    <section style="background: var(--color-surface); padding: var(--space-6); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-sm);">
+                    <section class="detail-card">
                         <h2 style="font-size: 1.3rem; margin-bottom: var(--space-4); color: var(--color-primary-dark);">
                             Como Chegar (Mobilidade Urbana)
                         </h2>
@@ -173,11 +188,104 @@
                 </div>
             </div>
         </article>
+
+        <!-- MODAL ACESSÍVEL: ADICIONAR FOTO AO PATRIMÔNIO -->
+        <div id="modal-add-foto" class="modal-overlay modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-foto-titulo">
+            <div class="modal-card modal-card--md">
+                
+                <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: var(--space-4); border-bottom: 1px solid var(--color-border); padding-bottom: var(--space-3);">
+                    <div>
+                        <h3 id="modal-foto-titulo" style="font-size: 1.25rem; color: var(--color-primary-dark); margin: 0; display: flex; align-items: center; gap: 8px;">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            Adicionar Foto ao Patrimônio
+                        </h3>
+                        <p id="modal-foto-subtitulo" style="font-size: 0.88rem; color: var(--color-text-muted); margin: 4px 0 0 0;">Carregando...</p>
+                    </div>
+                    <button id="btn-fechar-modal-foto" type="button" aria-label="Fechar janela" style="background: transparent; border: none; font-size: 1.6rem; cursor: pointer; color: var(--color-text-muted); line-height: 1; padding: 2px 6px; border-radius: var(--radius-sm);">&times;</button>
+                </div>
+
+                <form id="form-add-foto" style="display: flex; flex-direction: column; gap: var(--space-4);">
+                    <!-- Opção 1: Selecionar arquivo do computador -->
+                    <div>
+                        <label for="input-foto-arquivo" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-1); color: var(--color-text-main);">
+                            Escolher Arquivo de Imagem (JPG, PNG ou WebP - até 5 MB)
+                        </label>
+                        <input type="file" id="input-foto-arquivo" accept="image/jpeg,image/png,image/webp" style="width: 100%; padding: var(--space-2); border: 2px dashed var(--color-border); border-radius: var(--radius-md); background: var(--color-bg); font-size: 0.88rem; cursor: pointer;">
+                    </div>
+
+                    <div style="text-align: center; color: var(--color-text-muted); font-size: 0.82rem; margin: -4px 0;">— OU informe o caminho / link da foto —</div>
+
+                    <!-- Opção 2: URL ou caminho relativo -->
+                    <div>
+                        <label for="input-foto-url" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: var(--space-1); color: var(--color-text-main);">
+                            Caminho Local ou Link da Foto
+                        </label>
+                        <input type="text" id="input-foto-url" placeholder="Ex: Imagens_PDH/... ou assets/img/patrimonios/... ou https://..." style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.9rem; background: var(--color-surface); color: var(--color-text-main);">
+                        <small style="color: var(--color-text-muted); font-size: 0.78rem;">Dica: você pode colocar fotos em <code>assets/img/patrimonios/</code> ou <code>Imagens_PDH/</code></small>
+                    </div>
+
+                    <!-- Live Preview em 16:9 -->
+                    <div id="box-preview-foto" style="display: none;">
+                        <span style="display: block; font-size: 0.82rem; font-weight: 600; color: var(--color-text-muted); margin-bottom: 4px;">Pré-visualização (16:9):</span>
+                        <div style="width: 100%; aspect-ratio: 16 / 9; border-radius: var(--radius-md); overflow: hidden; background: #0A192F; border: 1px solid var(--color-border);">
+                            <img id="img-preview-foto" src="" alt="Pré-visualização da imagem escolhida" style="width: 100%; height: 100%; object-fit: cover; display: block;">
+                        </div>
+                    </div>
+
+                    <!-- Legenda da Foto -->
+                    <div>
+                        <label for="input-foto-legenda" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; color: var(--color-text-main);">
+                            Legenda da Foto
+                        </label>
+                        <input type="text" id="input-foto-legenda" placeholder="Ex: Fachada principal com detalhes arquitetônicos" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.9rem; background: var(--color-surface); color: var(--color-text-main);">
+                    </div>
+
+                    <!-- Texto Alternativo (Acessibilidade WCAG AA) -->
+                    <div>
+                        <label for="input-foto-alt" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; color: var(--color-text-main);">
+                            Texto Alternativo (Acessibilidade WCAG AA) *
+                        </label>
+                        <input type="text" id="input-foto-alt" required placeholder="Descreva a cena para pessoas com deficiência visual" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.9rem; background: var(--color-surface); color: var(--color-text-main);">
+                    </div>
+
+                    <!-- Crédito / Autor -->
+                    <div>
+                        <label for="input-foto-credito" style="display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 4px; color: var(--color-text-main);">
+                            Crédito / Autor da Fotografia
+                        </label>
+                        <input type="text" id="input-foto-credito" placeholder="Ex: Acervo Fotográfico Oficial / Nome do Fotógrafo" style="width: 100%; padding: var(--space-2) var(--space-3); border: 1px solid var(--color-border); border-radius: var(--radius-md); font-size: 0.9rem; background: var(--color-surface); color: var(--color-text-main);">
+                    </div>
+
+                    <!-- Foto de Capa -->
+                    <div style="display: flex; align-items: center; gap: var(--space-2); padding: var(--space-1) 0;">
+                        <input type="checkbox" id="check-foto-capa" style="width: 18px; height: 18px; cursor: pointer;">
+                        <label for="check-foto-capa" style="font-size: 0.92rem; font-weight: 600; color: var(--color-primary-dark); cursor: pointer;">
+                            Definir esta foto como a capa principal do monumento
+                        </label>
+                    </div>
+
+                    <div id="modal-foto-feedback" style="display: none; padding: var(--space-3); border-radius: var(--radius-md); font-size: 0.88rem;"></div>
+
+                    <div class="modal-actions">
+                        <button type="button" id="btn-cancelar-modal-foto" class="btn btn-outline">Cancelar</button>
+                        <button type="submit" id="btn-salvar-foto-modal" class="btn btn-gold" style="font-weight: 700; display: inline-flex; align-items: center; gap: 6px;">
+                            Salvar Foto no Patrimônio
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Toast de Notificação -->
+        <div id="toast-sucesso-foto" class="toast-notification" role="status" aria-live="polite">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+            <span id="toast-sucesso-texto">Foto adicionada com sucesso!</span>
+        </div>
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <div>
                 <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
                 <p><a href="busca.html" style="color: #CED7E2; font-size: 0.88rem;">Explorar Outros Patrimônios</a></p>
@@ -189,12 +297,12 @@
     </footer>
 
     <!-- Leaflet Script -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
 
     <!-- Módulo da Página -->
     <script type="module">
         import { initAuthNav } from '../js/auth.js';
-        import { getPatrimonioById, getFavoritos, toggleFavorito, resolverGaleriaPatrimonio } from '../js/patrimonios.js';
+        import { getPatrimonioById, getFavoritos, toggleFavorito, obterGaleriaCompleta, salvarFotoPatrimonioUsuario, resolverFotoPatrimonio } from '../js/patrimonios.js';
         import { getCityColor } from '../js/config.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -228,14 +336,13 @@
             loadingEl.style.display = 'none';
             artigoEl.style.display = 'block';
 
-            // Preenche dados
+            // Preenche dados cadastrais
             document.title = `${p.nome} | PDH Portal de Descoberta Histórica`;
             document.getElementById('breadcrumb-nome').textContent = p.nome;
             document.getElementById('detalhe-titulo').textContent = p.nome;
             
             const badgeCidade = document.getElementById('detalhe-cidade');
             badgeCidade.textContent = `${p.cidade} - PE`;
-            badgeCidade.style.backgroundColor = getCityColor(p.cidade);
             
             document.getElementById('detalhe-categoria').textContent = p.categoria;
             document.getElementById('detalhe-tombamento').textContent = p.tombamento || 'Tombamento Municipal / Estadual';
@@ -245,33 +352,233 @@
             document.getElementById('detalhe-fonte').textContent = p.fonte_bibliografica;
             document.getElementById('detalhe-coords-texto').textContent = `Latitude: ${p.latitude.toFixed(6)} | Longitude: ${p.longitude.toFixed(6)}`;
 
-            // Foto principal com alt rigoroso
+            // Elementos da galeria
             const imgEl = document.getElementById('detalhe-foto-principal');
-            imgEl.src = p.foto_principal;
-            imgEl.alt = p.texto_alternativo || `Fotografia oficial de ${p.nome}`;
-            document.getElementById('detalhe-foto-legenda').textContent = p.legenda_foto || p.nome;
-            document.getElementById('detalhe-foto-credito').textContent = `Crédito: ${p.credito_foto || 'Acervo Público Institucional'}`;
-
-            // Miniaturas da galeria local
+            const legendaEl = document.getElementById('detalhe-foto-legenda');
+            const creditoEl = document.getElementById('detalhe-foto-credito');
             const containerMiniaturas = document.getElementById('galeria-miniaturas');
-            const fotosGaleria = resolverGaleriaPatrimonio(p.id_patrimonio);
-            if (fotosGaleria && fotosGaleria.length > 1) {
-                containerMiniaturas.innerHTML = fotosGaleria.map((urlFoto, idx) => `
-                    <button type="button" class="btn-miniatura-foto" style="border: 2px solid ${idx === 0 ? 'var(--color-primary)' : 'var(--color-border)'}; border-radius: var(--radius-md); overflow: hidden; padding: 0; background: none; cursor: pointer; width: 84px; height: 60px; flex-shrink: 0; transition: border-color 0.2s;" data-src="${urlFoto}" aria-label="Visualizar foto ${idx + 1} de ${p.nome}">
-                        <img src="${urlFoto}" alt="Foto ${idx + 1}" style="width: 100%; height: 100%; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';">
-                    </button>
-                `).join('');
 
-                containerMiniaturas.querySelectorAll('.btn-miniatura-foto').forEach(btn => {
-                    btn.addEventListener('click', () => {
-                        containerMiniaturas.querySelectorAll('.btn-miniatura-foto').forEach(b => b.style.borderColor = 'var(--color-border)');
-                        btn.style.borderColor = 'var(--color-primary)';
-                        imgEl.src = btn.getAttribute('data-src');
+            // Fallback robusto anti-imagem quebrada
+            imgEl.onerror = () => {
+                console.warn('PDH: Imagem principal falhou, acionando fallback local verificado.');
+                const fallbackLocal = resolverFotoPatrimonio('', p.id_patrimonio, p.slug_categoria);
+                if (!imgEl.src.includes(fallbackLocal.replace(/^\.\.\//, ''))) {
+                    imgEl.src = fallbackLocal;
+                } else {
+                    imgEl.src = '../assets/img/placeholder-patrimonio.png';
+                }
+            };
+
+            // Função centralizada para carregar e renderizar a galeria completa
+            let fotosAtuais = [];
+            function renderizarGaleria(indiceSelecionado = 0) {
+                fotosAtuais = obterGaleriaCompleta(p);
+
+                if (fotosAtuais && fotosAtuais.length > 0) {
+                    let fotoAtiva = null;
+                    if (typeof indiceSelecionado === 'number' && fotosAtuais[indiceSelecionado]) {
+                        fotoAtiva = fotosAtuais[indiceSelecionado];
+                    } else {
+                        fotoAtiva = fotosAtuais.find(f => f.isCapa) || fotosAtuais[0];
+                    }
+
+                    imgEl.src = fotoAtiva.url;
+                    imgEl.alt = fotoAtiva.alt || p.texto_alternativo || `Fotografia oficial de ${p.nome}`;
+                    legendaEl.textContent = fotoAtiva.legenda || p.nome;
+                    creditoEl.textContent = `Crédito: ${fotoAtiva.credito || 'Acervo Público Institucional'}`;
+
+                    // Renderiza miniaturas clicáveis
+                    containerMiniaturas.style.display = 'flex';
+                    containerMiniaturas.innerHTML = fotosAtuais.map((fotoItem, idx) => `
+                        <button type="button" class="btn-miniatura-foto" 
+                                style="border: 2px solid ${fotoItem.url === fotoAtiva.url ? 'var(--color-primary)' : 'var(--color-border)'}; border-radius: var(--radius-md); overflow: hidden; padding: 0; background: none; cursor: pointer; width: 104px; height: 65px; aspect-ratio: 16/9; flex-shrink: 0; transition: all 0.2s ease; outline: none; box-shadow: var(--shadow-sm); transform: ${fotoItem.url === fotoAtiva.url ? 'scale(1.03)' : 'scale(1)'};" 
+                                data-index="${idx}" 
+                                aria-label="Visualizar foto ${idx + 1} de ${p.nome}">
+                            <img src="${fotoItem.url}" alt="${fotoItem.alt || 'Foto ' + (idx + 1)}" style="width: 100%; height: 100%; aspect-ratio: 16/9; object-fit: cover; display: block;" onerror="this.onerror=null; this.src='../assets/img/placeholder-patrimonio.png';">
+                        </button>
+                    `).join('');
+
+                    containerMiniaturas.querySelectorAll('.btn-miniatura-foto').forEach((btn, idx) => {
+                        btn.addEventListener('click', () => {
+                            const fotoSelecionada = fotosAtuais[idx];
+                            containerMiniaturas.querySelectorAll('.btn-miniatura-foto').forEach(b => {
+                                b.style.borderColor = 'var(--color-border)';
+                                b.style.transform = 'scale(1)';
+                            });
+                            btn.style.borderColor = 'var(--color-primary)';
+                            btn.style.transform = 'scale(1.03)';
+
+                            imgEl.src = fotoSelecionada.url;
+                            imgEl.alt = fotoSelecionada.alt || p.nome;
+                            legendaEl.textContent = fotoSelecionada.legenda || p.nome;
+                            creditoEl.textContent = `Crédito: ${fotoSelecionada.credito || 'Acervo Público Institucional'}`;
+                        });
                     });
-                });
-            } else {
-                containerMiniaturas.style.display = 'none';
+                } else {
+                    const fallback = resolverFotoPatrimonio('', p.id_patrimonio, p.slug_categoria);
+                    imgEl.src = fallback;
+                    imgEl.alt = p.texto_alternativo || `Fotografia oficial de ${p.nome}`;
+                    legendaEl.textContent = p.legenda_foto || p.nome;
+                    creditoEl.textContent = `Crédito: ${p.credito_foto || 'Acervo Público Institucional'}`;
+                    containerMiniaturas.style.display = 'none';
+                }
             }
+
+            // Inicializa a galeria
+            renderizarGaleria(0);
+
+            // Gerenciamento do Modal de Adicionar Foto
+            const modalAddFoto = document.getElementById('modal-add-foto');
+            const btnAbrirModal = document.getElementById('btn-abrir-modal-foto');
+            const btnGaleriaModal = document.getElementById('btn-galeria-add-foto');
+            const btnFecharModal = document.getElementById('btn-fechar-modal-foto');
+            const btnCancelarModal = document.getElementById('btn-cancelar-modal-foto');
+            const formAddFoto = document.getElementById('form-add-foto');
+            const inputArquivo = document.getElementById('input-foto-arquivo');
+            const inputUrl = document.getElementById('input-foto-url');
+            const boxPreview = document.getElementById('box-preview-foto');
+            const imgPreview = document.getElementById('img-preview-foto');
+            const inputLegenda = document.getElementById('input-foto-legenda');
+            const inputAlt = document.getElementById('input-foto-alt');
+            const inputCredito = document.getElementById('input-foto-credito');
+            const checkCapa = document.getElementById('check-foto-capa');
+            const feedbackModal = document.getElementById('modal-foto-feedback');
+            const btnSalvarModal = document.getElementById('btn-salvar-foto-modal');
+            const toastEl = document.getElementById('toast-sucesso-foto');
+            const toastTexto = document.getElementById('toast-sucesso-texto');
+
+            function mostrarToast(mensagem) {
+                toastTexto.textContent = mensagem;
+                toastEl.style.display = 'flex';
+                setTimeout(() => {
+                    toastEl.style.display = 'none';
+                }, 4000);
+            }
+
+            function abrirModal() {
+                modalAddFoto.style.display = 'flex';
+                document.getElementById('modal-foto-subtitulo').textContent = `${p.nome} (${p.cidade} - PE)`;
+                
+                // Pré-preenchimento inteligente
+                if (!inputLegenda.value) inputLegenda.value = `${p.nome} - Fachada Histórica`;
+                if (!inputAlt.value) inputAlt.value = `Fotografia em alta resolução de ${p.nome} em ${p.cidade}`;
+                if (!inputCredito.value) inputCredito.value = 'Colaborador PDH / Acervo Histórico';
+                
+                feedbackModal.style.display = 'none';
+            }
+
+            function fecharModal() {
+                modalAddFoto.style.display = 'none';
+                formAddFoto.reset();
+                boxPreview.style.display = 'none';
+                imgPreview.src = '';
+                feedbackModal.style.display = 'none';
+                btnSalvarModal.disabled = false;
+                btnSalvarModal.textContent = 'Salvar Foto no Patrimônio';
+            }
+
+            btnAbrirModal?.addEventListener('click', abrirModal);
+            btnGaleriaModal?.addEventListener('click', abrirModal);
+            btnFecharModal?.addEventListener('click', fecharModal);
+            btnCancelarModal?.addEventListener('click', fecharModal);
+
+            modalAddFoto.addEventListener('click', (e) => {
+                if (e.target === modalAddFoto) fecharModal();
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && modalAddFoto.style.display === 'flex') fecharModal();
+            });
+
+            // Live preview do arquivo selecionado
+            inputArquivo.addEventListener('change', () => {
+                const file = inputArquivo.files?.[0];
+                if (file) {
+                    if (file.size > 5 * 1024 * 1024) {
+                        feedbackModal.style.display = 'block';
+                        feedbackModal.style.background = '#FEE2E2';
+                        feedbackModal.style.color = '#991B1B';
+                        feedbackModal.textContent = 'Atenção: A imagem selecionada excede o limite de 5 MB.';
+                        inputArquivo.value = '';
+                        boxPreview.style.display = 'none';
+                        return;
+                    }
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        imgPreview.src = e.target.result;
+                        boxPreview.style.display = 'block';
+                        feedbackModal.style.display = 'none';
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+
+            // Live preview da URL digitada
+            inputUrl.addEventListener('input', () => {
+                const val = inputUrl.value.trim();
+                if (val && !inputArquivo.files?.[0]) {
+                    imgPreview.src = val;
+                    boxPreview.style.display = 'block';
+                } else if (!val && !inputArquivo.files?.[0]) {
+                    boxPreview.style.display = 'none';
+                }
+            });
+
+            // Submissão do formulário de adicionar foto
+            formAddFoto.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const file = inputArquivo.files?.[0];
+                const urlDigitada = inputUrl.value.trim();
+                const legenda = inputLegenda.value.trim();
+                const alt = inputAlt.value.trim();
+                const credito = inputCredito.value.trim();
+                const isCapa = checkCapa.checked;
+
+                if (!file && !urlDigitada) {
+                    feedbackModal.style.display = 'block';
+                    feedbackModal.style.background = '#FEE2E2';
+                    feedbackModal.style.color = '#991B1B';
+                    feedbackModal.textContent = 'Por favor, selecione um arquivo de imagem do seu computador ou informe a URL/caminho da foto.';
+                    return;
+                }
+
+                if (!alt) {
+                    feedbackModal.style.display = 'block';
+                    feedbackModal.style.background = '#FEE2E2';
+                    feedbackModal.style.color = '#991B1B';
+                    feedbackModal.textContent = 'O texto alternativo (alt) é obrigatório para conformidade de acessibilidade WCAG AA.';
+                    return;
+                }
+
+                btnSalvarModal.disabled = true;
+                btnSalvarModal.textContent = 'Salvando e atualizando galeria...';
+                feedbackModal.style.display = 'none';
+
+                try {
+                    await salvarFotoPatrimonioUsuario(p.id_patrimonio, {
+                        url: urlDigitada,
+                        file: file,
+                        legenda: legenda || p.nome,
+                        alt: alt || `Fotografia de ${p.nome}`,
+                        credito: credito || 'Colaborador PDH',
+                        isCapa: isCapa,
+                        nomePatrimonio: p.nome
+                    });
+
+                    fecharModal();
+                    // Atualiza dinamicamente a galeria na página
+                    renderizarGaleria(isCapa ? 0 : 0);
+                    mostrarToast('Nova foto adicionada à galeria com sucesso!');
+                } catch (err) {
+                    console.error('Erro ao adicionar foto:', err);
+                    feedbackModal.style.display = 'block';
+                    feedbackModal.style.background = '#FEE2E2';
+                    feedbackModal.style.color = '#991B1B';
+                    feedbackModal.textContent = 'Ocorreu um erro ao salvar a fotografia. Tente novamente.';
+                    btnSalvarModal.disabled = false;
+                    btnSalvarModal.textContent = 'Salvar Foto no Patrimônio';
+                }
+            });
 
             // Link de denúncia atrelado
             document.getElementById('link-denuncia').href = `denuncia.html?id=${p.id_patrimonio}`;

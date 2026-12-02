@@ -195,6 +195,98 @@ export function onAuthSessionChange(callback) {
 }
 
 /**
+ * Garante área de ações dentro da gaveta mobile e preenche opções padrão imediatamente
+ */
+function ensureMobileDrawerActions(basePath) {
+    const mobileDrawer = document.querySelector('.mobile-drawer');
+    if (!mobileDrawer) return null;
+
+    let mobileActions = mobileDrawer.querySelector('.mobile-nav-actions');
+    if (!mobileActions) {
+        mobileActions = document.createElement('div');
+        mobileActions.className = 'mobile-nav-actions';
+        mobileDrawer.appendChild(mobileActions);
+    }
+
+    if (!mobileActions.innerHTML.trim()) {
+        mobileActions.innerHTML = `
+            <a href="${basePath}login.html" class="btn btn-outline btn-sm">Entrar</a>
+            <a href="${basePath}cadastro.html" class="btn btn-primary btn-sm">Cadastre-se</a>
+        `;
+        mobileActions.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileDrawer.classList.remove('open');
+                const toggle = document.querySelector('.mobile-toggle');
+                if (toggle) toggle.setAttribute('aria-expanded', 'false');
+                document.body.classList.remove('mobile-menu-open');
+            });
+        });
+    }
+
+    return mobileActions;
+}
+
+/**
+ * Configura comportamento acessível e responsivo do menu hambúrguer em todas as páginas
+ */
+function setupMobileNav() {
+    const mobileToggle = document.querySelector('.mobile-toggle');
+    const mobileDrawer = document.querySelector('.mobile-drawer');
+    if (!mobileToggle || !mobileDrawer || mobileToggle.dataset.bound === 'true') return;
+
+    mobileToggle.dataset.bound = 'true';
+
+    const isPagesDir = window.location.pathname.includes('/pages/');
+    const basePath = isPagesDir ? '' : 'pages/';
+    ensureMobileDrawerActions(basePath);
+
+    const closeDrawer = () => {
+        mobileDrawer.classList.remove('open');
+        mobileToggle.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('mobile-menu-open');
+    };
+
+    mobileToggle.addEventListener('click', () => {
+        const isOpen = mobileDrawer.classList.toggle('open');
+        mobileToggle.setAttribute('aria-expanded', String(isOpen));
+        document.body.classList.toggle('mobile-menu-open', isOpen);
+    });
+
+    // Fecha a gaveta ao clicar em qualquer link de navegação móvel
+    mobileDrawer.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeDrawer);
+    });
+
+    // Fecha a gaveta com a tecla Escape
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && mobileDrawer.classList.contains('open')) {
+            closeDrawer();
+            mobileToggle.focus();
+        }
+    });
+
+    // Fecha automaticamente se a tela for redimensionada para desktop (>= 901px)
+    const desktopMq = window.matchMedia('(min-width: 901px)');
+    const handleResize = (e) => {
+        if (e.matches && mobileDrawer.classList.contains('open')) {
+            closeDrawer();
+        }
+    };
+    if (desktopMq.addEventListener) {
+        desktopMq.addEventListener('change', handleResize);
+    }
+}
+
+// Inicializa o menu mobile assim que o DOM estiver pronto, antes mesmo da checagem de sessão
+if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', setupMobileNav);
+    } else {
+        setupMobileNav();
+    }
+}
+
+/**
  * Atualiza o cabeçalho de todas as páginas com os links de autenticação
  * Navbar:
  * - Admin logado: vira "Painel" e "Sair"
@@ -202,59 +294,58 @@ export function onAuthSessionChange(callback) {
  * - Deslogado: "Entrar" e "Cadastre-se"
  */
 export async function initAuthNav() {
+    // Inicializa menu hambúrguer imediatamente, independente da rede/Supabase
+    setupMobileNav();
+
     const user = await getCurrentUser();
     const navActions = document.querySelector('.nav-actions');
-
-    if (!navActions) return;
 
     // Determina caminho base para links dependendo da pasta atual
     const isPagesDir = window.location.pathname.includes('/pages/');
     const basePath = isPagesDir ? '' : 'pages/';
 
+    let actionsHtml = '';
     if (user) {
         if (user.isAdmin) {
-            navActions.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <a href="${basePath}admin.html" class="btn btn-gold btn-sm" id="nav-btn-painel" title="Painel Administrativo">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
-                        Painel
-                    </a>
-                    <button id="btn-logout" class="btn btn-outline btn-sm" title="Sair da conta">Sair</button>
-                </div>
+            actionsHtml = `
+                <a href="${basePath}admin.html" class="btn btn-gold btn-sm" id="nav-btn-painel" title="Painel Administrativo">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                    Painel
+                </a>
+                <button class="btn btn-outline btn-sm btn-logout-action" title="Sair da conta">Sair</button>
             `;
         } else {
-            navActions.innerHTML = `
-                <div style="display: flex; align-items: center; gap: 8px;">
-                    <a href="${basePath}favoritos.html" class="btn btn-outline btn-sm" id="nav-btn-conta" title="Minha Conta e Favoritos">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
-                        Minha conta
-                    </a>
-                    <button id="btn-logout" class="btn btn-outline btn-sm" title="Sair da conta">Sair</button>
-                </div>
+            actionsHtml = `
+                <a href="${basePath}favoritos.html" class="btn btn-outline btn-sm" id="nav-btn-conta" title="Minha Conta e Favoritos">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                    Minha conta
+                </a>
+                <button class="btn btn-outline btn-sm btn-logout-action" title="Sair da conta">Sair</button>
             `;
         }
-
-        const logoutBtn = document.getElementById('btn-logout');
-        if (logoutBtn) {
-            logoutBtn.addEventListener('click', (e) => {
-                e.preventDefault();
-                signOut();
-            });
-        }
     } else {
-        navActions.innerHTML = `
+        actionsHtml = `
             <a href="${basePath}login.html" class="btn btn-outline btn-sm">Entrar</a>
             <a href="${basePath}cadastro.html" class="btn btn-primary btn-sm">Cadastre-se</a>
         `;
     }
 
-    // Configura gaveta mobile caso exista na página
-    const mobileToggle = document.querySelector('.mobile-toggle');
-    const mobileDrawer = document.querySelector('.mobile-drawer');
-    if (mobileToggle && mobileDrawer) {
-        mobileToggle.addEventListener('click', () => {
-            const isOpen = mobileDrawer.classList.toggle('open');
-            mobileToggle.setAttribute('aria-expanded', isOpen);
-        });
+    if (navActions) {
+        navActions.innerHTML = user
+            ? `<div style="display: flex; align-items: center; gap: 8px;">${actionsHtml}</div>`
+            : actionsHtml;
     }
+
+    // Sincroniza ações de autenticação dentro da gaveta mobile para telas pequenas
+    const mobileActions = ensureMobileDrawerActions(basePath);
+    if (mobileActions) {
+        mobileActions.innerHTML = actionsHtml;
+    }
+
+    document.querySelectorAll('.btn-logout-action').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            signOut();
+        });
+    });
 }

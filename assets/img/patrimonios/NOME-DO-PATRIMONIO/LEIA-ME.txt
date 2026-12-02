@@ -1,0 +1,4 @@
+# Pasta para fotos locais de demonstração
+Coloque aqui as imagens do patrimônio (JPG, PNG ou WebP).
+Exemplo: foto_1.jpg, foto_2.jpg
+Em seguida, registre a foto no arquivo js/data/fotos.js.

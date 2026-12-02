@@ -40,11 +40,25 @@
             </nav>
 
             <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
-    <main id="conteudo-cadastro" class="container main-content" style="padding-top: var(--space-12); padding-bottom: var(--space-12); display: flex; align-items: center; justify-content: center;" role="main">
+    <main id="conteudo-cadastro" class="container main-content" style="padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); display: flex; align-items: center; justify-content: center;" role="main">
         <div style="max-width: 480px; width: 100%;">
             
             <div style="text-align: center; margin-bottom: var(--space-6);">
@@ -56,7 +70,7 @@
 
             <div id="cadastro-alerta" class="alert alert-danger" style="display: none;" role="alert"></div>
 
-            <form id="form-cadastro" style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+            <form id="form-cadastro" class="form-card">
                 <div class="form-group">
                     <label for="cadastro-nome" class="form-label">Nome Completo <span class="required">*</span></label>
                     <input type="text" id="cadastro-nome" class="form-control" placeholder="Seu nome" required autocomplete="name">
@@ -93,8 +107,8 @@
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" style="margin-top: auto;" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
             <div class="footer-mascote" aria-hidden="true">
                 <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">

@@ -97,11 +97,25 @@
             </nav>
 
             <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
     <!-- CONTEÚDO PRINCIPAL -->
-    <main id="conteudo-login" class="container main-content" style="padding-top: var(--space-12); padding-bottom: var(--space-12); display: flex; align-items: center; justify-content: center;" role="main">
+    <main id="conteudo-login" class="container main-content" style="padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 3rem); display: flex; align-items: center; justify-content: center;" role="main">
         <div style="max-width: 440px; width: 100%;">
             
             <div style="text-align: center; margin-bottom: var(--space-6);">
@@ -127,7 +141,7 @@
             <div id="login-alerta" class="alert alert-danger" style="display: none; margin-bottom: var(--space-4);" role="alert" aria-live="polite"></div>
             <div id="login-sucesso" class="alert alert-success" style="display: none; margin-bottom: var(--space-4);" role="alert" aria-live="polite"></div>
 
-            <form id="form-login" novalidate style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+            <form id="form-login" class="form-card" novalidate>
                 <div class="form-group">
                     <label for="login-email" class="form-label">E-mail <span class="required" aria-hidden="true">*</span></label>
                     <input type="email" id="login-email" class="form-control" placeholder="seu@email.com" required autocomplete="email" aria-required="true">
@@ -167,7 +181,7 @@
                     <label for="reset-email" class="form-label">E-mail para recuperação:</label>
                     <input type="email" id="reset-email" class="form-control" placeholder="seu@email.com">
                 </div>
-                <div style="display: flex; gap: var(--space-2);">
+                <div style="display: flex; flex-wrap: wrap; gap: var(--space-2);">
                     <button type="button" id="btn-enviar-reset" class="btn btn-primary btn-sm">Enviar link</button>
                     <button type="button" id="btn-cancelar-reset" class="btn btn-outline btn-sm">Cancelar</button>
                 </div>
@@ -180,8 +194,8 @@
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" style="margin-top: auto;" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
             <div class="footer-mascote" aria-hidden="true">
                 <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">

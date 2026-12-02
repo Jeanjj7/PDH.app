@@ -7,7 +7,6 @@
 
 import { getPatrimonios, getFavoritos, toggleFavorito, getCidades, getCategorias } from './patrimonios.js';
 import { setupFiltros } from './filtros.js';
-import { getCityColor } from './config.js';
 
 export async function initBuscaPage() {
     const gridEl = document.getElementById('grid-resultados');
@@ -85,7 +84,6 @@ export async function initBuscaPage() {
 
         gridEl.innerHTML = resultados.map(p => {
             const isFav = favoritosIds.includes(p.id_patrimonio);
-            const corCidade = getCityColor(p.cidade);
 
             return `
                 <article class="patrimonio-card" data-id="${p.id_patrimonio}">
@@ -106,10 +104,8 @@ export async function initBuscaPage() {
                     </div>
                     <div class="patrimonio-card-body">
                         <div class="patrimonio-card-meta">
-                            <span class="badge-city-dynamic" style="background-color: ${corCidade}; font-size: 0.75rem; padding: 2px 8px;">
-                                ${p.cidade} - PE
-                            </span>
-                            ${p.ano_construcao ? `<span>• Ano ${p.ano_construcao}</span>` : ''}
+                            <span class="badge badge-city">${p.cidade} - PE</span>
+                            ${p.ano_construcao ? `<span class="patrimonio-card-year">Ano ${p.ano_construcao}</span>` : ''}
                         </div>
                         <h3 class="patrimonio-card-title">
                             <a href="${detalhePath}?id=${p.id_patrimonio}">${p.nome}</a>

@@ -101,6 +101,17 @@ export class MapaPDH {
 
         // 7. Carrega os patrimônios iniciais
         await this.atualizarPatrimonios();
+
+        // 8. Recalcula dimensões do Leaflet ao redimensionar ou girar a tela
+        let resizeTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => {
+                if (this.map) {
+                    this.map.invalidateSize({ animate: false });
+                }
+            }, 150);
+        });
     }
 
     async carregarContornoPernambuco() {
@@ -226,9 +237,9 @@ export class MapaPDH {
                         <span class="badge badge-category popup-card-badge">${p.categoria}</span>
                     </div>
                     <div class="popup-card-body">
-                        <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px;">
-                            <span class="badge-city-dynamic" style="background-color: ${corCidade};">${p.cidade} - PE</span>
-                            ${p.ano_construcao ? `<span style="font-size: 0.8rem; color: var(--color-text-muted);">Ano ${p.ano_construcao}</span>` : ''}
+                        <div class="popup-card-meta">
+                            <span class="badge badge-city">${p.cidade} - PE</span>
+                            ${p.ano_construcao ? `<span class="patrimonio-card-year">Ano ${p.ano_construcao}</span>` : ''}
                         </div>
                         <h3 class="popup-card-title">${p.nome}</h3>
                         <p class="popup-card-desc">${p.resumo_historico}</p>
@@ -242,10 +253,12 @@ export class MapaPDH {
                 </div>
             `;
 
+            const isCompactScreen = window.innerWidth <= 480;
             marker.bindPopup(popupHtml, { 
-                maxWidth: 320,
+                maxWidth: isCompactScreen ? 260 : 320,
                 autoPan: true,
-                autoPanPadding: [30, 30]
+                autoPanPaddingTopLeft: isCompactScreen ? [48, 16] : [50, 30],
+                autoPanPaddingBottomRight: isCompactScreen ? [16, 16] : [30, 30]
             });
 
             if (this.clusterGroup) {
@@ -284,7 +297,6 @@ export class MapaPDH {
         }
 
         sidebar.innerHTML = this.patrimonios.map(p => {
-            const corCidade = getCityColor(p.cidade);
             return `
                 <div class="map-sidebar-item" 
                      data-id="${p.id_patrimonio}" 
@@ -297,8 +309,8 @@ export class MapaPDH {
                          loading="lazy"
                          onerror="this.onerror=null; this.src='${placeholderImg}';">
                     <div class="map-sidebar-content">
-                        <div style="display: flex; gap: 6px; align-items: center;">
-                            <span class="badge-city-dynamic" style="background-color: ${corCidade}; font-size: 0.72rem; padding: 1px 6px;">
+                        <div style="display: flex; flex-wrap: wrap; gap: 6px; align-items: center;">
+                            <span class="badge badge-city badge-city--sm">
                                 ${p.cidade}
                             </span>
                             <span class="badge badge-category" style="font-size: 0.7rem; padding: 1px 6px;">

@@ -46,13 +46,14 @@
             </button>
         </div>
 
-        <div id="mobile-drawer" class="mobile-drawer">
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
             <ul class="mobile-nav-list">
                 <li><a href="../index.html" class="nav-link">Início</a></li>
                 <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
                 <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
                 <li><a href="denuncia.html" class="nav-link active">Canal de Denúncia</a></li>
             </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
@@ -80,7 +81,7 @@
             </div>
 
             <!-- Formulário de Denúncia (RF13) -->
-            <form id="form-denuncia" style="background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+            <form id="form-denuncia" class="form-card">
                 
                 <!-- Patrimônio Afetado -->
                 <div class="form-group">
@@ -136,8 +137,8 @@
     </main>
 
     <!-- Modal de Protocolo de Sucesso com Mascote Oficial -->
-    <div id="modal-protocolo" style="display: none; position: fixed; inset: 0; background: rgba(10, 25, 47, 0.7); backdrop-filter: blur(4px); z-index: 9999; align-items: center; justify-content: center; padding: var(--space-4);" role="dialog" aria-modal="true" aria-labelledby="modal-sucesso-titulo">
-        <div style="background: var(--color-surface); max-width: 520px; width: 100%; padding: var(--space-8); border-radius: var(--radius-xl); text-align: center; box-shadow: var(--shadow-xl); border: 2px solid var(--color-gold);">
+    <div id="modal-protocolo" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-sucesso-titulo">
+        <div class="modal-card modal-card--sm" style="text-align: center; border: 2px solid var(--color-gold);">
             
             <picture>
                 <source srcset="../assets/img/mascote.webp" type="image/webp">
@@ -151,7 +152,7 @@
 
             <div style="background: var(--color-bg); padding: var(--space-4); border-radius: var(--radius-md); border: 1px dashed var(--color-gold); margin-bottom: var(--space-6);">
                 <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; color: var(--color-text-muted); display: block; margin-bottom: 4px;">Número do Protocolo</span>
-                <strong id="protocolo-numero" style="font-size: 1.6rem; color: var(--color-primary-dark); font-family: var(--font-mono); letter-spacing: 0.05em;">PDH-2026-000000</strong>
+                <strong id="protocolo-numero" style="font-size: clamp(1.15rem, 4vw, 1.6rem); color: var(--color-primary-dark); font-family: var(--font-mono); letter-spacing: 0.05em; word-break: break-all;">PDH-2026-000000</strong>
             </div>
 
             <button id="btn-fechar-protocolo" class="btn btn-primary" style="width: 100%;">
@@ -161,8 +162,8 @@
     </div>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <div>
                 <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
                 <p><a href="../index.html" style="color: #CED7E2; font-size: 0.88rem;">Voltar à Página Inicial</a></p>

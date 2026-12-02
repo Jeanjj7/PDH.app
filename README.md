@@ -166,7 +166,26 @@ Abra a pasta no VS Code, clique com o botão direito no `index.html` e selecione
 
 ---
 
-## 6. Funcionalidades e Requisitos Implementados
+## 6. Como Adicionar Novas Fotos aos Patrimônios (Modo Demonstração)
+
+Você pode adicionar novas fotos a qualquer monumento de forma simples e direta, sem precisar de banco de dados remoto:
+
+1. **Passo 1 (Salvar a imagem):** Coloque o arquivo de imagem (`.jpg`, `.png` ou `.webp`, até 5 MB) dentro da pasta `assets/img/patrimonios/NOME-DO-PATRIMONIO/` (ou em qualquer subpasta dentro de `assets/img/patrimonios/`).
+2. **Passo 2 (Registrar a foto):** Abra o arquivo `js/data/fotos.js` e acrescente uma linha no array `FOTOS_EXTRAS`:
+   ```javascript
+   {
+       patrimonio: "castelo-sao-joao-brennand", // nome, slug ou UUID do monumento
+       arquivo: "assets/img/patrimonios/NOME-DO-PATRIMONIO/sua-foto.jpg",
+       legenda: "Legenda descritiva da foto",
+       alt: "Texto alternativo acessível para leitor de tela (WCAG AA)",
+       credito: "Nome do autor ou acervo institucional"
+   }
+   ```
+3. **Passo 3 (Visualizar na galeria):** Abra ou recarregue a página do patrimônio no navegador (`pages/patrimonio.html?id=...`). A nova foto será carregada automaticamente na galeria com miniatura clicável (suporte de até 12 fotos) e na visualização principal em proporção 16/9 com ajuste cover!
+
+---
+
+## 7. Funcionalidades e Requisitos Implementados
 
 ### Requisitos Funcionais (RF)
 - [x] **RF01**: Pesquisa textual rápida por palavras-chave com debounce.
@@ -199,7 +218,7 @@ Abra a pasta no VS Code, clique com o botão direito no `index.html` e selecione
 
 ---
 
-## 7. Identidade Visual, Mascote e Georreferenciamento
+## 8. Identidade Visual, Mascote e Georreferenciamento
 
 - **Logo Oficial**: Emblema circular oficial com a Capivara Exploradora sob a lupa, pontes e arquitetura colonial de Pernambuco. Otimizada em WebP (52 KB) e PNG com fallback `<picture>`, mantendo proporção e contraste na navbar e no rodapé.
 - **Mascote Oficial**: Capivara Exploradora de cartola, casaco verde e lupa. Presente no Hero da página inicial, estados vazios de busca e mapa, telas de carregamento/não localizado, confirmação de denúncia, página 404 e rodapé.
@@ -218,7 +237,7 @@ Abra a pasta no VS Code, clique com o botão direito no `index.html` e selecione
 
 ---
 
-## 8. Contribuições e Licença
+## 9. Contribuições e Licença
 
 Desenvolvido para o **Projeto Integrador UniFAFIRE (Recife-PE)**.  
 Open-source sob licença acadêmica. Sinta-se livre para clonar, testar e expandir!

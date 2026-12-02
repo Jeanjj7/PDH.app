@@ -40,21 +40,35 @@
             </nav>
 
             <div class="nav-actions"></div>
+
+            <button class="mobile-toggle" aria-label="Menu" aria-expanded="false" aria-controls="mobile-drawer">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+
+        <div id="mobile-drawer" class="mobile-drawer" role="dialog" aria-modal="true" aria-label="Menu móvel">
+            <ul class="mobile-nav-list">
+                <li><a href="../index.html" class="nav-link">Início</a></li>
+                <li><a href="mapa.html" class="nav-link">Mapa de Pernambuco</a></li>
+                <li><a href="busca.html" class="nav-link">Explorar Acervo</a></li>
+                <li><a href="denuncia.html" class="nav-link">Canal de Denúncia</a></li>
+            </ul>
+            <div class="mobile-nav-actions"></div>
         </div>
     </header>
 
     <!-- CONTEÚDO PRINCIPAL 404 -->
-    <main id="conteudo-404" class="container main-content" style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: var(--space-12); padding-bottom: var(--space-12);" role="main">
-        <div style="text-align: center; max-width: 540px; margin: 0 auto; background: var(--color-surface); padding: var(--space-8); border-radius: var(--radius-xl); border: 1px solid var(--color-border); box-shadow: var(--shadow-md);">
+    <main id="conteudo-404" class="container main-content" style="flex: 1; display: flex; align-items: center; justify-content: center; padding-top: clamp(1.5rem, 4vw, 3rem); padding-bottom: clamp(1.5rem, 4vw, 3rem);" role="main">
+        <div class="form-card" style="text-align: center; max-width: 540px; width: 100%; margin: 0 auto;">
             <div style="margin-bottom: var(--space-4);">
                 <picture>
                     <source srcset="../assets/img/mascote.webp" type="image/webp">
-                    <img src="../assets/img/mascote.png" alt="Mascote Capivara Exploradora com lupa investigando o caminho" width="130" height="142" style="max-width: 100%; height: auto;">
+                    <img src="../assets/img/mascote.png" alt="Mascote Capivara Exploradora com lupa investigando o caminho" width="130" height="142" style="max-width: 100%; height: auto; margin: 0 auto;">
                 </picture>
             </div>
             
             <span class="badge badge-category" style="margin-bottom: var(--space-3); font-size: 0.9rem; padding: 4px 12px;">Erro 404</span>
-            <h1 style="font-size: 1.8rem; margin-bottom: var(--space-3); color: var(--color-primary-dark);">Página ou Monumento Não Encontrado!</h1>
+            <h1 style="font-size: clamp(1.35rem, 3vw, 1.8rem); margin-bottom: var(--space-3); color: var(--color-primary-dark);">Página ou Monumento Não Encontrado!</h1>
             <p style="color: var(--color-text-muted); font-size: 1rem; line-height: 1.6; margin-bottom: var(--space-6);">
                 Nossa capivara exploradora investigou todo o mapa de Pernambuco com sua lupa, mas esse endereço parece ter ficado perdido no tempo.
             </p>
@@ -68,8 +82,8 @@
     </main>
 
     <!-- RODAPÉ -->
-    <footer class="site-footer" style="margin-top: auto;" role="contentinfo">
-        <div class="container footer-bottom" style="display: flex; align-items: center; justify-content: space-between;">
+    <footer class="site-footer site-footer--compact" role="contentinfo">
+        <div class="container footer-bottom">
             <p>&copy; 2026 PDH – Portal de Descoberta Histórica. UniFAFIRE / ODS 11.</p>
             <div class="footer-mascote" aria-hidden="true">
                 <img src="../assets/img/mascote.webp" alt="" width="36" height="40" loading="lazy">
