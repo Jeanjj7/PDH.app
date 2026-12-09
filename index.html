@@ -150,11 +150,8 @@
 
                     <!-- Mascote Oficial (Ilustração no Hero) -->
                     <div class="hero-mascote-wrapper" aria-hidden="true">
-                        <picture>
-                            <source srcset="assets/img/mascote.webp" type="image/webp">
-                            <img src="assets/img/mascote.png" alt="" class="hero-mascote-img" width="220" height="238"
-                                loading="eager">
-                        </picture>
+                        <img src="assets/img/hero-mascote.png" alt="" class="hero-mascote-img" width="911" height="649"
+                            loading="eager">
                     </div>
                 </div>
             </div>
@@ -402,6 +399,113 @@
                 </div>
             </div>
         </section>
+
+        <!-- SEÇÃO: PATRIMÔNIOS MAIS VISTOS -->
+        <section id="mais-vistos" class="mais-vistos-section" aria-labelledby="mais-vistos-titulo">
+            <div class="container">
+                <div class="mais-vistos-header">
+                    <span class="badge badge-heritage">Em destaque</span>
+                    <h2 id="mais-vistos-titulo" class="mais-vistos-title">Patrimônios Mais Vistos</h2>
+                    <p class="mais-vistos-subtitle">
+                        Os lugares que mais despertam a curiosidade dos visitantes do PDH.
+                    </p>
+
+                    <div class="mais-vistos-tabs" role="tablist" aria-label="Filtrar ranking por período">
+                        <button type="button" class="mais-vistos-tab is-active" role="tab" aria-selected="true"
+                            tabindex="0" data-periodo="semana">
+                            Esta semana
+                        </button>
+                        <button type="button" class="mais-vistos-tab" role="tab" aria-selected="false" tabindex="-1"
+                            data-periodo="mes">
+                            Este mês
+                        </button>
+                        <button type="button" class="mais-vistos-tab" role="tab" aria-selected="false" tabindex="-1"
+                            data-periodo="todos">
+                            Todo o período
+                        </button>
+                    </div>
+                </div>
+
+                <div id="mais-vistos-conteudo" class="mais-vistos-conteudo" aria-live="polite" aria-busy="true">
+                </div>
+            </div>
+        </section>
+
+        <!-- SEÇÃO: COMO O PDH FUNCIONA -->
+        <section id="como-funciona" class="como-funciona-section" aria-labelledby="como-funciona-titulo">
+            <div class="container">
+                <div class="como-funciona-header">
+                    <span class="badge badge-heritage">Passo a passo</span>
+                    <h2 id="como-funciona-titulo" class="como-funciona-title">Como o PDH funciona</h2>
+                    <p class="como-funciona-subtitle">
+                        Três passos para descobrir e proteger a história de Pernambuco.
+                    </p>
+                </div>
+
+                <ol class="como-funciona-steps">
+                    <li class="como-funciona-step">
+                        <article class="como-funciona-card">
+                            <span class="como-funciona-numero" aria-hidden="true">1</span>
+                            <div class="como-funciona-icon" aria-hidden="true">
+                                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" />
+                                    <circle cx="12" cy="10" r="2.75" />
+                                </svg>
+                            </div>
+                            <h3 class="como-funciona-card-title">Explore o mapa</h3>
+                            <p class="como-funciona-card-text">
+                                Navegue pelo mapa de Pernambuco e encontre patrimônios históricos em Recife, Olinda e em
+                                todo o estado.
+                            </p>
+                            <a href="#secao-mapa" class="btn btn-primary como-funciona-btn">Abrir o mapa</a>
+                        </article>
+                    </li>
+
+                    <li class="como-funciona-step">
+                        <article class="como-funciona-card">
+                            <span class="como-funciona-numero" aria-hidden="true">2</span>
+                            <div class="como-funciona-icon" aria-hidden="true">
+                                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <circle cx="11" cy="11" r="7" />
+                                    <path d="m21 21-4.35-4.35" />
+                                    <path d="M11 8v6" />
+                                    <path d="M8 11h6" />
+                                </svg>
+                            </div>
+                            <h3 class="como-funciona-card-title">Conheça o patrimônio</h3>
+                            <p class="como-funciona-card-text">
+                                Veja fotos, histórico e resumos contextualizados com fontes oficiais, como IPHAN e
+                                Fundarpe.
+                            </p>
+                            <a href="pages/busca.html" class="btn btn-primary como-funciona-btn">Explorar acervo</a>
+                        </article>
+                    </li>
+
+                    <li class="como-funciona-step">
+                        <article class="como-funciona-card">
+                            <span class="como-funciona-numero" aria-hidden="true">3</span>
+                            <div class="como-funciona-icon" aria-hidden="true">
+                                <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                    stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                    <path
+                                        d="M12 14.5s-3.2-2-3.2-4.1a1.85 1.85 0 0 1 3.2-1.2 1.85 1.85 0 0 1 3.2 1.2c0 2.1-3.2 4.1-3.2 4.1z" />
+                                </svg>
+                            </div>
+                            <h3 class="como-funciona-card-title">Cuide dele</h3>
+                            <p class="como-funciona-card-text">
+                                Favorite seus patrimônios (com login opcional) ou faça uma denúncia de forma anônima,
+                                sem coleta de dados sensíveis.
+                            </p>
+                            <a href="pages/denuncia.html" class="btn btn-primary como-funciona-btn">Cuidar do
+                                patrimônio</a>
+                        </article>
+                    </li>
+                </ol>
+            </div>
+        </section>
     </main>
 
     <!-- RODAPÉ INSTITUCIONAL COM LOGO E MASCOTE -->
@@ -486,9 +590,13 @@
         import { initAuthNav } from './js/auth.js';
         import { MapaPDH } from './js/mapa.js';
         import { setupFiltros } from './js/filtros.js';
+        import { initMaisVistos } from './js/mais-vistos.js';
+        import { initComoFuncionaAnimation } from './js/como-funciona.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
             await initAuthNav();
+            initMaisVistos();
+            initComoFuncionaAnimation();
 
             const mapa = new MapaPDH({
                 containerId: 'mapa-interativo',

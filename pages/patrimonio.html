@@ -302,7 +302,7 @@
     <!-- Módulo da Página -->
     <script type="module">
         import { initAuthNav } from '../js/auth.js';
-        import { getPatrimonioById, getFavoritos, toggleFavorito, obterGaleriaCompleta, salvarFotoPatrimonioUsuario, resolverFotoPatrimonio } from '../js/patrimonios.js';
+        import { getPatrimonioById, getFavoritos, toggleFavorito, obterGaleriaCompleta, salvarFotoPatrimonioUsuario, resolverFotoPatrimonio, registrarVisualizacao } from '../js/patrimonios.js';
         import { getCityColor } from '../js/config.js';
 
         document.addEventListener('DOMContentLoaded', async () => {
@@ -335,6 +335,9 @@
 
             loadingEl.style.display = 'none';
             artigoEl.style.display = 'block';
+
+            // Registra visualização anônima (1x por sessão, ignorando administrador logado)
+            registrarVisualizacao(p.id_patrimonio);
 
             // Preenche dados cadastrais
             document.title = `${p.nome} | PDH Portal de Descoberta Histórica`;

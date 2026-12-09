@@ -14,6 +14,7 @@ ALTER TABLE public.transporte ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.administrador ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.denuncia_vandalismo ENABLE ROW LEVEL SECURITY;
 ALTER TABLE public.favorito ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.visualizacoes_log ENABLE ROW LEVEL SECURITY;
 
 -- 2. FUNÇÃO AUXILIAR PARA CHECAGEM DE PAPEL DE ADMINISTRADOR
 -- Executada como SECURITY DEFINER para checar na tabela administrador sem recursão
@@ -202,6 +203,21 @@ CREATE POLICY "Usuário autenticado remove seus próprios favoritos"
 ON public.favorito FOR DELETE
 TO authenticated
 USING (id_usuario = auth.uid());
+
+-- ==============================================================================
+-- POLÍTICAS: VISUALIZACOES_LOG (Escrita apenas via função RPC SECURITY DEFINER)
+-- Nenhum usuário comum pode inserir, atualizar ou apagar diretamente no log.
+-- A leitura do ranking ocorre via função RPC pública patrimonios_mais_vistos().
+-- ==============================================================================
+CREATE POLICY "Apenas administradores visualizam logs brutos de visualização"
+ON public.visualizacoes_log FOR SELECT
+TO authenticated
+USING (public.is_admin());
+
+CREATE POLICY "Apenas administradores removem logs brutos de visualização"
+ON public.visualizacoes_log FOR DELETE
+TO authenticated
+USING (public.is_admin());
 
 -- ==============================================================================
 -- POLÍTICAS DE SUPABASE STORAGE (Buckets: 'patrimonios' e 'denuncias')

@@ -869,3 +869,154 @@ export async function toggleFavorito(idPatrimonio) {
     localStorage.setItem(`${FAVORITOS_LOCAL_KEY}_${user.id}`, JSON.stringify(novos));
     return !jaFavorito;
 }
+
+const VISUALIZADOS_SESSAO_KEY = 'PDH_VISUALIZADOS_SESSAO';
+const VISUALIZACOES_LOCAL_KEY = 'PDH_VISUALIZACOES_LOCAL';
+
+/**
+ * Registra uma visualização anônima de patrimônio (1x por patrimônio na sessão).
+ * Ignora administradores logados e falha em silêncio para não quebrar a página.
+ */
+export async function registrarVisualizacao(idPatrimonio) {
+    if (!idPatrimonio || typeof window === 'undefined') return;
+
+    try {
+        let visualizados = [];
+        try {
+            const salvo = sessionStorage.getItem(VISUALIZADOS_SESSAO_KEY);
+            visualizados = salvo ? JSON.parse(salvo) : [];
+            if (!Array.isArray(visualizados)) visualizados = [];
+        } catch {
+            visualizados = [];
+        }
+
+        if (visualizados.includes(idPatrimonio)) {
+            return;
+        }
+
+        const user = await getCurrentUser().catch(() => null);
+        if (user?.isAdmin) {
+            return;
+        }
+
+        try {
+            sessionStorage.setItem(VISUALIZADOS_SESSAO_KEY, JSON.stringify([...visualizados, idPatrimonio]));
+        } catch {
+            // Ignora restrições de sessionStorage
+        }
+
+        let registradoNoSupabase = false;
+        if (isSupabaseReady()) {
+            try {
+                const { error } = await supabase.rpc('registrar_visualizacao', {
+                    p_patrimonio_id: idPatrimonio
+                });
+                if (!error) {
+                    registradoNoSupabase = true;
+                }
+            } catch {
+                // Silêncio em caso de erro de rede/RPC
+            }
+        }
+
+        // Fallback local quando offline ou enquanto a função RPC não estiver aplicada
+        if (!registradoNoSupabase && typeof localStorage !== 'undefined') {
+            try {
+                const logLocal = JSON.parse(localStorage.getItem(VISUALIZACOES_LOCAL_KEY) || '[]');
+                const lista = Array.isArray(logLocal) ? logLocal : [];
+                lista.push({ id: idPatrimonio, visto_em: new Date().toISOString() });
+                localStorage.setItem(VISUALIZACOES_LOCAL_KEY, JSON.stringify(lista.slice(-500)));
+            } catch {
+                // Silêncio em caso de erro de armazenamento
+            }
+        }
+    } catch {
+        // Ignora qualquer erro em silêncio
+    }
+}
+
+/**
+ * Consulta o ranking dos patrimônios mais visualizados por período ('semana', 'mes', 'todos')
+ */
+export async function getPatrimoniosMaisVistos(periodo = 'semana', limite = 6) {
+    const periodoNormalizado = ['semana', 'mes', 'todos'].includes(periodo) ? periodo : 'todos';
+    const maxItens = Math.max(1, Math.min(Number(limite) || 6, 24));
+
+    if (isSupabaseReady()) {
+        try {
+            const { data, error } = await supabase.rpc('patrimonios_mais_vistos', {
+                p_periodo: periodoNormalizado,
+                p_limite: maxItens
+            });
+
+            if (!error && Array.isArray(data)) {
+                return data.map(item => ({
+                    id_patrimonio: item.id_patrimonio,
+                    nome: item.nome,
+                    cidade: item.cidade || 'Recife',
+                    categoria: item.categoria || 'Histórico',
+                    slug_categoria: item.slug_categoria || 'geral',
+                    foto_principal: resolverFotoPatrimonio(
+                        item.foto_principal,
+                        item.id_patrimonio,
+                        item.slug_categoria || 'geral'
+                    ),
+                    texto_alternativo: item.texto_alternativo || `Fotografia oficial de ${item.nome}`,
+                    visualizacoes: Number(item.visualizacoes) || 0
+                }));
+            }
+        } catch {
+            // Cai silenciosamente para o fallback local caso a RPC ainda não exista
+        }
+    }
+
+    // Fallback local usando registros de visualização armazenados no navegador
+    try {
+        if (typeof localStorage === 'undefined') return [];
+        const logLocal = JSON.parse(localStorage.getItem(VISUALIZACOES_LOCAL_KEY) || '[]');
+        if (!Array.isArray(logLocal) || logLocal.length === 0) return [];
+
+        const agora = Date.now();
+        const limiteMs = periodoNormalizado === 'semana'
+            ? 7 * 24 * 60 * 60 * 1000
+            : periodoNormalizado === 'mes'
+                ? 30 * 24 * 60 * 60 * 1000
+                : Infinity;
+
+        const contagem = new Map();
+        logLocal.forEach(entry => {
+            if (!entry?.id) return;
+            if (limiteMs !== Infinity) {
+                const ts = Date.parse(entry.visto_em);
+                if (Number.isNaN(ts) || (agora - ts) > limiteMs) return;
+            }
+            contagem.set(entry.id, (contagem.get(entry.id) || 0) + 1);
+        });
+
+        const ativosPorId = new Map(
+            PATRIMONIOS_LOCAL
+                .filter(p => p.ativo !== false)
+                .map(p => [p.id_patrimonio, p])
+        );
+
+        return Array.from(contagem.entries())
+            .filter(([id, total]) => total > 0 && ativosPorId.has(id))
+            .map(([id, total]) => {
+                const p = ativosPorId.get(id);
+                return {
+                    id_patrimonio: p.id_patrimonio,
+                    nome: p.nome,
+                    cidade: p.cidade || 'Recife',
+                    categoria: p.categoria || 'Histórico',
+                    slug_categoria: p.slug_categoria || 'geral',
+                    foto_principal: resolverFotoPatrimonio(p.foto_principal, p.id_patrimonio, p.slug_categoria),
+                    texto_alternativo: p.texto_alternativo || `Fotografia oficial de ${p.nome}`,
+                    visualizacoes: total
+                };
+            })
+            .sort((a, b) => b.visualizacoes - a.visualizacoes || a.nome.localeCompare(b.nome))
+            .slice(0, maxItens);
+    } catch {
+        return [];
+    }
+}

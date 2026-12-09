@@ -9,6 +9,7 @@
 CREATE EXTENSION IF NOT EXISTS "pgcrypto";
 
 -- Limpeza preventiva de tabelas caso seja reexecutado (ordem inversa de dependências)
+DROP TABLE IF EXISTS public.visualizacoes_log CASCADE;
 DROP TABLE IF EXISTS public.favorito CASCADE;
 DROP TABLE IF EXISTS public.denuncia_vandalismo CASCADE;
 DROP TABLE IF EXISTS public.administrador CASCADE;
@@ -58,6 +59,7 @@ CREATE TABLE public.patrimonio (
     tombamento VARCHAR(150),
     ativo BOOLEAN NOT NULL DEFAULT true,
     destaque BOOLEAN NOT NULL DEFAULT false,
+    visualizacoes INTEGER NOT NULL DEFAULT 0 CHECK (visualizacoes >= 0),
     id_cidade UUID NOT NULL REFERENCES public.cidade(id_cidade) ON DELETE RESTRICT,
     id_categoria UUID NOT NULL REFERENCES public.categoria(id_categoria) ON DELETE RESTRICT,
     criado_em TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now()),
@@ -140,6 +142,15 @@ CREATE TABLE public.favorito (
 
 COMMENT ON TABLE public.favorito IS 'Patrimônios favoritos de usuários autenticados';
 
+-- 9. TABELA VISUALIZACOES_LOG (LGPD: sem IP, user-agent ou id de usuário)
+CREATE TABLE public.visualizacoes_log (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+    patrimonio_id UUID NOT NULL REFERENCES public.patrimonio(id_patrimonio) ON DELETE CASCADE,
+    visto_em TIMESTAMPTZ NOT NULL DEFAULT timezone('utc'::text, now())
+);
+
+COMMENT ON TABLE public.visualizacoes_log IS 'Registro anônimo de visualizações para ranking semanal e mensal (compatível com LGPD)';
+
 -- ==============================================================================
 -- ÍNDICES DE PERFORMANCE (Requisito 4 e Critérios de Aceitação para busca < 3s)
 -- ==============================================================================
@@ -147,12 +158,15 @@ CREATE INDEX idx_patrimonio_nome ON public.patrimonio USING btree (nome);
 CREATE INDEX idx_patrimonio_cidade ON public.patrimonio USING btree (id_cidade);
 CREATE INDEX idx_patrimonio_categoria ON public.patrimonio USING btree (id_categoria);
 CREATE INDEX idx_patrimonio_ativo ON public.patrimonio USING btree (ativo);
+CREATE INDEX idx_patrimonio_visualizacoes ON public.patrimonio USING btree (visualizacoes DESC);
 CREATE INDEX idx_patrimonio_coords ON public.patrimonio USING btree (latitude, longitude);
 CREATE INDEX idx_foto_patrimonio ON public.foto USING btree (id_patrimonio);
 CREATE INDEX idx_transporte_patrimonio ON public.transporte USING btree (id_patrimonio);
 CREATE INDEX idx_denuncia_patrimonio ON public.denuncia_vandalismo USING btree (id_patrimonio);
 CREATE INDEX idx_denuncia_status ON public.denuncia_vandalismo USING btree (status);
 CREATE INDEX idx_favorito_usuario ON public.favorito USING btree (id_usuario);
+CREATE INDEX idx_visualizacoes_log_patrimonio ON public.visualizacoes_log USING btree (patrimonio_id);
+CREATE INDEX idx_visualizacoes_log_visto_em ON public.visualizacoes_log USING btree (visto_em DESC);
 
 -- Trigger para atualização automática da coluna atualizado_em
 CREATE OR REPLACE FUNCTION public.handle_updated_at()
